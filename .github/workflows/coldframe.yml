@@ -1,0 +1,41 @@
+# Cloud render on up to 20 free GitHub machines (powered by coldframe).
+#
+# Start it:  • Claude Code / terminal:  npx github:Razee4315/coldframe render <CompositionId> --chunks 20
+#            • or GitHub website: Actions tab → "coldframe" → "Run workflow"
+# Composition ids:  <video>-S07 (one scene, for review)   <video>-FULL (the finished video)
+# The MP4 is attached to the run (Artifacts) and `coldframe render` downloads it to out/cloud/.
+
+name: coldframe
+
+on:
+  workflow_dispatch:
+    inputs:
+      composition:
+        description: Composition id (e.g. black-holes-S03 or black-holes-FULL)
+        required: true
+      chunks:
+        description: Parallel machines (1-20)
+        default: "20"
+      quality:
+        description: "4k = final 3840x2160 60fps · 1080p = faster review render"
+        default: "4k"
+      props:
+        description: Input props (JSON)
+        default: "{}"
+      output-name:
+        description: Output file name (optional)
+        default: ""
+
+jobs:
+  render:
+    uses: ./.github/workflows/render.yml
+    with:
+      composition: ${{ inputs.composition }}
+      chunks: ${{ fromJSON(inputs.chunks) }}
+      props: ${{ inputs.props }}
+      output-name: ${{ inputs.output-name }}
+      # We author at 1920x1080; --scale=2 renders true 4K (vector-sharp, not upscaled).
+      extra-args: ${{ inputs.quality == '1080p' && '--scale=1 --crf=20' || '--scale=2 --crf=14 --x264-preset=medium' }}
+      concurrency: "100%"
+      chunk-timeout: 150
+      min-frames-per-chunk: 60

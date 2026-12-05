@@ -1,0 +1,1083 @@
+{
+ "video": "demo",
+ "fps": 60,
+ "audio": "videos/demo/voiceover.mp3",
+ "totalFrames": 4508,
+ "durationSec": 75.128,
+ "scenes": [
+  {
+   "id": 1,
+   "name": "S01",
+   "startFrame": 0,
+   "endFrame": 2200,
+   "durationInFrames": 2200,
+   "startSec": 0,
+   "endSec": 36.667,
+   "text": "Jupiter is so big that every other planet in the solar system could fit inside it. Twice. But size is not the strange part. The strange part is that Jupiter has no surface at all. No ground. No ocean. Nothing to stand on. [VIEWER] Wait. So what happens if I try to land? You fall. At first it feels gentle. The clouds are pale orange and cream, drifting past like smoke. The air is mostly hydrogen, and it gets thicker with every second. A thousand kilometres down, the pressure is already crushing, and the sunlight is gone.",
+   "lines": [
+    {
+     "speaker": "NARRATOR",
+     "text": "Jupiter is so big that every other planet in the solar system could fit inside it. Twice. But size is not the strange part. The strange part is that Jupiter has no surface at all. No ground. No ocean. Nothing to stand on.",
+     "f": 26,
+     "e": 931
+    },
+    {
+     "speaker": "VIEWER",
+     "text": "Wait. So what happens if I try to land?",
+     "f": 965,
+     "e": 1146
+    },
+    {
+     "speaker": "NARRATOR",
+     "text": "You fall. At first it feels gentle. The clouds are pale orange and cream, drifting past like smoke. The air is mostly hydrogen, and it gets thicker with every second. A thousand kilometres down, the pressure is already crushing, and the sunlight is gone.",
+     "f": 1178,
+     "e": 2183
+    }
+   ],
+   "words": [
+    {
+     "w": "Jupiter",
+     "f": 26,
+     "e": 50
+    },
+    {
+     "w": "is",
+     "f": 52,
+     "e": 59
+    },
+    {
+     "w": "so",
+     "f": 61,
+     "e": 68
+    },
+    {
+     "w": "big",
+     "f": 69,
+     "e": 80
+    },
+    {
+     "w": "that",
+     "f": 82,
+     "e": 96
+    },
+    {
+     "w": "every",
+     "f": 97,
+     "e": 115
+    },
+    {
+     "w": "other",
+     "f": 117,
+     "e": 134
+    },
+    {
+     "w": "planet",
+     "f": 136,
+     "e": 157
+    },
+    {
+     "w": "in",
+     "f": 159,
+     "e": 165
+    },
+    {
+     "w": "the",
+     "f": 167,
+     "e": 178
+    },
+    {
+     "w": "solar",
+     "f": 180,
+     "e": 197
+    },
+    {
+     "w": "system",
+     "f": 199,
+     "e": 220
+    },
+    {
+     "w": "could",
+     "f": 221,
+     "e": 239
+    },
+    {
+     "w": "fit",
+     "f": 241,
+     "e": 251
+    },
+    {
+     "w": "inside",
+     "f": 253,
+     "e": 274
+    },
+    {
+     "w": "it.",
+     "f": 276,
+     "e": 315
+    },
+    {
+     "w": "Twice.",
+     "f": 317,
+     "e": 368
+    },
+    {
+     "w": "But",
+     "f": 369,
+     "e": 380
+    },
+    {
+     "w": "size",
+     "f": 382,
+     "e": 396
+    },
+    {
+     "w": "is",
+     "f": 397,
+     "e": 404
+    },
+    {
+     "w": "not",
+     "f": 406,
+     "e": 417
+    },
+    {
+     "w": "the",
+     "f": 418,
+     "e": 429
+    },
+    {
+     "w": "strange",
+     "f": 431,
+     "e": 455
+    },
+    {
+     "w": "part.",
+     "f": 457,
+     "e": 504
+    },
+    {
+     "w": "The",
+     "f": 506,
+     "e": 516
+    },
+    {
+     "w": "strange",
+     "f": 518,
+     "e": 542
+    },
+    {
+     "w": "part",
+     "f": 544,
+     "e": 558
+    },
+    {
+     "w": "is",
+     "f": 560,
+     "e": 567
+    },
+    {
+     "w": "that",
+     "f": 568,
+     "e": 582
+    },
+    {
+     "w": "Jupiter",
+     "f": 584,
+     "e": 609
+    },
+    {
+     "w": "has",
+     "f": 610,
+     "e": 621
+    },
+    {
+     "w": "no",
+     "f": 623,
+     "e": 630
+    },
+    {
+     "w": "surface",
+     "f": 631,
+     "e": 656
+    },
+    {
+     "w": "at",
+     "f": 657,
+     "e": 664
+    },
+    {
+     "w": "all.",
+     "f": 666,
+     "e": 710
+    },
+    {
+     "w": "No",
+     "f": 711,
+     "e": 718
+    },
+    {
+     "w": "ground.",
+     "f": 720,
+     "e": 774
+    },
+    {
+     "w": "No",
+     "f": 776,
+     "e": 783
+    },
+    {
+     "w": "ocean.",
+     "f": 785,
+     "e": 835
+    },
+    {
+     "w": "Nothing",
+     "f": 837,
+     "e": 861
+    },
+    {
+     "w": "to",
+     "f": 863,
+     "e": 870
+    },
+    {
+     "w": "stand",
+     "f": 872,
+     "e": 889
+    },
+    {
+     "w": "on.",
+     "f": 891,
+     "e": 931
+    },
+    {
+     "w": "Wait.",
+     "f": 965,
+     "e": 1011
+    },
+    {
+     "w": "So",
+     "f": 1013,
+     "e": 1020
+    },
+    {
+     "w": "what",
+     "f": 1022,
+     "e": 1036
+    },
+    {
+     "w": "happens",
+     "f": 1038,
+     "e": 1062
+    },
+    {
+     "w": "if",
+     "f": 1064,
+     "e": 1071
+    },
+    {
+     "w": "I",
+     "f": 1073,
+     "e": 1076
+    },
+    {
+     "w": "try",
+     "f": 1078,
+     "e": 1088
+    },
+    {
+     "w": "to",
+     "f": 1090,
+     "e": 1097
+    },
+    {
+     "w": "land?",
+     "f": 1099,
+     "e": 1146
+    },
+    {
+     "w": "You",
+     "f": 1178,
+     "e": 1188
+    },
+    {
+     "w": "fall.",
+     "f": 1190,
+     "e": 1237
+    },
+    {
+     "w": "At",
+     "f": 1239,
+     "e": 1246
+    },
+    {
+     "w": "first",
+     "f": 1247,
+     "e": 1265
+    },
+    {
+     "w": "it",
+     "f": 1267,
+     "e": 1274
+    },
+    {
+     "w": "feels",
+     "f": 1275,
+     "e": 1293
+    },
+    {
+     "w": "gentle.",
+     "f": 1295,
+     "e": 1348
+    },
+    {
+     "w": "The",
+     "f": 1350,
+     "e": 1361
+    },
+    {
+     "w": "clouds",
+     "f": 1362,
+     "e": 1383
+    },
+    {
+     "w": "are",
+     "f": 1385,
+     "e": 1396
+    },
+    {
+     "w": "pale",
+     "f": 1397,
+     "e": 1411
+    },
+    {
+     "w": "orange",
+     "f": 1413,
+     "e": 1434
+    },
+    {
+     "w": "and",
+     "f": 1436,
+     "e": 1446
+    },
+    {
+     "w": "cream,",
+     "f": 1448,
+     "e": 1480
+    },
+    {
+     "w": "drifting",
+     "f": 1482,
+     "e": 1510
+    },
+    {
+     "w": "past",
+     "f": 1512,
+     "e": 1526
+    },
+    {
+     "w": "like",
+     "f": 1528,
+     "e": 1542
+    },
+    {
+     "w": "smoke.",
+     "f": 1543,
+     "e": 1594
+    },
+    {
+     "w": "The",
+     "f": 1596,
+     "e": 1606
+    },
+    {
+     "w": "air",
+     "f": 1608,
+     "e": 1618
+    },
+    {
+     "w": "is",
+     "f": 1620,
+     "e": 1627
+    },
+    {
+     "w": "mostly",
+     "f": 1629,
+     "e": 1650
+    },
+    {
+     "w": "hydrogen,",
+     "f": 1651,
+     "e": 1694
+    },
+    {
+     "w": "and",
+     "f": 1696,
+     "e": 1707
+    },
+    {
+     "w": "it",
+     "f": 1708,
+     "e": 1715
+    },
+    {
+     "w": "gets",
+     "f": 1717,
+     "e": 1731
+    },
+    {
+     "w": "thicker",
+     "f": 1733,
+     "e": 1757
+    },
+    {
+     "w": "with",
+     "f": 1759,
+     "e": 1773
+    },
+    {
+     "w": "every",
+     "f": 1775,
+     "e": 1792
+    },
+    {
+     "w": "second.",
+     "f": 1794,
+     "e": 1848
+    },
+    {
+     "w": "A",
+     "f": 1850,
+     "e": 1853
+    },
+    {
+     "w": "thousand",
+     "f": 1855,
+     "e": 1883
+    },
+    {
+     "w": "kilometres",
+     "f": 1884,
+     "e": 1919
+    },
+    {
+     "w": "down,",
+     "f": 1921,
+     "e": 1950
+    },
+    {
+     "w": "the",
+     "f": 1952,
+     "e": 1962
+    },
+    {
+     "w": "pressure",
+     "f": 1964,
+     "e": 1992
+    },
+    {
+     "w": "is",
+     "f": 1994,
+     "e": 2001
+    },
+    {
+     "w": "already",
+     "f": 2002,
+     "e": 2027
+    },
+    {
+     "w": "crushing,",
+     "f": 2029,
+     "e": 2071
+    },
+    {
+     "w": "and",
+     "f": 2073,
+     "e": 2084
+    },
+    {
+     "w": "the",
+     "f": 2085,
+     "e": 2096
+    },
+    {
+     "w": "sunlight",
+     "f": 2098,
+     "e": 2126
+    },
+    {
+     "w": "is",
+     "f": 2127,
+     "e": 2134
+    },
+    {
+     "w": "gone.",
+     "f": 2136,
+     "e": 2183
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "name": "S02",
+   "startFrame": 2200,
+   "endFrame": 4508,
+   "durationInFrames": 2308,
+   "startSec": 36.667,
+   "endSec": 75.133,
+   "text": "And then something truly bizarre happens. The hydrogen around you stops behaving like a gas. Squeezed by the weight of the entire planet, it turns into a liquid metal, an ocean of shining, electric hydrogen, bigger than the Earth itself. [VIEWER] A metal ocean. Inside a planet made of gas. Exactly. And that ocean is spinning. It acts like a giant dynamo, powering a magnetic field so huge that, if you could see it from Earth, it would look bigger than the full Moon. Jupiter is not a ball of gas. It is a machine. And it has been running for four and a half billion years.",
+   "lines": [
+    {
+     "speaker": "NARRATOR",
+     "text": "And then something truly bizarre happens. The hydrogen around you stops behaving like a gas. Squeezed by the weight of the entire planet, it turns into a liquid metal, an ocean of shining, electric hydrogen, bigger than the Earth itself.",
+     "f": 17,
+     "e": 911
+    },
+    {
+     "speaker": "VIEWER",
+     "text": "A metal ocean. Inside a planet made of gas.",
+     "f": 944,
+     "e": 1139
+    },
+    {
+     "speaker": "NARRATOR",
+     "text": "Exactly. And that ocean is spinning. It acts like a giant dynamo, powering a magnetic field so huge that, if you could see it from Earth, it would look bigger than the full Moon. Jupiter is not a ball of gas. It is a machine. And it has been running for four and a half billion years.",
+     "f": 1171,
+     "e": 2277
+    }
+   ],
+   "words": [
+    {
+     "w": "And",
+     "f": 17,
+     "e": 27
+    },
+    {
+     "w": "then",
+     "f": 29,
+     "e": 43
+    },
+    {
+     "w": "something",
+     "f": 45,
+     "e": 76
+    },
+    {
+     "w": "truly",
+     "f": 78,
+     "e": 95
+    },
+    {
+     "w": "bizarre",
+     "f": 97,
+     "e": 121
+    },
+    {
+     "w": "happens.",
+     "f": 123,
+     "e": 180
+    },
+    {
+     "w": "The",
+     "f": 182,
+     "e": 193
+    },
+    {
+     "w": "hydrogen",
+     "f": 194,
+     "e": 222
+    },
+    {
+     "w": "around",
+     "f": 224,
+     "e": 245
+    },
+    {
+     "w": "you",
+     "f": 247,
+     "e": 257
+    },
+    {
+     "w": "stops",
+     "f": 259,
+     "e": 276
+    },
+    {
+     "w": "behaving",
+     "f": 278,
+     "e": 306
+    },
+    {
+     "w": "like",
+     "f": 308,
+     "e": 322
+    },
+    {
+     "w": "a",
+     "f": 324,
+     "e": 327
+    },
+    {
+     "w": "gas.",
+     "f": 329,
+     "e": 372
+    },
+    {
+     "w": "Squeezed",
+     "f": 374,
+     "e": 402
+    },
+    {
+     "w": "by",
+     "f": 404,
+     "e": 411
+    },
+    {
+     "w": "the",
+     "f": 413,
+     "e": 423
+    },
+    {
+     "w": "weight",
+     "f": 425,
+     "e": 446
+    },
+    {
+     "w": "of",
+     "f": 447,
+     "e": 454
+    },
+    {
+     "w": "the",
+     "f": 456,
+     "e": 467
+    },
+    {
+     "w": "entire",
+     "f": 468,
+     "e": 489
+    },
+    {
+     "w": "planet,",
+     "f": 491,
+     "e": 527
+    },
+    {
+     "w": "it",
+     "f": 529,
+     "e": 536
+    },
+    {
+     "w": "turns",
+     "f": 538,
+     "e": 555
+    },
+    {
+     "w": "into",
+     "f": 557,
+     "e": 571
+    },
+    {
+     "w": "a",
+     "f": 572,
+     "e": 576
+    },
+    {
+     "w": "liquid",
+     "f": 578,
+     "e": 599
+    },
+    {
+     "w": "metal,",
+     "f": 600,
+     "e": 633
+    },
+    {
+     "w": "an",
+     "f": 635,
+     "e": 642
+    },
+    {
+     "w": "ocean",
+     "f": 643,
+     "e": 661
+    },
+    {
+     "w": "of",
+     "f": 663,
+     "e": 670
+    },
+    {
+     "w": "shining,",
+     "f": 671,
+     "e": 711
+    },
+    {
+     "w": "electric",
+     "f": 713,
+     "e": 740
+    },
+    {
+     "w": "hydrogen,",
+     "f": 742,
+     "e": 785
+    },
+    {
+     "w": "bigger",
+     "f": 787,
+     "e": 808
+    },
+    {
+     "w": "than",
+     "f": 809,
+     "e": 823
+    },
+    {
+     "w": "the",
+     "f": 825,
+     "e": 836
+    },
+    {
+     "w": "Earth",
+     "f": 837,
+     "e": 855
+    },
+    {
+     "w": "itself.",
+     "f": 857,
+     "e": 911
+    },
+    {
+     "w": "A",
+     "f": 944,
+     "e": 948
+    },
+    {
+     "w": "metal",
+     "f": 949,
+     "e": 967
+    },
+    {
+     "w": "ocean.",
+     "f": 969,
+     "e": 1019
+    },
+    {
+     "w": "Inside",
+     "f": 1021,
+     "e": 1042
+    },
+    {
+     "w": "a",
+     "f": 1043,
+     "e": 1047
+    },
+    {
+     "w": "planet",
+     "f": 1049,
+     "e": 1070
+    },
+    {
+     "w": "made",
+     "f": 1071,
+     "e": 1085
+    },
+    {
+     "w": "of",
+     "f": 1087,
+     "e": 1094
+    },
+    {
+     "w": "gas.",
+     "f": 1096,
+     "e": 1139
+    },
+    {
+     "w": "Exactly.",
+     "f": 1171,
+     "e": 1229
+    },
+    {
+     "w": "And",
+     "f": 1230,
+     "e": 1241
+    },
+    {
+     "w": "that",
+     "f": 1243,
+     "e": 1256
+    },
+    {
+     "w": "ocean",
+     "f": 1258,
+     "e": 1276
+    },
+    {
+     "w": "is",
+     "f": 1277,
+     "e": 1284
+    },
+    {
+     "w": "spinning.",
+     "f": 1286,
+     "e": 1347
+    },
+    {
+     "w": "It",
+     "f": 1349,
+     "e": 1356
+    },
+    {
+     "w": "acts",
+     "f": 1358,
+     "e": 1372
+    },
+    {
+     "w": "like",
+     "f": 1373,
+     "e": 1387
+    },
+    {
+     "w": "a",
+     "f": 1389,
+     "e": 1393
+    },
+    {
+     "w": "giant",
+     "f": 1394,
+     "e": 1412
+    },
+    {
+     "w": "dynamo,",
+     "f": 1414,
+     "e": 1449
+    },
+    {
+     "w": "powering",
+     "f": 1451,
+     "e": 1479
+    },
+    {
+     "w": "a",
+     "f": 1481,
+     "e": 1484
+    },
+    {
+     "w": "magnetic",
+     "f": 1486,
+     "e": 1514
+    },
+    {
+     "w": "field",
+     "f": 1516,
+     "e": 1533
+    },
+    {
+     "w": "so",
+     "f": 1535,
+     "e": 1542
+    },
+    {
+     "w": "huge",
+     "f": 1544,
+     "e": 1558
+    },
+    {
+     "w": "that,",
+     "f": 1559,
+     "e": 1588
+    },
+    {
+     "w": "if",
+     "f": 1590,
+     "e": 1597
+    },
+    {
+     "w": "you",
+     "f": 1599,
+     "e": 1609
+    },
+    {
+     "w": "could",
+     "f": 1611,
+     "e": 1629
+    },
+    {
+     "w": "see",
+     "f": 1630,
+     "e": 1641
+    },
+    {
+     "w": "it",
+     "f": 1643,
+     "e": 1650
+    },
+    {
+     "w": "from",
+     "f": 1651,
+     "e": 1665
+    },
+    {
+     "w": "Earth,",
+     "f": 1667,
+     "e": 1700
+    },
+    {
+     "w": "it",
+     "f": 1701,
+     "e": 1708
+    },
+    {
+     "w": "would",
+     "f": 1710,
+     "e": 1727
+    },
+    {
+     "w": "look",
+     "f": 1729,
+     "e": 1743
+    },
+    {
+     "w": "bigger",
+     "f": 1745,
+     "e": 1766
+    },
+    {
+     "w": "than",
+     "f": 1768,
+     "e": 1782
+    },
+    {
+     "w": "the",
+     "f": 1783,
+     "e": 1794
+    },
+    {
+     "w": "full",
+     "f": 1796,
+     "e": 1810
+    },
+    {
+     "w": "Moon.",
+     "f": 1811,
+     "e": 1858
+    },
+    {
+     "w": "Jupiter",
+     "f": 1860,
+     "e": 1884
+    },
+    {
+     "w": "is",
+     "f": 1886,
+     "e": 1893
+    },
+    {
+     "w": "not",
+     "f": 1895,
+     "e": 1905
+    },
+    {
+     "w": "a",
+     "f": 1907,
+     "e": 1911
+    },
+    {
+     "w": "ball",
+     "f": 1913,
+     "e": 1926
+    },
+    {
+     "w": "of",
+     "f": 1928,
+     "e": 1935
+    },
+    {
+     "w": "gas.",
+     "f": 1937,
+     "e": 1980
+    },
+    {
+     "w": "It",
+     "f": 1982,
+     "e": 1989
+    },
+    {
+     "w": "is",
+     "f": 1991,
+     "e": 1998
+    },
+    {
+     "w": "a",
+     "f": 2000,
+     "e": 2003
+    },
+    {
+     "w": "machine.",
+     "f": 2005,
+     "e": 2062
+    },
+    {
+     "w": "And",
+     "f": 2064,
+     "e": 2075
+    },
+    {
+     "w": "it",
+     "f": 2076,
+     "e": 2083
+    },
+    {
+     "w": "has",
+     "f": 2085,
+     "e": 2096
+    },
+    {
+     "w": "been",
+     "f": 2097,
+     "e": 2111
+    },
+    {
+     "w": "running",
+     "f": 2113,
+     "e": 2138
+    },
+    {
+     "w": "for",
+     "f": 2139,
+     "e": 2150
+    },
+    {
+     "w": "four",
+     "f": 2152,
+     "e": 2165
+    },
+    {
+     "w": "and",
+     "f": 2167,
+     "e": 2178
+    },
+    {
+     "w": "a",
+     "f": 2180,
+     "e": 2183
+    },
+    {
+     "w": "half",
+     "f": 2185,
+     "e": 2199
+    },
+    {
+     "w": "billion",
+     "f": 2201,
+     "e": 2225
+    },
+    {
+     "w": "years.",
+     "f": 2227,
+     "e": 2277
+    }
+   ]
+  }
+ ]
+}

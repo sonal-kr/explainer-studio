@@ -1,0 +1,8 @@
+node_modules/
+out/
+build/
+coldframe-bundle/
+coldframe-out/
+.env
+.DS_Store
+Thumbs.db
