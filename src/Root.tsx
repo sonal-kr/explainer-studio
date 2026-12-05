@@ -1,9 +1,9 @@
-import React from "react";
+﻿import React from "react";
 import { Composition, Folder } from "remotion";
 import { FPS, H, W } from "./kit/theme";
 import { FullComposition, SceneComposition } from "./kit/video";
 import { VIDEOS } from "./videos/registry.generated";
-import { KitSheet, CharacterSheet, HeroFrame } from "./showcase/Showcase";
+import { KitSheet, CharacterSheet, HeroFrame, CloseUp } from "./showcase/Showcase";
 
 /**
  * Composition ids:
@@ -16,6 +16,7 @@ export const RemotionRoot: React.FC = () => (
     <Folder name="Kit">
       <Composition id="Kit-Sheet" component={KitSheet} durationInFrames={600} fps={FPS} width={W} height={H} />
       <Composition id="Kit-Hero" component={HeroFrame} durationInFrames={600} fps={FPS} width={W} height={H} />
+      <Composition id="Kit-CloseUp" component={CloseUp} durationInFrames={600} fps={FPS} width={W} height={H} />
       <Composition id="Kit-Characters" component={CharacterSheet} durationInFrames={600} fps={FPS} width={W} height={H} />
     </Folder>
     {VIDEOS.map((v) => (

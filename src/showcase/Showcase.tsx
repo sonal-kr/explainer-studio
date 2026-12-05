@@ -93,6 +93,22 @@ export const CharacterSheet: React.FC = () => {
   );
 };
 
+/** Big close-up of the characters, to judge the finish (faces, shading, rim light). */
+export const CloseUp: React.FC = () => (
+  <AbsoluteFill>
+    <Backdrop mood="tech" />
+    <Place x={420} y={560}>
+      <You size={860} pose="wave" expression="happy" seed="c1" />
+    </Place>
+    <Place x={1100} y={560}>
+      <You size={860} pose="point" expression="curious" look={[1, 0]} skin="light" seed="c2" rim={C.rose.light} />
+    </Place>
+    <Place x={1620} y={520}>
+      <Nova size={360} emotion="happy" pose="wave" seed="c3" />
+    </Place>
+  </AbsoluteFill>
+);
+
 /** One hero frame that shows the whole look: world, glow, depth, both characters. */
 export const HeroFrame: React.FC = () => {
   return (

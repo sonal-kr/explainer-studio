@@ -1,7 +1,7 @@
-/**
- * NOVA — the channel mascot. A small floating aqua creature with a glossy, jelly-like body and a
+﻿/**
+ * NOVA â€” the channel mascot. A small floating aqua creature with a glossy, jelly-like body and a
  * mango orbit ring carrying a tiny moon (a nod to atoms, planets and cells: space, tech and medicine).
- * Nova never speaks; it reacts, points, and guides the eye. Use it 0–2 times per scene.
+ * Nova never speaks; it reacts, points, and guides the eye. Use it 0â€“2 times per scene.
  *
  *  <Nova size={220} emotion="happy" pose="wave" look={[1, 0]} in={cue} />
  *
@@ -96,9 +96,9 @@ export const Nova: React.FC<{
       <circle cx={px - 6} cy={py - 4} r={5.5} fill={C.cream} />
       <circle cx={px + 5} cy={py + 9} r={2.2} fill={C.cream} opacity={0.85} />
       {lid > 0 && (
-        <g transform={`rotate(${side * lidTilt})`}>
+        <g transform={`rotate(${side * lidTilt})`} clipPath={`url(#${id}eye)`}>
           <rect x={-24} y={-30} width={48} height={4 + 52 * lid} fill={t.base} />
-          <rect x={-24} y={-30 + 52 * lid} width={48} height={4} rx={2} fill={t.deep} />
+          <rect x={-24} y={-30 + 52 * lid} width={48} height={3.5} rx={1.75} fill={t.deep} />
         </g>
       )}
     </g>
@@ -154,6 +154,9 @@ export const Nova: React.FC<{
             <stop offset="60%" stopColor={C.orchid.base} />
             <stop offset="100%" stopColor={C.orchid.deep} />
           </radialGradient>
+          <clipPath id={`${id}eye`}>
+            <ellipse rx={21.5} ry={25.5} />
+          </clipPath>
           <clipPath id={`${id}c`}>
             <path d={BODY} />
           </clipPath>
