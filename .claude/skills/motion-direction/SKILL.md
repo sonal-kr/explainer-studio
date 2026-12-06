@@ -38,6 +38,8 @@ Helpers: `useSpring(start, preset)`, `springAt(frame, fps, start, preset)`, `use
 - `<Camera keys={[{ f, x, y, zoom }...]}>` with `<Layer depth>` children. Moves ease in/out automatically.
 - Typical moves: slow push-in on a reveal (zoom 1 → 1.15 over 3–5 s), whip to a new subject (x change in 20–30
   frames), dramatic zoom-through into an object to change scale (zoom → 4+ then cut to the inside world).
+- Before a big zoom, make sure nothing being zoomed into uses `<Glow>` or a CSS filter: use `<Halo>` / gradients.
+  Filters are drawn at full 4K size each frame; a filtered object at zoom 3+ can make one cloud chunk take hours.
 - Parallax: background depth 0.1–0.3, subject 1, foreground 1.3–1.6.
 
 ## Transitions

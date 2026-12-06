@@ -5,7 +5,7 @@
 import React from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
 import {
-  AtomModel, Backdrop, BigNumber, Bacterium, Blob, C, Cell, Chip, Comet, DNA, FONT, Gear, Glow, HUES, Label, MOODS, MoodName,
+  AtomModel, Backdrop, BigNumber, Bacterium, Blob, C, Cell, Chip, Comet, DNA, FONT, Gear, Glow, Halo, HUES, Label, MOODS, MoodName,
   Network, Nova, NovaEmotion, NovaPose, Particles, Place, Planet, Sparkle, Sun, Virus, You, YouExpression, YouPose, Asteroid, alpha,
 } from "../kit";
 
@@ -116,9 +116,9 @@ export const HeroFrame: React.FC = () => {
       <Backdrop mood="deepspace" />
       <Particles count={40} hue="orchid" seed="h1" maxR={3} />
       <Place x={1250} y={470}>
-        <Glow color={C.mango.base} size={60} intensity={0.55}>
+        <Halo color={C.mango.base} size={60} intensity={0.55}>
           <Planet size={720} tone={{ light: "#FFE2AE", base: "#F2A65E", deep: "#B4553F" }} bands spin={0.35} seed="jup" spot="coral" />
-        </Glow>
+        </Halo>
       </Place>
       <Place x={1680} y={170}><Planet size={110} hue="aqua" bands={false} craters seed="m1" /></Place>
       <Place x={260} y={190}><Planet size={90} hue="coral" bands={false} craters seed="m2" /></Place>

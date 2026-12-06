@@ -28,7 +28,9 @@ Source lives in `src/kit/` — open a file only if you need more detail than thi
 ## Atmosphere — `atmosphere.tsx`
 - `<Backdrop mood="space" stars? glows? vignette? starDrift?>` — full background world
 - `<Stars count seed drift twinkle>` · `<LightBlob x y r color opacity>` · `<Vignette>`
-- `<Glow color size intensity>{child}</Glow>` — soft light around any shape
+- `<Glow color size intensity fast?>{child}</Glow>` — soft light around a SMALL shape (CSS filter)
+- `<Halo color size intensity>{child}</Halo>` — cheap round glow (gradient) for planets, suns, cells, anything big or zoomed into
+- **Speed rule:** never put `<Glow>` or any CSS filter (drop-shadow, blur) on a big object or on anything the camera zooms into. Filters are redrawn at full 4K size every frame; one cloud chunk can take hours. Use `<Halo>` (or `<Glow fast>`) instead.
 - Grain is added by the scene shell automatically.
 
 ## Shading — `shading.tsx` (for your own SVG drawings)

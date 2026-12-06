@@ -27,7 +27,10 @@ science-explainer animation, but **all characters, colours and designs are our o
 3. Shading: gradient light→base→deep from the top-left light + a crisp shadow crescent (`deep`, ~50% opacity) on the
    far side + a thin rim light on the lit edge. `ShadedCircle` does this for round things; copy the idea for others.
 4. A small glossy `Shine` on round, shiny objects.
-5. **Glow** (`<Glow>`) only on things that emit light or are the focus: stars, screens, energy, the key object. Not everything.
+5. **Glow** only on things that emit light or are the focus: stars, screens, energy, the key object. Not everything.
+   Small things: `<Glow>`. Big things (planets, suns, cells) and anything the camera zooms into: `<Halo>` or `<Glow fast>`.
+   **Never use `<Glow>`/CSS filters (drop-shadow, blur) on big objects or zoomed things:** filters are drawn at full
+   4K size every frame and can make one cloud chunk take hours.
 6. Big objects get a soft drop shadow or ground ellipse in `alpha(C.ink, .25)` when standing on something.
 7. Film grain is added automatically by the scene shell. Don't add another.
 

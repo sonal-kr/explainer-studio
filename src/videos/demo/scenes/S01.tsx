@@ -5,7 +5,7 @@
 import React from "react";
 import { AbsoluteFill, Sequence, interpolate, useCurrentFrame } from "remotion";
 import {
-  Backdrop, BigNumber, C, Camera, Glow, Label, Layer, Nova, Particles, Place, Planet, SceneComponent, Tone,
+  Backdrop, BigNumber, C, Camera, Halo, Label, Layer, Nova, Particles, Place, Planet, SceneComponent, Tone,
   alpha, blobPath, float, isSpeaking, popStyle, rndRange, springAt, useCue, useScene, useSpring, You, mix,
 } from "../../../kit";
 
@@ -91,9 +91,9 @@ const S01: SceneComponent = () => {
           <Layer depth={1}>
             <Place>
               <div style={popStyle(jIn)}>
-                <Glow color={JUPITER.base} size={40} intensity={0.6}>
+                <Halo color={JUPITER.base} size={40} intensity={0.6}>
                   <Planet size={560} tone={JUPITER} bands spin={0.35} seed="jup" />
-                </Glow>
+                </Halo>
               </div>
             </Place>
             {smalls.map((p, i) => {

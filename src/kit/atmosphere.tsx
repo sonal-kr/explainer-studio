@@ -2,7 +2,8 @@
  * Atmosphere: the things that make a flat scene feel rich.
  *  <Backdrop mood="space" />   gradient world + ambient light blobs + stars + vignette
  *  <Grain />                   film grain on top of everything (SceneShell adds it for you)
- *  <Glow color size>           soft light around any child
+ *  <Glow color size>           soft light around any child (CSS filter: SMALL things only)
+ *  <Halo color size>           cheap round glow behind a child (gradient: planets, suns, big or zoomed things)
  *  <LightBlob>                 a big soft coloured light in the background
  */
 import React from "react";
@@ -109,22 +110,65 @@ export const Backdrop: React.FC<{ mood: MoodName; stars?: boolean; glows?: boole
 };
 
 /**
- * Glow around any child (uses drop-shadow so it follows the real shape).
- * size: px of blur at 1080p. Two layered shadows = soft core + wide halo.
+ * Halo: a soft round glow behind the child, drawn with a radial gradient (no CSS filter).
+ * Costs almost nothing at any size, so use it for big objects and anything the camera zooms into.
+ * Assumes the child is roughly round and fills its box (planets, suns, cells, Nova).
+ * size: px the glow reaches past the child's edge (at 1080p).
  */
-export const Glow: React.FC<{ color: string; size?: number; intensity?: number; children: React.ReactNode; style?: React.CSSProperties }> = ({
+export const Halo: React.FC<{ color: string; size?: number; intensity?: number; children: React.ReactNode; style?: React.CSSProperties }> = ({
   color,
   size = 24,
   intensity = 1,
   children,
   style,
-}) => (
-  <div
-    style={{
-      filter: `drop-shadow(0 0 ${size * 0.35}px ${alpha(color, 0.9 * intensity)}) drop-shadow(0 0 ${size}px ${alpha(color, 0.55 * intensity)})`,
-      ...style,
-    }}
-  >
-    {children}
-  </div>
-);
+}) => {
+  const reach = size * 1.6;
+  const a = (k: number) => alpha(color, Math.min(1, k * intensity));
+  return (
+    <div style={{ position: "relative", ...style }}>
+      <div
+        style={{
+          position: "absolute",
+          inset: -reach,
+          borderRadius: "50%",
+          pointerEvents: "none",
+          // inner part hides under the child; the visible ring fades from the child's edge outwards
+          background: `radial-gradient(circle closest-side, ${a(0.85)} 0%, ${a(0.85)} calc(100% - ${reach}px), ${a(0.45)} calc(100% - ${reach * 0.72}px), ${a(0.14)} calc(100% - ${reach * 0.35}px), ${a(0)} 100%)`,
+        }}
+      />
+      <div style={{ position: "relative" }}>{children}</div>
+    </div>
+  );
+};
+
+/**
+ * Glow around any child (uses drop-shadow so it follows the real shape).
+ * size: px of blur at 1080p. Two layered shadows = soft core + wide halo.
+ *
+ * SPEED RULE: CSS filters are redrawn at full 4K size on every frame. On a big object, or anything the
+ * camera zooms into, one cloud chunk can take HOURS. Use <Glow> only on small things (stars, icons,
+ * labels, small screens). For planets, suns, cells and other big/round things use <Halo>, or pass
+ * `fast` (draws a <Halo> instead of the filter).
+ */
+export const Glow: React.FC<{ color: string; size?: number; intensity?: number; fast?: boolean; children: React.ReactNode; style?: React.CSSProperties }> = ({
+  color,
+  size = 24,
+  intensity = 1,
+  fast = false,
+  children,
+  style,
+}) =>
+  fast ? (
+    <Halo color={color} size={size} intensity={intensity} style={style}>
+      {children}
+    </Halo>
+  ) : (
+    <div
+      style={{
+        filter: `drop-shadow(0 0 ${size * 0.35}px ${alpha(color, 0.9 * intensity)}) drop-shadow(0 0 ${size}px ${alpha(color, 0.55 * intensity)})`,
+        ...style,
+      }}
+    >
+      {children}
+    </div>
+  );
