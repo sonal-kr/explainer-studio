@@ -13,7 +13,7 @@ Topic: medicine (human vision / perception) · Length 9:28 · 13 scenes (`scenes
 | S04 | ✅ done, approved by Sonal (Dec 2026). Feed clamp, signal slider, TV director (one line only) |
 | S05 | ✅ done, approved by Sonal (Dec 2026). Phone delay timeline, broken bulb, day of holes, hallway + `WallClock` (`Hallway`/`WallClock`/`tickAngle` now in `parts.tsx`) |
 | S06 | ✅ done, approved by Sonal (Dec 2026). Chronostasis: stretched film strip, patch job |
-| S07 | 🟡 draft 1 rendering (1080p). Plan rewritten: eye cut-away (optic nerve, retina, no sensors), blind wedges, head vanishes across a room, King Charles II court, test card lead-in |
+| S07 | 🟡 draft 2 rendering (1080p). Plan rewritten: eye cut-away (optic nerve, retina, no sensors), blind wedges, head vanishes across a room, King Charles II court, test card lead-in |
 | S08–S13 | ⚠️ the files in `plans/` are OLD drafts (a rejected "TV control room" metaphor + old dark style). **Rewrite the plan of the scene first** (step 0 below), then build |
 
 ## Hard decisions agreed with Sonal (do not change)

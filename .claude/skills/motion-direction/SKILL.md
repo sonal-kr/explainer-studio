@@ -136,3 +136,13 @@ Scale pulse on `pop`, colour flash, `<Burst>`, camera punch-in (zoom +0.08 in 10
   while it moves (the feed is cut), so it matches saccadic masking and needs no blur.
 - Flicker beats (vision "going dark" 3× a second, a broken bulb) stay photosensitivity-safe: < 3 dims per second,
   partial (≤ 45 % `NB.night`), the bulb changes only its glass and halo, never a full-frame flash.
+
+## Lessons from blind-40-minutes S07 (cloud render, Dec 2026)
+
+- A pop-in (`popIn` scale) on a group scales EVERYTHING in it toward the origin: a far object in the same group
+  (the brain at the end of the optic nerve) gets pulled into view for ~10 frames, then slides back out. Keep objects
+  that should stay off-screen (or are revealed later by a camera move) outside the popped group.
+- Blind-spot "head disappears": draw the set again inside an `ellipse()` CSS clip at the blind-spot oval, on top of
+  the people. Wherever the oval goes, people vanish and the wall shows through (no fade, no blur). Check the oval's
+  and the "+" START positions too: the "+" must sit on plain wall, not on a face or a picture frame, and the oval
+  must glide ONTO the head on the cue word (S07 draft 1 had the "+" start on the person's face).

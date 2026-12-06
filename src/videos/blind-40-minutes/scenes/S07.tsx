@@ -176,7 +176,6 @@ const EyeSection: React.FC<{ c: Cues }> = ({ c }) => {
   const sig = frame >= c.cable - 12;
   return (
     <>
-      <Brain cx={BRAIN.x} cy={BRAIN.y} s={1} glow={0.45} />
       <svg width={1920} height={1080} style={{ position: "absolute", overflow: "visible" }}>
         {/* the optic nerve: a thick cable from the back of the eye to the brain */}
         <path d={nPath} transform="translate(0 12)" stroke={shadeOf(NB.yellow, 0.25)} strokeWidth={70} strokeLinecap="round" fill="none" />
@@ -253,6 +252,8 @@ const ShotC: React.FC<{ c: Cues }> = ({ c }) => {
         })}
       </svg>
       <AbsoluteFill style={{ transform: `translate(${960 - cam.cx * cam.z}px, ${540 - cam.cy * cam.z}px) scale(${cam.z})`, transformOrigin: "0 0" }}>
+        {/* the brain stays out of the eye's pop-in (it would be pulled into view while the eye scales up) */}
+        <Brain cx={BRAIN.x} cy={BRAIN.y} s={1} glow={0.45} />
         <AbsoluteFill style={{ transform: `scale(${eye.scale})`, transformOrigin: `${EYE.x}px ${EYE.y}px`, opacity: eye.opacity }}>
           <EyeSection c={c} />
         </AbsoluteFill>
@@ -503,7 +504,7 @@ const H_RING = { rx: 58, ry: 72 };
 const H_DX = 2.7 * 2 * H_RING.rx;
 const MUM = { x: 1330, size: 480 };
 const H_HEAD_Y = 444;
-const fixH = (frame: number, fps: number, c: Cues): P => [springKeys([[c.head - 14, MUM.x - H_DX]], MUM.x - H_DX + 300, frame, fps), H_HEAD_Y];
+const fixH = (frame: number, fps: number, c: Cues): P => [springKeys([[c.head - 14, MUM.x - H_DX]], MUM.x - H_DX - 317, frame, fps), H_HEAD_Y];
 const H_PUSH = (frame: number) => interpolate(frame, [T.GH, T.HI], [1, 1.06], ease);
 const ShotH: React.FC<{ c: Cues }> = ({ c }) => {
   const frame = useCurrentFrame();
