@@ -42,6 +42,41 @@ export const C = {
   mist: "#D3DBFF", // pale cool highlight
 } as const;
 
+/**
+ * NEON BRIGHT palette (house style v3, Dec 2026 — see the cinematic-style skill).
+ * Bright, saturated, flat. Every hue has light / base / deep for 2–3 step flat shading.
+ * Darkest allowed tone in this style is `NB.night` (deep violet) — never black.
+ */
+export const NB = {
+  grass: { light: "#B9FA3C", base: "#6FDC2E", deep: "#24A02E" }, // lawns, leaves, "alive"
+  leaf: { light: "#3BE87A", base: "#0DB548", deep: "#067A40" }, // trees, hedges, deep greens
+  mint: { light: "#C2FFD8", base: "#86FCC4", deep: "#2EE6A4" }, // calm skies, lab, clean light
+  cyan: { light: "#8CFFF6", base: "#1FF0E6", deep: "#00A8C8" }, // water, eye iris, signals
+  blue: { light: "#5CBCFF", base: "#1E7BFF", deep: "#2233D9" }, // sky/ocean, depth, cool
+  violet: { light: "#A06BFF", base: "#6A1FF0", deep: "#3E0AA8" }, // night, shadows of cool scenes
+  magenta: { light: "#FF6FB5", base: "#F2176E", deep: "#A10C4F" }, // biology, body, energy
+  pink: { light: "#FFC2DE", base: "#FF8EC2", deep: "#D9578F" }, // brain, soft tissue, blush
+  red: { light: "#FF7A6E", base: "#E8323C", deep: "#A8162E" }, // danger, cricket ball, alarm
+  orange: { light: "#FFB83D", base: "#FF7A0A", deep: "#D9420F" }, // warmth, sunsets, heat
+  yellow: { light: "#FFF3A3", base: "#FFE14D", deep: "#F2B21B" }, // sun, rays, highlights, labels
+  cream: { light: "#FFFDF5", base: "#FFF4DA", deep: "#E9D7B5" }, // "white" shapes, eyes, text
+  lilac: { light: "#E2CCFF", base: "#C29BFF", deep: "#8F5CF0" }, // pale far layers, buildings
+  // hue-shifted darks of the reference look: shadows go toward plum / teal, never grey or black
+  plum: { light: "#B8209E", base: "#820A78", deep: "#52005A" }, // character shadows, dark clothes, trunks
+  teal: { light: "#0FA08C", base: "#006A6A", deep: "#003D47" }, // deep foliage shadow, dark greens
+  periwinkle: { light: "#C9C8FF", base: "#A7A4FF", deep: "#7A6CF5" }, // sidewalks, paths, cool shaded walls
+  night: "#24114F", // darkest background (deep violet) — use instead of black
+  dusk: "#3B1F86", // dark backgrounds, night skies
+  // skin tones (light, base, deep)
+  skinLight: { light: "#FFD9C2", base: "#F6B996", deep: "#D98A6A" },
+  skinMedium: { light: "#F5B48D", base: "#E08A5F", deep: "#B0603E" },
+  skinDeep: { light: "#C98A66", base: "#9C5A3C", deep: "#6E3A26" },
+  skinPeach: { light: "#FFA898", base: "#FF7F72", deep: "#E0506A" }, // coral-pink skin of the reference look
+} as const;
+
+/** Hue-shifted shadow: the deep tone pushed toward plum (the reference art never uses plain dark shadows). */
+export const shadeOf = (t: Tone, amount = 0.28) => mix(t.deep, NB.plum.deep, amount);
+
 export type HueName = "aqua" | "coral" | "mango" | "lime" | "sky" | "orchid" | "rose";
 export const HUES: HueName[] = ["aqua", "coral", "mango", "lime", "sky", "orchid", "rose"];
 
@@ -58,12 +93,24 @@ export const MOODS = {
   earth: { bg: ["#8FE3FF", "#3D7BE0"], glows: ["#FFD98A", "#FFFFFF"], accents: ["lime", "mango", "coral"], stars: false },
   sunset: { bg: ["#FFB86B", "#C2416A"], glows: ["#FFD98A", "#FF4FA3"], accents: ["orchid", "aqua", "cream"], stars: false },
   void: { bg: ["#151036", "#151036"], glows: ["#A65BFF", "#A65BFF"], accents: ["mango", "aqua"], stars: false },
+  // ── NEON BRIGHT moods (house style v3) ──
+  brightDay: { bg: ["#D4FFEE", "#7CC6FF"], glows: ["#FFF3A3", "#9DF5D8"], accents: ["lime", "coral", "mango"], stars: false }, // mint sky, sunny outdoor
+  brightGrass: { bg: ["#C4F55E", "#3FA535"], glows: ["#FFF3A3", "#9DF5D8"], accents: ["coral", "orchid", "sky"], stars: false }, // lawns, gardens, isometric worlds
+  brightBody: { bg: ["#F2176E", "#A10C4F"], glows: ["#FF6FB5", "#FFC35C"], accents: ["lime", "aqua", "mango"], stars: false }, // inside the body / eye
+  brightOcean: { bg: ["#7CC6FF", "#2A44D6"], glows: ["#A8FBFF", "#D4FFEE"], accents: ["mango", "rose", "lime"], stars: false }, // water, cool calm
+  brightDusk: { bg: ["#FFC35C", "#6A2FD8"], glows: ["#FFE14D", "#FF6FB5"], accents: ["aqua", "lime", "rose"], stars: false }, // sunset, warm evening
+  brightNight: { bg: ["#3B1F86", "#24114F"], glows: ["#6A2FD8", "#47E6F0"], accents: ["mango", "aqua", "rose"], stars: true }, // night, stadium, dark moments
+  brightLab: { bg: ["#D4FFEE", "#4FD6B4"], glows: ["#FFFDF5", "#A8FBFF"], accents: ["orchid", "coral", "sky"], stars: false }, // clean lab, diagrams
+  brightRoom: { bg: ["#F1E4FF", "#A98BE0"], glows: ["#FFF3A3", "#FFC2DE"], accents: ["coral", "aqua", "mango"], stars: false }, // interiors, bedroom, mansion
 } as const;
 export type MoodName = keyof typeof MOODS;
 
 /** Spring presets. Use these names in scene plans ("pop in", "soft drift" ...). */
 export const SPRINGS = {
-  pop: { damping: 11, stiffness: 170, mass: 0.7 }, // things appearing — small overshoot
+  // ── house motion v2 (Dec 2026, see motion-direction skill) ──
+  pop: { damping: 12, stiffness: 180, mass: 0.7 }, // inflate / pop: 0 -> ~1.06 overshoot -> 1. icons, nodes, labels, characters appearing
+  slide: { damping: 20, stiffness: 130, mass: 0.9 }, // glide: fast start, soft zero-bounce landing. camera pans, panels, character travel
+  snap: { damping: 26, stiffness: 320, mass: 0.5 }, // mechanical snap: ultra fast, no wobble. switches, dials, eye darts
   snappy: { damping: 16, stiffness: 260, mass: 0.6 }, // UI-like, fast, tiny overshoot
   soft: { damping: 22, stiffness: 80, mass: 1 }, // big objects, camera-ish moves
   wobble: { damping: 7, stiffness: 140, mass: 0.6 }, // jelly / comedic emphasis

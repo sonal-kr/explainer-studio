@@ -74,3 +74,64 @@ export const blink = (frame: number, seed = "b", everySec = 3.2, fps = 60) => {
   if (t < 9) return interpolate(t, [4, 9], [0.08, 1]);
   return 1;
 };
+
+/* ──────────────────────────────────────────────────────────────────────────────
+ * HOUSE MOTION v2 — Sonal's kinetic spec (Dec 2026). Full rules: motion-direction skill.
+ * Springs: SPRINGS.pop (inflate, ~6% overshoot), SPRINGS.slide (glide, no bounce), SPRINGS.snap (no wobble).
+ * Never Easing.linear for UI, characters or camera.
+ * ────────────────────────────────────────────────────────────────────────────── */
+const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+
+/** Opacity 0 -> 1 over the first 5 frames after `at` (pair with every scale-from-0 entrance). */
+export const fadeIn5 = (frame: number, at: number) => interpolate(frame - at, [0, 5], [0, 1], clamp);
+
+/** Inflate / pop entrance: scale 0 -> ~1.06 -> 1 with a 5-frame fade-in. */
+export const popIn = (frame: number, fps: number, at: number) => ({
+  scale: Math.max(0, spring({ frame: frame - at, fps, config: SPRINGS.pop })),
+  opacity: fadeIn5(frame, at),
+});
+export const popInStyle = (frame: number, fps: number, at: number, origin = "50% 50%"): React.CSSProperties => {
+  const p = popIn(frame, fps, at);
+  return { transform: `scale(${p.scale})`, opacity: p.opacity, transformOrigin: origin };
+};
+
+/**
+ * Glide from `from` to `to` starting at `at` (slide spring), with ANTICIPATION:
+ * a pull backward of `pull` (5–10 %) of the distance over the 5 frames before `at`.
+ */
+export const glide = (frame: number, fps: number, at: number, from: number, to: number, pull = 0.08, preset: SpringName = "slide") => {
+  const s = spring({ frame: frame - at, fps, config: SPRINGS[preset] });
+  const back = interpolate(frame, [at - 5, at, at + 6], [0, 1, 0], { ...clamp, easing: Easing.inOut(Easing.quad) });
+  return from + (to - from) * s - (to - from) * pull * back;
+};
+
+/** Per-frame velocity of any frame -> value function (px per frame). */
+export const velocity = (fn: (f: number) => number, frame: number) => fn(frame) - fn(frame - 1);
+
+/**
+ * SQUASH & STRETCH from speed: at peak speed stretch along the travel axis to (1.25, 0.85), back to (1, 1) at rest.
+ * Returns scale along / across the travel axis; rotate your element to the travel angle to apply it.
+ */
+export const squashStretch = (speed: number, peakSpeed: number) => {
+  const k = Math.min(1, Math.abs(speed) / Math.max(1e-6, peakSpeed));
+  return { along: 1 + 0.25 * k, across: 1 - 0.15 * k };
+};
+
+/** FOLLOW-THROUGH: sample the same motion `frames` (2–3) later than the body. */
+export const lagged = (fn: (f: number) => number, frame: number, frames = 3) => fn(frame - frames);
+
+/** STAGGERED CASCADE: start frame of item i, 3–5 frames apart (never the same frame). */
+export const cascade = (i: number, start = 0, gap = 4) => start + i * gap;
+
+/** CONTINUOUS MICRO-LIFE for every resting object: vertical float (±6 px) + gentle tilt (±1.8°). */
+export const microLife = (frame: number, offset = 0) => ({
+  y: Math.sin((frame + offset) / 28) * 6,
+  rot: Math.sin((frame + offset) / 40) * 1.8,
+});
+export const microLifeStyle = (frame: number, offset = 0): React.CSSProperties => {
+  const m = microLife(frame, offset);
+  return { transform: `translateY(${m.y}px) rotate(${m.rot}deg)` };
+};
+
+/** SLOW ORBITAL DRIFT for background rings, stars, motes (degrees). */
+export const orbitDrift = (frame: number, speed = 0.08) => (frame * speed) % 360;

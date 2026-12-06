@@ -1,56 +1,85 @@
 ---
 name: motion-direction
-description: How things move in this channel's videos (springs, timing to the voice, camera, transitions, idle life). Read before animating a scene.
+description: How things move in this channel's videos (house motion v2 - Sonal's kinetic spec: pop/slide/snap springs, anticipation, squash-stretch, follow-through, cascades, micro-life, geometric transitions, timing to the voice). Read before animating a scene.
 ---
 
-# Motion direction
+# Motion direction — house motion v2 (Sonal's kinetic spec, Dec 2026)
+
+Tactile, physics-driven 2D vector motion everywhere. **Never `Easing.linear`** for UI, characters or camera.
+Live reference: composition `Kit-MotionDemo` (`src/showcase/MotionDemo.tsx`) uses every rule below.
+
+## 1. The three signature springs (`SPRINGS` in theme.ts, 60 fps)
+
+| Name | Config | Use |
+|---|---|---|
+| `pop` (inflate) | damping 12, stiffness 180, mass 0.7 | scale 0 -> ~1.06 (6 % overshoot) -> 1. Icons, nodes, labels, characters appearing |
+| `slide` (glide) | damping 20, stiffness 130, mass 0.9 | fast start, soft zero-bounce landing. Camera pans, panels, character travel |
+| `snap` (mechanical) | damping 26, stiffness 320, mass 0.5 | ultra fast, zero wobble. Switches, dials, toggles, eye darts |
+
+Older presets (`snappy`, `soft`, `wobble`, `heavy`) stay for special cases only (exits, planets, comic jelly).
+
+Helpers (`src/kit/motion.ts`): `popIn(frame, fps, at)` / `popInStyle(...)` (scale + 5-frame fade-in),
+`glide(frame, fps, at, from, to, pull)` (slide spring with anticipation), `velocity(fn, frame)`,
+`squashStretch(speed, peakSpeed)`, `lagged(fn, frame, 3)`, `cascade(i, start, gap)`, `microLife(frame, offset)`,
+`microLifeStyle(...)`, `orbitDrift(frame)`, `fadeIn5(frame, at)`.
+
+## 2. Anticipation, squash & stretch, follow-through
+
+- **Anticipation:** before anything exits or launches, pull it back 5–10 % of the move over 4–5 frames.
+  `glide(...)` does this for you (`pull = 0.08` default).
+- **Squash & stretch:** at peak speed (eye darts, projectiles, whips) stretch along the travel axis to
+  `(1.25, 0.85)` for 2–3 frames, back to `(1, 1)` on landing: `squashStretch(velocity(fn, frame), peak)`.
+  `<Person eyeSquash={[along, across]} pupil={[x, y]}>` for eye darts (drive `pupil` with `snap`).
+- **Follow-through:** secondary details (hair, limbs, orbiting icons) lag the body by 2–3 frames:
+  `lagged(fn, frame, 3)`. `<Person hairSwing={...}>` takes the lagged body velocity for the ponytail.
+
+## 3. Staggered cascade — no simultaneous pops
+
+Never start a group on the same frame. Stagger entrances, particles and grid items **3–5 frames** apart:
+`cascade(i, start, 4)`. Vary size/seed so groups feel natural.
+
+## 4. Continuous micro-life — no frame is ever frozen
+
+Every resting object moves:
+- vertical float `Math.sin((frame + offset) / 28) * 6` px and gentle tilt `Math.sin((frame + offset) / 40) * 1.8`°
+  -> `microLife(frame, offset)`; give each object its own offset.
+- background rings, stars, motes: slow orbital drift `(frame * 0.08) % 360` -> `orbitDrift(frame)`.
+- characters breathe and blink (built in), trees sway, clouds drift, `<Camera>` handheld drift stays on.
+
+## 5. Geometric transitions — zero plain crossfades (`src/kit/transitions.tsx`, 16–20 frames)
+
+| Component | What it does |
+|---|---|
+| `<IrisWipe at a b color x y>` | a solid colour circle expands from a focal point (scale 0 -> 35) and reveals the next shot |
+| `<DiveZoom at a b x y maxScale>` | match-cut dive: zoom into a round element (pupil, lens, clock) until it fills the screen; `b`'s background = that element's colour |
+| `<WhipSlide at a b>` | outgoing shot slides 0 -> -1920 on `slide`, incoming glides 1920 -> 0 right behind it |
+
+Use ≥ 2 different ones per scene. Scene entrances (`S07.enter`): `"iris"`, `"slide"`, `"zoom"`, `"fade"` (now a
+violet colour iris, not an opacity fade), `"cut"`. Element exits: shrink with `snap`, slide off with `glide`, or
+transform into the next thing. Never just fade.
+
+## 6. Clean flat vector rendering
+
+- No black outlines or strokes on characters/shapes; separate layers with colour contrast, soft gradients and
+  soft plum ground shadows.
+- Every `scale(0 -> 1)` entrance gets a 0–5 frame opacity fade-in (`popIn`, `<Person in>`, `<Label in>` do it).
 
 ## Timing to the voice
 
 - Every important visual change is tied to a cue word: `const f = useCue("billion")`.
 - Start the motion **4–8 frames before** the word (`f - 6`) so it lands on the word; big camera moves start 20–40
   frames before and settle on the word.
-- Rhythm: a new visual idea every **3–6 seconds** (a new object, a camera move, a transformation). Never > 8 s static.
-- Pauses in the voice are breathing room: let the camera drift, let things settle. Don't fill every gap.
-- VIEWER lines: cut or move the camera to include **You**, react with expression, then return to the subject.
-
-## Springs (from `SPRINGS` in theme.ts)
-
-| Name | Use for |
-|---|---|
-| `pop` | things appearing (small overshoot) — the default |
-| `snappy` | exits, UI-like labels, quick corrections |
-| `soft` | big objects, slow reveals, camera-like moves |
-| `wobble` | squishy/jelly things, comic beats, Nova appearing |
-| `heavy` | planets, massive things, slow weighty arrivals |
-
-Helpers: `useSpring(start, preset)`, `springAt(frame, fps, start, preset)`, `useInOut(in, out)`, `popStyle(v)`,
-`riseStyle(v)`, `tween(frame, a, b, from, to)`, `stagger(i, gap, start)`.
-
-## Life (nothing is ever frozen)
-
-- Characters: `float()` bob, blink (built in), breathe. Planets: band spin. Cells: wobble (built in). Stars twinkle.
-- Camera: `<Camera>` has a slow handheld drift on by default. Keep it.
-- Use `stagger` for groups (4–8 frames apart). Groups of identical items: vary size/seed so they feel natural.
+- Rhythm: a new visual idea every **3–6 seconds**. Never > 8 s static.
+- Pauses in the voice are breathing room: let micro-life and the camera drift carry them.
 
 ## Camera
 
 - `<Camera keys={[{ f, x, y, zoom }...]}>` with `<Layer depth>` children. Moves ease in/out automatically.
-- Typical moves: slow push-in on a reveal (zoom 1 → 1.15 over 3–5 s), whip to a new subject (x change in 20–30
-  frames), dramatic zoom-through into an object to change scale (zoom → 4+ then cut to the inside world).
+- Typical moves: slow push-in on a reveal (zoom 1 -> 1.1 over 3–5 s), whip to a new subject, dive into an object.
 - Before a big zoom, make sure nothing being zoomed into uses `<Glow>` or a CSS filter: use `<Halo>` / gradients.
   Filters are drawn at full 4K size each frame; a filtered object at zoom 3+ can make one cloud chunk take hours.
 - Parallax: background depth 0.1–0.3, subject 1, foreground 1.3–1.6.
 
-## Transitions
-
-- Inside a scene: prefer **match cuts and zoom-throughs** (zoom into a cell's nucleus → new world), morphs
-  (a planet becomes a cell becomes a coin), or the camera moving to a new region.
-- Scene entrance: export `S07.enter = "cut" | "fade" | "zoom" | "iris" | "slide"`. Default cut. Vary them; use
-  `fade` for big topic changes, `zoom` when the previous scene zoomed into something, `iris` for a playful beat.
-- Element exits: shrink with `snappy`, slide off with the camera, or transform into the next thing. Don't just fade.
-
 ## Emphasis (pick ONE per beat)
 
-Scale pulse, colour flash to `mango`, `<Burst>`, camera punch-in (zoom +0.08 in 10 frames), or Nova reacting.
-Never several at once.
+Scale pulse on `pop`, colour flash, `<Burst>`, camera punch-in (zoom +0.08 in 10 frames). Never several at once.

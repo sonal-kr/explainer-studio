@@ -1,6 +1,7 @@
 // The whole kit in one import:  import { Backdrop, Planet, Nova, useCue, ... } from "../../../kit";
 export * from "./theme";
 export * from "./motion";
+export * from "./transitions";
 export * from "./sync";
 export * from "./atmosphere";
 export * from "./camera";
@@ -11,4 +12,5 @@ export * from "./shapes/tech";
 export * from "./shapes/ui";
 export * from "./characters/Nova";
 export * from "./characters/You";
+export * from "./characters/Person";
 export type { SceneComponent, Enter } from "./video";

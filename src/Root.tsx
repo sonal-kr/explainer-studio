@@ -4,6 +4,11 @@ import { FPS, H, W } from "./kit/theme";
 import { FullComposition, SceneComposition } from "./kit/video";
 import { VIDEOS } from "./videos/registry.generated";
 import { KitSheet, CharacterSheet, HeroFrame, CloseUp } from "./showcase/Showcase";
+import { GirlOptions } from "./showcase/GirlOptions";
+import { StyleMatch } from "./showcase/StyleMatch";
+import { MotionDemo } from "./showcase/MotionDemo";
+import { RefChair, RefCity, RefRain, RefVillage } from "./showcase/RefMatch";
+import { Showreel, SHOWREEL_FRAMES } from "./showcase/Showreel";
 
 /**
  * Composition ids:
@@ -17,6 +22,15 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="Kit-Sheet" component={KitSheet} durationInFrames={600} fps={FPS} width={W} height={H} />
       <Composition id="Kit-Hero" component={HeroFrame} durationInFrames={600} fps={FPS} width={W} height={H} />
       <Composition id="Kit-CloseUp" component={CloseUp} durationInFrames={600} fps={FPS} width={W} height={H} />
+      <Composition id="Kit-Girls" component={GirlOptions} durationInFrames={600} fps={FPS} width={W} height={H} />
+      <Composition id="Kit-StyleMatch" component={StyleMatch} durationInFrames={120} fps={FPS} width={W} height={H} />
+      <Composition id="Kit-MotionDemo" component={MotionDemo} durationInFrames={780} fps={FPS} width={W} height={H} />
+      <Composition id="Kit-Ref1" component={RefCity} durationInFrames={120} fps={FPS} width={W} height={H} />
+      <Composition id="Kit-Ref2" component={RefVillage} durationInFrames={120} fps={FPS} width={W} height={H} />
+      <Composition id="Kit-Ref3" component={RefRain} durationInFrames={120} fps={FPS} width={W} height={H} />
+      <Composition id="Kit-Ref4" component={StyleMatch} durationInFrames={120} fps={FPS} width={W} height={H} />
+      <Composition id="Kit-Ref5" component={RefChair} durationInFrames={120} fps={FPS} width={W} height={H} />
+      <Composition id="Kit-Showreel" component={Showreel} durationInFrames={SHOWREEL_FRAMES} fps={FPS} width={W} height={H} />
       <Composition id="Kit-Characters" component={CharacterSheet} durationInFrames={600} fps={FPS} width={W} height={H} />
     </Folder>
     {VIDEOS.map((v) => (

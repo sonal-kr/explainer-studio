@@ -32,7 +32,7 @@ export const Label: React.FC<{ text: string; hue?: HueName; in?: number; out?: n
     <div
       style={{
         transform: `scale(${Math.max(0, v)}) translateY(${(1 - v) * 20}px)`,
-        opacity: Math.min(1, v * 2),
+        opacity: interpolate(frame - inAt, [0, 5], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) * (1 - b),
         fontFamily: FONT.display,
         fontWeight: 600,
         fontSize: size,

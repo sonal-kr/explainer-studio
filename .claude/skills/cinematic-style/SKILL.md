@@ -1,101 +1,125 @@
 ---
 name: cinematic-style
-description: STRICT house style v2 ("Neon Cinematic") for every scene - exact palette hex codes, flat-vector layering, shading, glow, camera pacing and transitions (cockpit framing, iris/porthole, portal swirl, glitch cross-cut). Read before planning or animating any scene. Overrides softer rules in video-rules where they conflict.
+description: STRICT house style v3 ("Neon Bright Cinematic") for every scene - bright saturated flat-vector look (the popular science-explainer look), exact NB palette, 2-3 step flat shading, highlight streaks, light rays, simple rounded people, springy motion, camera and transitions. Read before planning or animating any scene. Overrides softer rules in video-rules where they conflict.
 ---
 
-# Neon Cinematic — strict style guide (v2)
+# Neon Bright Cinematic — strict style guide (v3, Dec 2026)
 
-Derived from Sonal's 30-second reference sheet (Dec 2026). Goal: dense, cinematic, high-contrast flat-vector
-animation — deep near-black space, neon aqua and violet light, hot plasma accents, fast purposeful cuts.
-Original designs only (our characters: **You**, **Nova**). The `style-draft` video is the reference implementation.
+Sonal's direction: the look of top science-explainer animation (bright, saturated, flat 2D vector, springy) —
+"almost the same" as that family of channels — plus cinematic camera work and glow.
+**Style yes, copying no:** never redraw another channel's characters (e.g. their bird/duck, blob creatures),
+logos, or specific frames. Every character, place and object is designed fresh for us.
 
-## 1. Palette (use these exact hex codes)
+Reference stills Sonal gave (Dec 2026): a bright isometric green city, a village, ocean vs. blood-vessel split
+screen, a hero character in front of sun rays and pastel clouds, a rainy purple street, a sunny street with
+people waving, a woman at a laptop, a woman reading in an armchair.
 
-### Deep space backgrounds (60–70 % of every space frame)
-| Token | Hex | Use |
+## 1. Palette — `NB` in `src/kit/theme.ts` (only these, or `mix()` of two)
+| Token | light / base / deep | Use |
 |---|---|---|
-| `void` | `#02010E` | base of all space shots (near-black, slightly violet) |
-| `abyss` | `#020424` | gradient partner of void, lower half |
-| `navyDeep` | `#020448` | big background gradients, cockpit interiors in shadow |
-| `navy` | `#0E265B` | planet night side, far layers |
-| `indigoNight` | `#180665` | violet-leaning backgrounds, portal edges |
-| `cobalt` | `#124378` / `#184598` | star-dust clusters, distant city-light fields |
+| `grass` | #C4F55E / #8EE04A / #3FA535 | lawns, outdoor ground, "alive" |
+| `leaf` | #5FD98A / #2DB36A / #137A55 | trees, hedges |
+| `mint` | #D4FFEE / #9DF5D8 / #4FD6B4 | skies, labs, calm |
+| `cyan` | #A8FBFF / #47E6F0 / #1AA6C2 | water, eye iris, signals |
+| `blue` | #7CC6FF / #3F8CF5 / #2A44D6 | sky, ocean, cool depth |
+| `violet` | #A97CFF / #6A2FD8 / #3A1A8C | night, cool shadows |
+| `magenta` | #FF6FB5 / #F2176E / #A10C4F | body, biology, energy |
+| `pink` | #FFC2DE / #FF8EC2 / #D9578F | brain, soft tissue, blush |
+| `red` | #FF7A6E / #E8323C / #A8162E | danger, cricket ball |
+| `orange` | #FFC35C / #FF8A1F / #D2561A | warmth, sunsets |
+| `yellow` | #FFF3A3 / #FFE14D / #F2B21B | sun, rays, labels |
+| `cream` | #FFFDF5 / #FFF4DA / #E9D7B5 | "white", eyes, text |
+| `lilac` | #F1E4FF / #D7BDFF / #A98BE0 | far layers, buildings |
+| `plum` | #B0399E / #7A1670 / #4E0B52 | character shadows, dark clothes, tree trunks, pupils |
+| `teal` | #1E8C8A / #0E5E66 / #073A44 | deep foliage shadow, dark foreground bushes |
+| `periwinkle` | #D6D7FF / #B6B7FB / #8A86E8 | sidewalks, paths, cool shaded walls |
+| `night` #24114F, `dusk` #3B1F86 | | darkest backgrounds — **never black** |
+Skin: `skinPeach` (coral-pink, the reference look), `skinLight`, `skinMedium`, `skinDeep` (3 tones each).
+**Shadows are hue-shifted:** use `shadeOf(tone)` (deep tone pushed toward plum), never a plain darker/grey tone.
+Reference frame of the finished look: `art/style-match.jpg` (composition `Kit-StyleMatch`).
 
-### Neon accents (the "light" of the world — max 2 at once)
-| Token | Hex | Use |
-|---|---|---|
-| `aquaNeon` | `#39E9DF` | atmosphere rims, HUD lines, key glows |
-| `aquaSoft` | `#6BF1D5` | lit planet surface, glow body |
-| `aquaMist` | `#A3EBDA` | highlights on aqua, light ocean |
-| `aquaElectric` | `#56FDFA` | flashes, transition whites in cool shots |
-| `teal` | `#196A82` / `#2FB7C6` | planet surface mid-tones, HUD fills |
-| `violet` | `#4C09A4` | cockpit/structure primary |
-| `violetBright` | `#6302D6` | lit violet surfaces |
-| `magenta` | `#AF33D9` / `#B825C5` | portal light, speed lines |
-
-### Warm plasma highlights (heat, energy, danger, the sun)
-| Token | Hex | Use |
-|---|---|---|
-| `plasmaCore` | `#FEC935` | hottest centre, sun core |
-| `plasmaGold` | `#F9AE3B` / `#FDB60B` | sun rings, engine trails |
-| `plasmaOrange` | `#F89E1B` / `#EB5227` | outer heat, lava |
-| `plasmaRed` | `#DB1641` / `#C90D48` | outer rim of heat, alarms |
-| `plasmaWine` | `#BF0E5E` / `#A00B3A` | deepest warm shadow |
-
-### Neutrals
-`cream #EFE6AA` (warm light, text), `moon #EAE8DF` (portal white), `suitMint #93B8A2 / #A5D6C9` (space suit),
-`slime #65BB59` (organic/green fluids). Pure `#000000` only for letterbox/black frames, never for shapes.
+Moods (`MOODS` in theme.ts): `brightDay`, `brightGrass`, `brightBody`, `brightOcean`, `brightDusk`, `brightNight`,
+`brightLab`, `brightRoom`. One mood per shot; contrast moods between shots.
 
 ### Colour rules
-- **Value structure:** dark field (void/abyss) + ONE bright subject + neon rim. Contrast must read in a thumbnail.
-- **Temperature contrast:** each shot is either cool (aqua/violet) or hot (plasma). Cut cool → hot → cool for energy.
-- Warm plasma always sits on a dark or violet field, never on aqua.
+- **Saturated backgrounds are the norm** (lime, sky blue, magenta, mint, violet). Even night is deep violet.
+- **Complementary pairs** make the subject pop: magenta ↔ lime, blue ↔ orange, violet ↔ yellow, pink ↔ cyan.
+- Subject = brightest, most saturated thing. Far layers = lighter + less saturated (atmospheric perspective).
+- Max 3 hues + cream per frame. No pure #000 / #fff shapes.
 
-## 2. Flat 2D vector layering
-- 4–6 layers per shot: `void gradient` → `star dust / far field` → `big body (planet, sun, structure)` → `subject`
-  → `foreground frame (cockpit, porthole, debris)` → `particles / speed lines`.
-- **Foreground framing is mandatory in ≥ 1 of every 3 shots**: cockpit window, porthole, airlock edge, helmet glass.
-- Shapes are flat fills with **stepped gradients** (2–4 bands) rather than smooth airbrush; big bodies get
-  **dither/speckle texture** (many tiny dots of the next tone) instead of blur.
-- No outlines. Edges are defined by value contrast and a neon rim.
+## 2. Shapes and shading
+- Flat fills, **no outlines**. Rounded geometric shapes; trees = clusters of circles; buildings = rounded boxes.
+- **2–3 step flat shading:** base + one flat darker plane (shadow side) + one flat lighter plane (lit side).
+  Use gradients only for skies/backgrounds and soft halos.
+- **Highlight streaks:** short curved cream strokes (round caps) on glossy round things (cells, balls, eyes, glass).
+- **Ground shadows:** soft flat ellipse in `alpha(NB.night, .18)` under people/objects.
+- **Light rays:** big pale wedges fanning from behind the hero subject on key reveals.
+- Texture: small speckle dots of the next tone on big flat areas (optional); grain from the scene shell.
+- Glow: `<Halo>` (gradient) on light sources, screens, signals, the key object. No CSS blur on big/zoomed things.
 
-## 3. Shading
-- Light source is always visible or implied (sun, HUD, portal). Rim light = colour of that source.
-- Each object: base + crisp shadow plane (`navy`/`indigoNight` for cool, `plasmaWine` for hot) + 1–2 px-wide
-  neon rim on the lit edge + small specular dots.
-- Planets: night side `navy`, terminator band `teal`, lit limb `aquaSoft`, atmosphere rim `aquaNeon` + soft halo.
-- **Glow = gradient halos (`<Halo>`, radial-gradient)**, never CSS blur/drop-shadow on big or zooming things.
+## 3. People (house character design)
+- Use `<Person>` (v4, matched to Sonal's reference art): long **tapered limbs** with soft knee/elbow bends, small
+  head with a nose that pokes past the face edge, **cream eye-whites + plum pupil**, short thick brows, small mouth.
+  Bulky colour-block clothes (sweaters, hoodies, beanies), chunky rounded boots, mitten hands (fingers when open).
+  One flat hue-shifted shadow plane on the back side + a soft lit plane on the front. Walking = `pose="walk"` /
+  `"strap"` with `stride` and a small forward `lean`.
+- Crowds/background people: same design, simplified, desaturated toward the far layer.
+- Our recurring characters are listed in `video-rules` / the video's `brief.md`.
 
-## 4. Camera and pacing
-- **Shot length: 1.2–2.5 s** (70–150 frames at 60 fps). A 45 s scene has 15–25 shots.
-  Hold longer (3–4 s) only for an explanatory diagram (cut-away, HUD).
-- **Every shot moves:** constant push-in (zoom +5–12 % over the shot), slow pan, or orbit. Never static.
-- Mix scale: wide (planet limb) → medium (cockpit) → close (helmet face) → extreme wide (galaxy) within 10 s.
-- Diagonals: speed shots tilt 15–35°; speed lines and streaks run along the diagonal.
+## 4. Composition
+- Two shot types: **flat side view** (characters in a street/room, parallax layers) and **isometric overview**
+  (neighbourhood, stadium, lab) — mix both in a scene.
+- 4–6 depth layers: sky/backdrop → far layer (pale) → mid layer → subject → foreground props → particles/rain.
+- Subject on thirds or centre; generous empty background colour around it.
 
-## 5. Transitions (pick a different one at least every other cut)
-| Name | How | When |
+## 5. Camera and pacing
+- **Shot length 2.5–5 s** (150–300 frames). Diagrams/cut-aways may hold 5–7 s.
+- **Every shot moves:** slow push-in (zoom +5–10 %), slow pan, or parallax drift. Never static.
+- Scale changes are the cinematic part: zoom-through into the eye/body, pull-out to isometric overview.
+
+## 6. Transitions (vary them; ≥ 2 different per scene)
+| Name | When |
+|---|---|
+| **Cut on motion** | default between related shots |
+| **Zoom-through** | into an eye/object to change scale (zoom → 4+, cut to inside world) |
+| **Iris / circle match** | match circle to circle (pupil → mirror → clock → ball) |
+| **Slide/whip pan** | moving to a new place in the same world |
+| **Light flash** | 4–8 frames of `yellow.light` / `cream` after a reveal |
+| **Colour wipe** | a big flat shape (circle/blob) of the next mood's colour sweeps across |
+
+## 7. Motion feel
+- Springy: elements **pop in with overshoot** (`pop`), squash & stretch on landings, `wobble` for comic beats.
+- Secondary motion: hair/clothes settle after a move, leaves sway, rain/particles drift, eyes blink.
+- Characters always breathe/float slightly. Labels pop in on the cue word and snap out.
+
+## 8. Text (labels)
+- Short (≤ 4 words), **bold rounded font** (`FONT.display`, Fredoka 700), cream or `yellow.light`, with a
+  soft darker shadow offset (2–4 px, `alpha(NB.night,.35)`) or on a rounded pill of the shot's deep colour.
+- Numbers big with `<BigNumber>`, terms with `<Label>`. Used often — every key term and number.
+
+## 9. Making images — the approved recipes (Sonal: "looks awesome", Dec 2026)
+
+When Sonal asks for an image, build it like these approved frames (code: `src/showcase/RefMatch.tsx` +
+`StyleMatch.tsx`, compositions `Kit-Ref1`…`Kit-Ref5`, outputs `art/ref-1.jpg`…`art/ref-5.jpg`). Reuse their parts.
+
+| Kind | Recipe | Reusable parts |
 |---|---|---|
-| **Hard cut on motion** | cut while the camera is moving | default between related shots |
-| **Cockpit / window framing** | cut to an interior with a window showing the previous view | entering a vehicle/POV |
-| **Iris / porthole** | black frame with a circle closing on the subject; next shot opens on a circular object (sun, porthole) | match cut on circles |
-| **Light flash** | 4–8 frames of `cream`/`aquaElectric` wash | after a burst / reveal |
-| **Portal swirl** | rotating concentric violet-magenta-moon rings zooming in | travel, time jump, scale change |
-| **Glitch cross-cut** | 6–12 frames of horizontal slices offset in x + colour bands | switching to data / HUD / memory |
-| **Defocus dissolve** | big soft colour shapes cross-fade (no blur filter: use gradients) | dreamy / time passing |
-| **Whip with streaks** | 6–10 frames of diagonal streak lines across the frame | fast travel |
+| **Iso overview** (city, village, farm, lab campus) | `isoProj(ox, oy, T=56–64)`; full-bleed `grass.base`/`grass.light` ground with ±0.5-slope grid lines in `alpha(grass.light,.55)`; rivers = 4 stacked strokes (cyan.deep → base → light core → cream dashes flowing); 2–3 lighter rhombus tiles; subject cluster centre-bottom, a focal object top-centre with a beam/glow; forests as big round `Bush` clumps in the corners | `IsoBox` (top light / left base / right `shadeOf`), `Tower`, `Terrace`, `Hut`, `Palisade`, `WatchTower`, `Villager`, `Sheep`, `Hen`, `FanPlant`, `Bush` |
+| **Side-view street** (outdoor, people) | 6 layers: sky gradient (yellow-mint → mint) + sun `LightBlob` → pale-mint far city with window stripes → `grass` hill + hedge → building + round trees → violet iron fence → lavender `periwinkle` sidewalk → people → dark `teal` foreground bushes | `Tree`, `Hedge`, `Fence`, `Mansion`, `FarCity`, `Lamp`, `GROUND` |
+| **Mood street** (rain, night, sad) | whole frame tinted one hue (violet): sky violet, far blocks violet-light, near block lilac with window grid, a few lit yellow windows, lamp glow, puddles with ripples; background people `dim≈.6 dimTo=violet.deep`; the hero is the ONLY saturated warm thing (yellow/orange vs violet); rain = 140 short lilac-light streaks | `RefRain` |
+| **Studio vignette** (one person + props) | flat vertical gradient (mint → cream-mint), NO room walls; one soft plum floor ellipse; subject centred and small (~45 % frame height); 3–4 props telling the story (armchair, IV stand, side table, pet) | `RefChair`, `Person seated pose="read" book` |
 
-## 6. On-screen text and HUD
-- Only HUD-style micro labels (`SCAN 01`, `CORE`) in a monospace-ish font at 18–28 px, aqua, top-left brackets,
-  or the existing `<Label>` for key numbers. ≤ 4 words.
+Rules that made them work:
+- Saturation high everywhere; contrast from hue (violet ↔ yellow, magenta ↔ lime), not from darkness.
+- Every object: base + one `shadeOf()` plane + one light plane or highlight streak. No outlines.
+- Characters always `<Person>` (v4): coral/medium/deep skin, chunky boots, mitten hands, cream eye-whites.
+- Never copy a reference's specific characters or frame: same KIND of scene, our own objects
+  (e.g. a floating light ring instead of their creature, a cat instead of their birds).
+- Check with `npm run stills -- Kit-RefN --frames 60 --scale 0.5`, then final at `--scale 1`, copy to `art/`.
 
-## 7. Characters in this style
-- **You:** space suit default in space stories, `rim` = shot's light colour (aquaNeon in cool shots, plasmaGold in hot).
-- **Nova:** keeps its glossy look; in dark shots add a `Halo` in `aquaNeon` at low intensity.
-
-## 8. Checklist (every scene, from stills)
-- [ ] Average shot length ≤ 2.5 s; every shot moves
-- [ ] Dark field + one bright subject + neon rim in every frame
-- [ ] ≥ 1 framing device per 3 shots; ≥ 3 different transitions per 10 s
-- [ ] Only palette hex codes above; warm plasma never on aqua
-- [ ] No CSS blur/drop-shadow on large or zooming layers
+## 10. Checklist (every scene, from stills)
+- [ ] Bright saturated background, never black; subject is the brightest thing
+- [ ] Flat 2–3 step shading, highlight streaks on glossy things, no outlines
+- [ ] Every shot moves; shots 2.5–5 s; ≥ 2 transition types
+- [ ] Labels on key terms/numbers, ≤ 4 words, bold rounded
+- [ ] Only NB/theme colours; no copied characters or frames from other channels

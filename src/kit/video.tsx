@@ -29,9 +29,14 @@ const Entrance: React.FC<{ enter: Enter; children: React.ReactNode }> = ({ enter
   if (enter === "cut") return <>{children}</>;
   const s = spring({ frame, fps, config: SPRINGS.soft, durationInFrames: 40 });
   if (enter === "fade") {
+    // house motion v2: no plain opacity crossfades. "fade" = a colour iris: a violet circle swallows the frame,
+    // the new scene grows inside it (18 frames).
+    const t = interpolate(frame, [0, 18], [0, 1], { extrapolateRight: "clamp" });
+    const r = 2100 * t;
     return (
       <AbsoluteFill style={{ background: C.ink }}>
-        <AbsoluteFill style={{ opacity: interpolate(frame, [0, 18], [0, 1], { extrapolateRight: "clamp" }) }}>{children}</AbsoluteFill>
+        <AbsoluteFill style={{ clipPath: `circle(${r}px at 50% 50%)`, background: "#6A1FF0" }} />
+        <AbsoluteFill style={{ clipPath: `circle(${Math.max(0, r - 60 - 140 * (1 - t))}px at 50% 50%)` }}>{children}</AbsoluteFill>
       </AbsoluteFill>
     );
   }

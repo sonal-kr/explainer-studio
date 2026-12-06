@@ -11,18 +11,23 @@ Sonal is new to coding. Explain in plain words, keep replies short, and do the t
 1. **Never render video on this PC.** It is weak (2 cores, 4 GB RAM). No `npx remotion render`, no `npm run studio`
    unless Sonal asks. To check your work use `npm run stills -- <CompositionId>` (low-res frames, max ~12) and look at them.
 2. **Cloud renders only** via the `coldframe` skill. Commit and push first — the cloud renders what is on GitHub.
-3. **Style = Neon Cinematic (v2) on top of LUMEN.** Read the `cinematic-style` skill FIRST (exact palette, layering,
-   shading, 1.2–2.5 s shots, transitions), then `video-rules`. Reference implementation: `src/videos/style-draft/scenes/S01.tsx`.
-   Where they disagree, `cinematic-style` wins. Colours only from the style guide / `src/kit/theme.ts`.
-   No outlines, no pure black/white shapes, no stock-looking clip-art, no emojis.
-4. **No captions or subtitles on screen.** Text only for numbers, names and key terms, ≤ 4 words, via `<Label>` / `<BigNumber>`.
+3. **Style = Neon Bright Cinematic (v3).** Bright, saturated flat-vector look of top science-explainer channels,
+   with cinematic camera moves. Read the `cinematic-style` skill FIRST (NB palette, 2–3 step flat shading, people
+   design, 2.5–5 s shots, transitions, labels), then `video-rules`. Where they disagree, `cinematic-style` wins.
+   Colours only from `NB` / `MOODS` in `src/kit/theme.ts`. No outlines, never black backgrounds, no pure black/white
+   shapes, no stock-looking clip-art, no emojis. (The old dark "Neon Cinematic v2" `style-draft` video is retired.)
+4. **No captions or subtitles on screen.** Short labels for numbers, names and key terms are wanted (used often),
+   ≤ 4 words, bold rounded, via `<Label>` / `<BigNumber>`.
 5. **Sync to the voice with cues** (`useCue("word")`), never with guessed frame numbers.
 6. **Deterministic animation:** no `Math.random()`, `Date`, or timers. Use `rnd(seed)` from the kit. The cloud renders
    each scene in 20 separate pieces; random values would make them jump.
 7. **One scene per session.** Only open the files that scene needs (its plan, its scenes.json entry, the kit docs).
    Don't read other scenes' code unless the plan says to match something.
-8. Original work only: never copy characters, logos or artwork of other channels (e.g. Kurzgesagt). Our characters are
-   **Nova** (mascot) and **You** (viewer).
+8. The look may closely follow the popular science-explainer style (e.g. Kurzgesagt-like colours, shapes, motion),
+   but every character, logo and artwork is our own: never redraw another channel's characters (their bird/duck,
+   blob creatures) or specific frames. Each video lists its characters in `brief.md` (Nova/You are optional).
+9. **The narrator is never on screen.** Only the people in the story appear; viewer lines are spoken by an
+   on-screen character in a real environment (never a plain/black background).
 
 ## How a video is made (workflow)
 

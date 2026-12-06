@@ -5,6 +5,10 @@ description: The LUMEN visual style of this channel (colours, shapes, shading, c
 
 # LUMEN — visual style rules
 
+> **House style is now v3 "Neon Bright Cinematic" (`cinematic-style` skill).** Where this file disagrees, follow
+> `cinematic-style`: NB palette (bright, saturated, never black — darkest is `NB.night`), flat 2–3 step shading,
+> labels used often, 2.5–5 s shots. Nova and You are optional per video; a video's `brief.md` names its characters.
+
 Flat 2D vector world that feels rich: vibrant colour, soft gradients, glow, grain, and depth. Inspired by the best
 science-explainer animation, but **all characters, colours and designs are our own**.
 
