@@ -10,8 +10,9 @@ Topic: medicine (human vision / perception) · Length 9:28 · 13 scenes (`scenes
 | S01 | ✅ done, approved by Sonal (Dec 2026). Reference implementation for every later scene |
 | S02 | ✅ done, approved by Sonal (Dec 2026). Low-res mosaic via `scripts/sample-plate.mjs`; `Mosaic`/`SharpSpot`/`useDart` now in `parts.tsx` |
 | S03 | ✅ done, approved by Sonal (Dec 2026). Saccades; streaks = stretched mosaic rows |
-| S04 | 🟡 draft 2 rendered (1080p, `out/cloud/blind-40-minutes-S04-draft2.mp4`), waiting for Sonal. Plan rewritten; feed clamp, signal slider, TV control room |
-| S05–S13 | ⚠️ the files in `plans/` are OLD drafts (a rejected "TV control room" metaphor + old dark style). **Rewrite the plan of the scene first** (step 0 below), then build |
+| S04 | ✅ done, approved by Sonal (Dec 2026). Feed clamp, signal slider, TV director (one line only) |
+| S05 | 🟡 draft 2 rendered (1080p, `out/cloud/blind-40-minutes-S05-draft2.mp4`), waiting for Sonal. Plan rewritten; phone delay timeline, broken bulb, day of holes, hallway + `WallClock` (`Hallway`/`WallClock`/`tickAngle` now in `parts.tsx`) |
+| S06–S13 | ⚠️ the files in `plans/` are OLD drafts (a rejected "TV control room" metaphor + old dark style). **Rewrite the plan of the scene first** (step 0 below), then build |
 
 ## Hard decisions agreed with Sonal (do not change)
 - **Story = the script, literally.** No invented overarching metaphor (no control room, no live-TV setting, no Brain
@@ -40,7 +41,7 @@ every shot pushes in; shots 2.5–5 s.
 magenta boots; outdoors add `backpack={NB.magenta}`) · `eyeAt(f)` pupil position for the face close-up
 (`x=900 y=2700 size=2400 expression="curious"`) used by the DiveZoom · `Push` `Cut` `Tag` `PopAt` `BigWord` ·
 `Mosaic` `SharpSpot` `useDart` (low-res view, sharp spot, eye darts) · `Bedroom` (day / evening) · `Mirror` · `StreetSet` (morning / dusk) · `EyeBall` (front view, gaze + squash) · `Brain`
-· `DayClock`. Pattern for chaining shots, darts (`useDart`) and the dive: `scenes/S01.tsx`.
+· `DayClock` · `Hallway` + `WallClock` + `tickAngle` (THE clock of S05/S06/S12). Pattern for chaining shots, darts (`useDart`) and the dive: `scenes/S01.tsx`.
 
 ## The agreed story, scene by scene (from the script; ✱ = she speaks)
 | Scene | Time | What happens |
