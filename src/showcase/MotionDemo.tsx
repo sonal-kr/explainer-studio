@@ -119,7 +119,7 @@ export const Street: React.FC = () => {
           y={GROUND + 112}
           size={560}
           flip
-          in={40}
+          in={56}
           pose={dadWaves ? "wave" : "idle"}
           expression="happy"
           skin={NB.skinDeep}
@@ -138,7 +138,7 @@ export const Street: React.FC = () => {
           y={GROUND + 132}
           size={470}
           kid
-          in={28}
+          in={48}
           pose="strap"
           stride={stride}
           lean={lean}

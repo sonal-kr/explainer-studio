@@ -10,11 +10,12 @@
  * Everything keeps micro-life (sway, rain, float) so they can become animated shots later.
  */
 import React from "react";
-import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
-import { alpha, FONT, mix, NB, shadeOf, Tone } from "../kit/theme";
+import { AbsoluteFill, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { alpha, FONT, mix, NB, shadeOf, SPRINGS, Tone } from "../kit/theme";
 import { Grain, LightBlob } from "../kit/atmosphere";
 import { glide, microLife, orbitDrift, popIn, rndRange } from "../kit/motion";
 import { Person } from "../kit/characters/Person";
+import { useUid } from "../kit/shading";
 
 type Pt = [number, number];
 type Proj = (i: number, j: number, z?: number) => Pt;
@@ -583,14 +584,25 @@ export const RefVillage: React.FC<{ intro?: number }> = ({ intro }) => {
   );
 };
 
-/** Radial glow inside an <svg> (no CSS filter). */
-const LightBlobSvg: React.FC<{ x: number; y: number; r: number; color: string }> = ({ x, y, r, color }) => (
-  <g>
-    <circle cx={x} cy={y} r={r} fill={alpha(color, 0.12)} />
-    <circle cx={x} cy={y} r={r * 0.65} fill={alpha(color, 0.14)} />
-    <circle cx={x} cy={y} r={r * 0.35} fill={alpha(color, 0.18)} />
-  </g>
-);
+/**
+ * Radial glow inside an <svg> (no CSS filter). Smooth radialGradient — never stacked alpha circles
+ * (those show hard ring edges in the render; found in showreel round 1).
+ */
+const LightBlobSvg: React.FC<{ x: number; y: number; r: number; color: string; strength?: number }> = ({ x, y, r, color, strength = 0.45 }) => {
+  const id = useUid("glow");
+  return (
+    <g>
+      <defs>
+        <radialGradient id={id}>
+          <stop offset="0%" stopColor={color} stopOpacity={strength} />
+          <stop offset="45%" stopColor={color} stopOpacity={strength * 0.35} />
+          <stop offset="100%" stopColor={color} stopOpacity={0} />
+        </radialGradient>
+      </defs>
+      <circle cx={x} cy={y} r={r} fill={`url(#${id})`} />
+    </g>
+  );
+};
 
 /* ═══════════════════════════ Ref3: rainy purple street ═══════════════════════════ */
 
@@ -598,12 +610,14 @@ export const RefRain: React.FC<{ intro?: number }> = ({ intro }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   // the girl walks in on the slide spring (anticipation pull first); stride and lean follow her speed
-  const gX = (f: number) => (intro === undefined ? 820 : glide(f, fps, intro + 24, 250, 860, 0.06));
+  const gX = (f: number) => (intro === undefined ? 820 : glide(f, fps, intro + 36, 250, 860, 0.06));
   const gx = gX(frame);
   const gv = gX(frame) - gX(frame - 1);
   const gk = Math.min(1, Math.abs(gv) / 12);
   const gStride = intro === undefined ? 0.7 : gk > 0.04 ? Math.sin(frame / 5) * (0.4 + 0.6 * gk) : 0;
   const gHair = intro === undefined ? 0 : Math.max(-25, Math.min(25, (gX(frame - 3) - gX(frame - 4)) * 2.2));
+  // after she stops: secondary action — her eyes dart to the people at the bus stop and back (snap spring)
+  const glance = intro === undefined ? 0 : -spring({ frame: frame - intro - 120, fps, config: SPRINGS.snap }) + spring({ frame: frame - intro - 190, fps, config: SPRINGS.snap });
   const GROUND = 905;
   const skyTop = NB.violet.base;
   const far = mix(NB.violet.light, NB.lilac.base, 0.3);
@@ -672,7 +686,7 @@ export const RefRain: React.FC<{ intro?: number }> = ({ intro }) => {
         <rect x={980} y={GROUND - 430} width={14} height={430} fill={NB.violet.deep} />
         <path d={`M987,${GROUND - 430} Q987,${GROUND - 480} 1040,${GROUND - 480}`} stroke={NB.violet.deep} strokeWidth={12} fill="none" />
         <path d={`M1016,${GROUND - 476} L1064,${GROUND - 476} L1056,${GROUND - 446} L1024,${GROUND - 446}Z`} fill={NB.violet.base} />
-        <LightBlobSvg x={1040} y={GROUND - 430} r={180} color={NB.yellow.light} />
+        <LightBlobSvg x={1040} y={GROUND - 440} r={150} color={NB.yellow.light} strength={0.55} />
         <polygon points={pts([[1028, GROUND - 446], [1052, GROUND - 446], [1130, GROUND], [950, GROUND]])} fill={alpha(NB.yellow.light, 0.12)} />
         {/* pavement + puddles */}
         <rect x={0} y={GROUND} width={1920} height={1080 - GROUND} fill={mix(NB.periwinkle.base, NB.lilac.light, 0.2)} />
@@ -686,8 +700,8 @@ export const RefRain: React.FC<{ intro?: number }> = ({ intro }) => {
         ))}
       </svg>
       {/* people waiting at the bus stop: pushed toward the background violet (atmospheric depth) */}
-      <Person x={270} y={GROUND + 4} size={330} in={intro === undefined ? 0 : intro + 40} pose="phone" expression="neutral" dim={0.62} dimTo={NB.violet.deep} hair="long" top="sweater" topTone={NB.magenta} bottom="jeans" bottomTone={NB.blue} seed="bs1" shadow={false} />
-      <Person x={420} y={GROUND + 4} size={350} in={intro === undefined ? 0 : intro + 45} flip pose="shrug" expression="happy" talking dim={0.62} dimTo={NB.violet.deep} hair="short" top="hoodie" topTone={NB.orange} bottom="jeans" bottomTone={NB.plum} seed="bs2" shadow={false} />
+      <Person x={270} y={GROUND + 4} size={330} in={intro === undefined ? 0 : intro + 50} pose="phone" expression="neutral" dim={0.62} dimTo={NB.violet.deep} hair="long" top="sweater" topTone={NB.magenta} bottom="jeans" bottomTone={NB.blue} seed="bs1" shadow={false} />
+      <Person x={420} y={GROUND + 4} size={350} in={intro === undefined ? 0 : intro + 55} flip pose="shrug" expression="happy" talking dim={0.62} dimTo={NB.violet.deep} hair="short" top="hoodie" topTone={NB.orange} bottom="jeans" bottomTone={NB.plum} seed="bs2" shadow={false} />
       {/* the girl: brightest, most saturated thing in the frame */}
       <Person
         x={gx}
@@ -698,6 +712,7 @@ export const RefRain: React.FC<{ intro?: number }> = ({ intro }) => {
         stride={gStride}
         lean={intro === undefined ? 4 : 6 * gk}
         hairSwing={gHair}
+        pupil={[glance, 0.4]}
         expression="worried"
         look={[0, 1]}
         skin={NB.skinPeach}
@@ -758,7 +773,7 @@ export const RefChair: React.FC<{ intro?: number }> = ({ intro }) => {
           <circle cx={1150} cy={512 + drip * 16} r={4} fill={NB.cyan.deep} />
         </g>
         {/* tube to the arm */}
-        <PopG at={at(0, 4, 64)} x={1150} y={534}>
+        <PopG at={at(0, 4, 72)} x={1150} y={534}>
         <path d="M1150,534 Q1130,660 1060,690 Q1000,712 990,640" stroke={alpha(NB.cream.light, 0.95)} strokeWidth={8} strokeLinecap="round" fill="none" />
         </PopG>
         {/* armchair: back, far arm, seat */}
@@ -790,7 +805,7 @@ export const RefChair: React.FC<{ intro?: number }> = ({ intro }) => {
       </svg>
       {/* the reader */}
       <Person
-        in={intro === undefined ? 0 : intro + 14}
+        in={intro === undefined ? 0 : intro + 50}
         x={px}
         y={FLOOR}
         size={560}
@@ -813,7 +828,7 @@ export const RefChair: React.FC<{ intro?: number }> = ({ intro }) => {
       />
       <svg width={1920} height={1080} style={{ position: "absolute" }}>
         {/* blanket over the lap (plaid in our own colours) */}
-        <PopG at={at(3, 5)} x={px + 80} y={seatY}>
+        <PopG at={at(0, 5, 54)} x={px + 80} y={seatY}>
         <clipPath id="blanket">
           <path d={`M${px - 40},${seatY - 40} Q${px + 80},${seatY - 70} ${px + 190},${seatY - 30} L${px + 230},${FLOOR - 60} Q${px + 90},${FLOOR - 20} ${px - 60},${FLOOR - 70}Z`} />
         </clipPath>
@@ -831,7 +846,7 @@ export const RefChair: React.FC<{ intro?: number }> = ({ intro }) => {
         </g>
         </PopG>
         {/* sleeping cat on the floor (own design) */}
-        <PopG at={at(4, 5)} x={1360} y={930}>
+        <PopG at={at(0, 5, 62)} x={1360} y={930}>
         <g transform={`translate(1360 ${FLOOR - 4}) scale(${1 + catB} ${1 - catB})`}>
           <ellipse cx={0} cy={4} rx={110} ry={16} fill={alpha(NB.plum.deep, 0.2)} />
           <path d="M-90,0 Q-100,-70 -10,-74 Q80,-74 90,0Z" fill={NB.violet.base} />

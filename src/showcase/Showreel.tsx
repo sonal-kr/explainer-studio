@@ -43,8 +43,8 @@ const Tag: React.FC<{ text: string; hue: HueName; at: number; out?: number; x: n
 
 /* shot windows (global frames). Each incoming shot starts when its transition starts. */
 const S = { city: 0, village: 235, street: 480, rain: 725, chair: 970 } as const;
-/** Incoming shots start this many frames before their transition, so the reveal shows the cascade already moving. */
-const PRE = 10;
+/** Incoming shots start this many frames before their transition so they arrive already built (whips need more: the whole frame is visible while sliding). Characters and labels enter only after the landing. */
+const PRE = { iris: 12, whip: 24 } as const;
 const END = 1200;
 
 const City = () => (
@@ -59,7 +59,7 @@ const City = () => (
 );
 
 const Village = () => (
-  <Sequence from={S.village - PRE} layout="none">
+  <Sequence from={S.village - PRE.iris} layout="none">
     <AbsoluteFill>
       <Push len={260} to={1.07} ox="40%" oy="35%">
         <RefVillage intro={0} />
@@ -70,7 +70,7 @@ const Village = () => (
 );
 
 const StreetShot = () => (
-  <Sequence from={S.street - PRE} layout="none">
+  <Sequence from={S.street - PRE.whip} layout="none">
     <AbsoluteFill>
       <Street />
     </AbsoluteFill>
@@ -78,7 +78,7 @@ const StreetShot = () => (
 );
 
 const Rain = () => (
-  <Sequence from={S.rain - PRE} layout="none">
+  <Sequence from={S.rain - PRE.iris} layout="none">
     <AbsoluteFill>
       <Push len={260} to={1.06} ox="45%" oy="60%">
         <RefRain intro={0} />
@@ -89,7 +89,7 @@ const Rain = () => (
 );
 
 const Chair = () => (
-  <Sequence from={S.chair - PRE} layout="none">
+  <Sequence from={S.chair - PRE.whip} layout="none">
     <AbsoluteFill>
       <Push len={230} to={1.1} oy="60%">
         <RefChair intro={0} />

@@ -58,6 +58,21 @@ Use ≥ 2 different ones per scene. Scene entrances (`S07.enter`): `"iris"`, `"s
 violet colour iris, not an opacity fade), `"cut"`. Element exits: shrink with `snap`, slide off with `glide`, or
 transform into the next thing. Never just fade.
 
+### Transition timing — learned from cloud renders (showreel, Dec 2026)
+
+- **Pre-roll the incoming shot** so it arrives already built: start its `<Sequence>` 12 frames before an
+  `IrisWipe` and **24 frames before a `WhipSlide`** (during a whip the whole incoming frame is visible while it
+  slides). Background/world elements cascade during the pre-roll.
+- **Characters and labels enter only after the landing** (≥ 6 frames after the transition ends). A character
+  popping in mid-whip reads as a tiny shrinking blip.
+- Chain transitions as nested components (`a` = outgoing shot, `b` = the next transition) and keep shots
+  2.5–5 s; vary the type each cut (iris → whip → iris …).
+
+### Characters never freeze
+
+- After a travel/walk ends, give a **secondary action within ~1 s**: an eye dart (`pupil` on `snap`), a wave,
+  a head tilt, a page turn. A character standing still for 2+ s looks dead even with breathing.
+
 ## 6. Clean flat vector rendering
 
 - No black outlines or strokes on characters/shapes; separate layers with colour contrast, soft gradients and

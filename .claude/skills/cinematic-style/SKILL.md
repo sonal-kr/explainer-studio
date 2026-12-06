@@ -55,7 +55,10 @@ Moods (`MOODS` in theme.ts): `brightDay`, `brightGrass`, `brightBody`, `brightOc
 - **Ground shadows:** soft flat ellipse in `alpha(NB.night, .18)` under people/objects.
 - **Light rays:** big pale wedges fanning from behind the hero subject on key reveals.
 - Texture: small speckle dots of the next tone on big flat areas (optional); grain from the scene shell.
-- Glow: `<Halo>` (gradient) on light sources, screens, signals, the key object. No CSS blur on big/zoomed things.
+- Glow: `<Halo>` / `LightBlob` (radial gradient) on light sources, screens, signals, the key object. Inside an SVG use
+  a `radialGradient` (`LightBlobSvg` in RefMatch) — **never stacked alpha circles** (hard rings show in the render).
+  Keep a glow small and centred on its source (a lamp glow spilling onto a wall reads as a stain). No CSS blur on
+  big/zoomed things.
 
 ## 3. People (house character design)
 - Use `<Person>` (v4, matched to Sonal's reference art): long **tapered limbs** with soft knee/elbow bends, small
