@@ -22,7 +22,7 @@ demo scene `src/videos/demo/scenes/S01.tsx` as a pattern.
 
 - Read `src/videos/<slug>/brief.md` and `plans/SNN.md`. If the plan is missing, write it first with the
   `plan-scenes` template (only for this scene).
-- Read the `video-rules` and `motion-direction` skills, and `KIT.md` in this folder (the kit's API).
+- Read the `cinematic-style`, `video-rules` and `motion-direction` skills, and `KIT.md` in this folder (the kit's API).
 - If Sonal asked for changes, apply them to the plan first, then the code.
 
 ## 3. Build `src/videos/<slug>/scenes/SNN.tsx`

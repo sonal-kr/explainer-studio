@@ -1,0 +1,21 @@
+{
+  "video": "style-draft",
+  "fps": 60,
+  "audio": "",
+  "totalFrames": 600,
+  "durationSec": 10,
+  "scenes": [
+    {
+      "id": 1,
+      "name": "S01",
+      "startFrame": 0,
+      "endFrame": 600,
+      "durationInFrames": 600,
+      "startSec": 0,
+      "endSec": 10,
+      "text": "Neon Cinematic style draft (no voice).",
+      "lines": [],
+      "words": []
+    }
+  ]
+}

@@ -12,7 +12,7 @@ and the whole video stays visually consistent.
 
 1. Read `src/videos/<slug>/brief.md`, `scenes.md`, and the `text` + `lines` of each scene in `scenes.json`
    (don't print the huge `words` arrays; use `node -e` to extract text if needed).
-2. Read the `video-rules` and `motion-direction` skills once.
+2. Read the `cinematic-style`, `video-rules` and `motion-direction` skills once. Plan 1.2–2.5 s shots with varied transitions.
 3. Decide the **visual throughline** for the whole video first and add it to `brief.md`:
    main metaphor(s), how scale changes over the video, mood per act, where Nova and You appear.
 4. Write each plan with this template (keep each file under ~60 lines):

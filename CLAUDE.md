@@ -11,7 +11,9 @@ Sonal is new to coding. Explain in plain words, keep replies short, and do the t
 1. **Never render video on this PC.** It is weak (2 cores, 4 GB RAM). No `npx remotion render`, no `npm run studio`
    unless Sonal asks. To check your work use `npm run stills -- <CompositionId>` (low-res frames, max ~12) and look at them.
 2. **Cloud renders only** via the `coldframe` skill. Commit and push first — the cloud renders what is on GitHub.
-3. **Style = LUMEN.** Read the `video-rules` skill before drawing anything. Colours only from `src/kit/theme.ts`.
+3. **Style = Neon Cinematic (v2) on top of LUMEN.** Read the `cinematic-style` skill FIRST (exact palette, layering,
+   shading, 1.2–2.5 s shots, transitions), then `video-rules`. Reference implementation: `src/videos/style-draft/scenes/S01.tsx`.
+   Where they disagree, `cinematic-style` wins. Colours only from the style guide / `src/kit/theme.ts`.
    No outlines, no pure black/white shapes, no stock-looking clip-art, no emojis.
 4. **No captions or subtitles on screen.** Text only for numbers, names and key terms, ≤ 4 words, via `<Label>` / `<BigNumber>`.
 5. **Sync to the voice with cues** (`useCue("word")`), never with guessed frame numbers.
@@ -33,14 +35,14 @@ Sonal is new to coding. Explain in plain words, keep replies short, and do the t
 | 5. "Make scene N" (one session each) | Claude | `make-scene` skill → `src/videos/<slug>/scenes/S0N.tsx`, stills check, push, cloud render |
 | 6. Final video | Claude | `coldframe` skill, composition `<slug>-FULL` (all scenes + full voiceover, 4K 60 fps) |
 
-Sonal may say just "make scene 7" — use the video in `src/videos/` that is not `demo` and was changed most recently,
+Sonal may say just "make scene 7" — use the video in `src/videos/` that is not `demo` or `style-draft` and was changed most recently,
 or ask if there are several.
 
 ## Repo map
 
 ```
 CLAUDE.md                       this file
-.claude/skills/                 make-scene, plan-scenes, new-video, video-rules, motion-direction, sound-design, coldframe
+.claude/skills/                 cinematic-style, make-scene, plan-scenes, new-video, video-rules, motion-direction, sound-design, coldframe
 src/kit/                        the LUMEN kit (theme, motion, sync, camera, atmosphere, shapes, characters)
 src/kit/theme.ts                palette, moods, springs, fonts  ← single source of truth for colour
 src/videos/<slug>/              one folder per video

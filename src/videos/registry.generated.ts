@@ -2,7 +2,10 @@
 import type { VideoDef } from "../kit/video";
 import data_demo from "./demo/scenes.json";
 import demo_S01 from "./demo/scenes/S01";
+import data_style_draft from "./style-draft/scenes.json";
+import style_draft_S01 from "./style-draft/scenes/S01";
 
 export const VIDEOS: VideoDef[] = [
   { slug: "demo", data: data_demo as unknown as VideoDef["data"], scenes: { 1: demo_S01 } },
+  { slug: "style-draft", data: data_style_draft as unknown as VideoDef["data"], scenes: { 1: style_draft_S01 } },
 ];
