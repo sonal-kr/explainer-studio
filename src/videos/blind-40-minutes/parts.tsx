@@ -479,6 +479,171 @@ export const DayClock: React.FC<{ cx: number; cy: number; r: number; slivers: { 
   );
 };
 
+/* ───────────────────────────── hallway + THE wall clock (S05, S06, S12) ───────────────────────────── */
+export const HALL_FLOOR = 900;
+/** Where the wall clock hangs in the hallway (1920×1080 set coordinates). */
+export const HALL_CLOCK = { x: 1300, y: 330, r: 118 };
+
+/**
+ * Her mansion's hallway (side view): mint striped wallpaper, cream panelling, wood floor + runner rug, an arched
+ * doorway, a framed picture, two wall sconces and a side table with a plant. The clock is drawn separately
+ * (<WallClock cx={HALL_CLOCK.x} …/>) so scenes can animate it. `intro` >= 0 cascades the props in.
+ */
+export const Hallway: React.FC<{ intro?: number }> = ({ intro = -1 }) => {
+  const frame = useCurrentFrame();
+  const at = (i: number) => (intro < 0 ? -1 : cascade(i, intro, 4));
+  const F = HALL_FLOOR;
+  const rail = 610;
+  return (
+    <AbsoluteFill style={{ overflow: "hidden" }}>
+      <AbsoluteFill style={{ background: `linear-gradient(180deg, ${NB.mint.light} 0%, ${NB.mint.base} 100%)` }} />
+      <svg width={1920} height={1080} style={{ position: "absolute" }}>
+        {/* wallpaper stripes */}
+        {new Array(17).fill(0).map((_, i) => (
+          <rect key={i} x={i * 120 - 20} y={0} width={44} height={rail} fill={alpha(NB.mint.deep, 0.16)} />
+        ))}
+        {/* crown moulding */}
+        <rect x={0} y={0} width={1920} height={34} fill={NB.cream.base} />
+        <rect x={0} y={34} width={1920} height={10} fill={NB.cream.deep} />
+        {/* panelling */}
+        <rect x={0} y={rail} width={1920} height={F - rail} fill={NB.cream.base} />
+        <rect x={0} y={rail - 14} width={1920} height={24} rx={8} fill={NB.cream.light} />
+        <rect x={0} y={rail + 10} width={1920} height={8} fill={NB.cream.deep} />
+        {new Array(8).fill(0).map((_, i) => (
+          <g key={i}>
+            <rect x={40 + i * 240} y={rail + 50} width={180} height={F - rail - 100} rx={10} fill={NB.cream.deep} />
+            <rect x={46 + i * 240} y={rail + 56} width={174} height={F - rail - 112} rx={8} fill={mix(NB.cream.base, NB.cream.light, 0.5)} />
+          </g>
+        ))}
+        {/* floor */}
+        <rect x={0} y={F - 22} width={1920} height={22} fill={NB.cream.deep} />
+        <rect x={0} y={F} width={1920} height={1080 - F} fill={NB.orange.light} />
+        {[0, 1, 2, 3, 4, 5, 6].map((i) => (
+          <rect key={i} x={i * 300 - 60 + (i % 2) * 90} y={F + 30 + (i % 3) * 50} width={220} height={9} rx={4} fill={alpha(NB.orange.base, 0.5)} />
+        ))}
+        {/* runner rug */}
+        <rect x={-40} y={F + 70} width={2000} height={90} rx={20} fill={NB.magenta.base} />
+        <rect x={-40} y={F + 92} width={2000} height={46} rx={14} fill={NB.pink.base} />
+        {new Array(14).fill(0).map((_, i) => (
+          <circle key={i} cx={i * 150} cy={F + 115} r={9} fill={NB.yellow.base} />
+        ))}
+        {/* arched doorway on the left */}
+        <rect x={100} y={190} width={300} height={F - 190} rx={150} fill={NB.cream.base} />
+        <rect x={124} y={214} width={252} height={F - 214} rx={126} fill={mix(NB.violet.light, NB.lilac.base, 0.5)} />
+        <rect x={124} y={214} width={80} height={F - 214} rx={40} fill={alpha(NB.violet.base, 0.35)} />
+        <rect x={124} y={F - 90} width={252} height={90} fill={alpha(NB.orange.base, 0.5)} />
+      </svg>
+      {/* sconces: small warm glows centred on the bulbs */}
+      <LightBlob x={560} y={340} r={110} color={NB.yellow.light} opacity={0.55 + 0.05 * Math.sin(frame / 30)} />
+      <LightBlob x={1680} y={340} r={110} color={NB.yellow.light} opacity={0.55 + 0.05 * Math.sin(frame / 34 + 1)} />
+      <svg width={1920} height={1080} style={{ position: "absolute" }}>
+        {[560, 1680].map((sx) => (
+          <g key={sx}>
+            <rect x={sx - 10} y={360} width={20} height={70} rx={8} fill={NB.violet.base} />
+            <path d={`M${sx - 44},${370} L${sx + 44},${370} L${sx + 28},${310} L${sx - 28},${310}Z`} fill={NB.yellow.base} />
+            <path d={`M${sx - 44},${370} L${sx - 14},${370} L${sx - 10},${310} L${sx - 28},${310}Z`} fill={NB.yellow.deep} />
+          </g>
+        ))}
+      </svg>
+      {/* framed picture (a sunny hill) */}
+      <PopAt at={at(0)} x={860} y={330}>
+        <svg width={1920} height={1080} style={{ position: "absolute" }}>
+          <rect x={740} y={200} width={250} height={190} rx={16} fill={NB.violet.base} />
+          <rect x={740} y={200} width={20} height={190} rx={10} fill={shadeOf(NB.violet, 0.2)} />
+          <defs>
+            <clipPath id="hall-pic">
+              <rect x={758} y={218} width={214} height={154} rx={8} />
+            </clipPath>
+          </defs>
+          <rect x={758} y={218} width={214} height={154} rx={8} fill={NB.blue.light} />
+          <g clipPath="url(#hall-pic)">
+            <circle cx={920} cy={262} r={22} fill={NB.yellow.base} />
+            <ellipse cx={830} cy={392} rx={150} ry={80} fill={NB.grass.base} />
+            <ellipse cx={940} cy={400} rx={110} ry={60} fill={NB.grass.light} />
+          </g>
+        </svg>
+      </PopAt>
+      {/* side table with a plant */}
+      <PopAt at={at(1)} x={1660} y={F}>
+        <svg width={1920} height={1080} style={{ position: "absolute" }}>
+          <ellipse cx={1660} cy={F + 6} rx={150} ry={14} fill={alpha(NB.plum.deep, 0.18)} />
+          <rect x={1540} y={700} width={240} height={34} rx={14} fill={NB.violet.base} />
+          <rect x={1540} y={700} width={240} height={10} rx={5} fill={NB.violet.light} />
+          <rect x={1560} y={734} width={22} height={F - 734} rx={8} fill={shadeOf(NB.violet, 0.2)} />
+          <rect x={1738} y={734} width={22} height={F - 734} rx={8} fill={NB.violet.deep} />
+          {[[1620, 560, 1650, 640], [1680, 530, 1665, 640], [1720, 580, 1680, 650]].map(([lx, ly, bx, by], i) => (
+            <g key={i} transform={`rotate(${Math.sin(frame / 40 + i) * 4} ${bx} ${by})`}>
+              <path d={`M${bx},${by} Q${(lx + bx) / 2 - 26},${(ly + by) / 2} ${lx},${ly} Q${(lx + bx) / 2 + 26},${(ly + by) / 2 + 8} ${bx},${by}Z`} fill={i % 2 ? NB.leaf.base : NB.leaf.light} />
+            </g>
+          ))}
+          <path d="M1625,640 L1705,640 L1695,700 L1635,700Z" fill={NB.orange.base} />
+          <path d="M1625,640 L1650,640 L1648,700 L1635,700Z" fill={shadeOf(NB.orange, 0.25)} />
+        </svg>
+      </PopAt>
+    </AbsoluteFill>
+  );
+};
+
+/** Second-hand angle in degrees: `start` + 6° per tick; every tick lands on the pop spring (small mechanical recoil). */
+export const tickAngle = (ticks: number[], f: number, fps: number, start = 0) => {
+  let a = start;
+  for (const t of ticks) a += 6 * spring({ frame: f - t, fps, config: SPRINGS.pop });
+  return a;
+};
+
+/**
+ * THE wall clock of this video: violet rim, cream face, 12 tick bars, plum hour/minute hands, orange second hand.
+ * `sec` / `min` / `hour` = hand angles in degrees (0 = 12 o'clock). `glow` 0..1 = gold glow (the hanging first tick).
+ */
+export const WallClock: React.FC<{ cx: number; cy: number; r: number; sec: number; min?: number; hour?: number; glow?: number; wobble?: number }> = ({ cx, cy, r, sec, min = 228, hour = 112, glow = 0, wobble = 0 }) => {
+  const rim = r * 0.17;
+  const id = `wc${Math.round(cx)}${Math.round(cy)}${Math.round(r)}`;
+  const hand = (deg: number, len: number, w: number, fill: string, tail = 0) => (
+    <g transform={`rotate(${deg} ${cx} ${cy})`}>
+      <rect x={cx - w / 2} y={cy - len} width={w} height={len + tail} rx={w / 2} fill={fill} />
+    </g>
+  );
+  return (
+    <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
+      <defs>
+        <radialGradient id={`${id}g`}>
+          <stop offset="0%" stopColor={NB.yellow.light} stopOpacity={0.95} />
+          <stop offset="55%" stopColor={NB.yellow.base} stopOpacity={0.45} />
+          <stop offset="100%" stopColor={NB.yellow.base} stopOpacity={0} />
+        </radialGradient>
+      </defs>
+      {glow > 0 && <circle cx={cx} cy={cy} r={(r + rim) * 2.4} fill={`url(#${id}g)`} opacity={glow} />}
+      {glow > 0 && <circle cx={cx} cy={cy} r={r + rim + r * 0.06} fill="none" stroke={NB.yellow.base} strokeWidth={r * 0.06} opacity={glow} />}
+      {/* shadow on the wall */}
+      <circle cx={cx + r * 0.08} cy={cy + r * 0.12} r={r + rim} fill={alpha(NB.plum.deep, 0.2)} />
+      {/* rim: base, shadow crescent, lit arc */}
+      <circle cx={cx} cy={cy} r={r + rim} fill={NB.violet.base} />
+      <path d={`M${cx + (r + rim) * 0.98},${cy - (r + rim) * 0.2} A${r + rim},${r + rim} 0 0 1 ${cx - (r + rim) * 0.6},${cy + (r + rim) * 0.8} A${r + rim * 0.6},${r + rim * 0.6} 0 0 0 ${cx + (r + rim) * 0.98},${cy - (r + rim) * 0.2}Z`} fill={shadeOf(NB.violet, 0.2)} />
+      <path d={`M${cx - (r + rim * 0.5) * 0.86},${cy - (r + rim * 0.5) * 0.5} A${r + rim * 0.5},${r + rim * 0.5} 0 0 1 ${cx + (r + rim * 0.5) * 0.2},${cy - (r + rim * 0.5) * 0.98}`} stroke={alpha(NB.violet.light, 0.9)} strokeWidth={rim * 0.35} strokeLinecap="round" fill="none" />
+      {/* face */}
+      <circle cx={cx} cy={cy} r={r} fill={NB.cream.light} />
+      <path d={`M${cx + r * 0.9},${cy + r * 0.42} A${r},${r} 0 0 1 ${cx - r * 0.4},${cy + r * 0.92} A${r * 1.1},${r * 1.1} 0 0 0 ${cx + r * 0.9},${cy + r * 0.42}Z`} fill={NB.cream.deep} />
+      {new Array(12).fill(0).map((_, i) => {
+        const big = i % 3 === 0;
+        return <rect key={i} x={cx - (big ? r * 0.045 : r * 0.025)} y={cy - r * 0.92} width={big ? r * 0.09 : r * 0.05} height={big ? r * 0.2 : r * 0.12} rx={r * 0.02} fill={big ? NB.violet.base : NB.lilac.deep} transform={`rotate(${i * 30} ${cx} ${cy})`} />;
+      })}
+      {hand(hour, r * 0.48, r * 0.1, NB.plum.base)}
+      {hand(min, r * 0.72, r * 0.075, NB.plum.base)}
+      <g transform={`rotate(${wobble} ${cx} ${cy})`}>
+        {hand(sec, r * 0.84, r * (0.035 + 0.015 * glow), mix(NB.orange.base, NB.yellow.deep, glow), r * 0.2)}
+        <g transform={`rotate(${sec} ${cx} ${cy})`}>
+          <circle cx={cx} cy={cy + r * 0.2} r={r * 0.06} fill={mix(NB.orange.base, NB.yellow.deep, glow)} />
+        </g>
+      </g>
+      <circle cx={cx} cy={cy} r={r * 0.09} fill={NB.orange.deep} />
+      <circle cx={cx - r * 0.025} cy={cy - r * 0.025} r={r * 0.035} fill={NB.orange.light} />
+      {/* glass highlight */}
+      <path d={`M${cx - r * 0.68},${cy - r * 0.38} Q${cx - r * 0.5},${cy - r * 0.72} ${cx - r * 0.12},${cy - r * 0.8}`} stroke={alpha(NB.cream.light, 0.95)} strokeWidth={r * 0.07} strokeLinecap="round" fill="none" />
+      <path d={`M${cx - r * 0.66},${cy - r * 0.38} Q${cx - r * 0.5},${cy - r * 0.7} ${cx - r * 0.14},${cy - r * 0.78}`} stroke={alpha(NB.mint.base, 0.35)} strokeWidth={r * 0.03} strokeLinecap="round" fill="none" />
+    </svg>
+  );
+};
+
 /* ───────────────────────────── eye darts ───────────────────────────── */
 /** Sum of snap springs toward each target [frame, value]: smooth eye darts. */
 export const dartPath = (targets: [number, number][], f: number, fps: number) => {
