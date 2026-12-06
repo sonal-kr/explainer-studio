@@ -189,7 +189,7 @@ for (let i = 0; i < words.length; i++) {
   const w = words[i];
   cur.push(w);
   const next = words[i + 1];
-  const endPunct = /[.!?…]["”’)\]]*$/.test(w.text);
+  const endPunct = /[.!?…]["”’)\]]*$/.test(w.text) && !/(\.\.\.|…)["”’)\]]*$/.test(w.text); // "..." is a pause, not a sentence end
   const speakerChange = next && next.speaker !== w.speaker;
   const bigPause = next && next.start - w.end > 0.9;
   if (!next || endPunct || speakerChange || bigPause) {

@@ -1,0 +1,671 @@
+imortant note : SPK_1 = narrator , SPK_2 = girl child (viewers)
+
+
+
+SPK_1
+0:00
+Try something for me.
+
+SPK_1
+0:01
+Find a mirror.
+
+SPK_1
+0:02
+Look at your left eye.
+
+SPK_1
+0:04
+Now your right eye.
+
+SPK_1
+0:07
+Left, right, left again.
+
+SPK_1
+0:10
+Did you see your eyes move?
+
+SPK_2
+0:12
+Wait, no.
+
+SPK_2
+0:14
+Why can't I see that?
+
+SPK_1
+0:16
+Because for that tiny moment, you were blind.
+
+SPK_1
+0:19
+Not blinking, not distracted.
+
+SPK_1
+0:22
+Blind.
+
+SPK_1
+0:23
+And it isn't a mirror trick.
+
+SPK_1
+0:24
+It happens to you about three times.
+
+SPK_1
+0:27
+Every second, every waking hour of your life.
+
+SPK_1
+0:30
+Add it all up and you lose somewhere around 40 minutes of vision every single day.
+
+SPK_1
+0:36
+And you have never noticed.
+
+SPK_1
+0:38
+Not once.
+
+SPK_1
+0:39
+But the blindness is not the strangest part.
+
+SPK_1
+0:43
+The strangest part is what your brain does to hide it.
+
+SPK_1
+0:46
+To cover those gaps.
+
+SPK_1
+0:48
+It edits time, invents colors and paints over holes in your eyes.
+
+SPK_1
+0:53
+Which means the world you are seeing right now is not exactly real.
+
+SPK_1
+0:58
+Let's start with a confession.
+
+SPK_1
+1:00
+Your eyes are, honestly, pretty bad.
+
+SPK_1
+1:02
+Cameras.
+
+SPK_1
+1:03
+A phone camera captures the whole frame in sharp detail.
+
+SPK_1
+1:07
+Your eye can't.
+
+SPK_1
+1:09
+Only a tiny patch in the middle of your retina called the fovea, sees in high definition.
+
+SPK_1
+1:14
+Hold your arm out and look at your thumbnail.
+
+SPK_1
+1:17
+That's it.
+
+SPK_1
+1:17
+That's the sharp part.
+
+SPK_1
+1:19
+Everything around it is a smeary, low resolution mess.
+
+SPK_1
+1:23
+So to build a sharp picture of the world, your eyes do something wild.
+
+SPK_1
+1:28
+They jump.
+
+SPK_1
+1:29
+These jumps are called saccades.
+
+SPK_1
+1:31
+And they are some of the fastest movements your body can make.
+
+SPK_1
+1:35
+Your eyes can whip around at hundreds of degrees per second, land grab, a sharp snapshot and jump again.
+
+SPK_1
+1:42
+Reading words on a screen, your eyes are not gliding smoothly along the line.
+
+SPK_1
+1:46
+They are hopping.
+
+SPK_1
+1:47
+Tap, tap, tap.
+
+SPK_1
+1:49
+About three times a second.
+
+SPK_1
+1:51
+That's well over 150,000 jumps every day.
+
+SPK_1
+1:55
+More than your heartbeats.
+
+SPK_1
+1:57
+But here is the problem.
+
+SPK_1
+1:58
+If you swing a camera that fast, you get a blurry mess.
+
+SPK_1
+2:02
+So every time your eyes jump, the world should streak across your vision like a shaky phone video.
+
+SPK_1
+2:08
+It doesn't.
+
+SPK_1
+2:09
+So where did the blur go?
+
+SPK_1
+2:11
+The answer is beautifully sneaky.
+
+SPK_1
+2:14
+Your brain simply cuts the feed just before your eyes start to move.
+
+SPK_1
+2:19
+Your brain turns down the signal coming from them for the few hundredths of a second.
+
+SPK_1
+2:23
+The jump lasts.
+
+SPK_1
+2:24
+You are basically watching nothing.
+
+SPK_1
+2:27
+Scientists call this saccadic masking.
+
+SPK_1
+2:30
+Think of a TV director cutting away from a camera while it's being moved so the audience never sees the shaky part.
+
+SPK_1
+2:36
+That's why the mirror fails you.
+
+SPK_1
+2:38
+Your eyes are moving, but you are blind during the move, so the motion never reaches you.
+
+SPK_1
+2:44
+And it doesn't only happen when your eyes jump.
+
+SPK_1
+2:46
+Every time you blink, your brain pulls the same trick.
+
+SPK_1
+2:50
+That's why the room doesn't go dark 15 times a minute.
+
+SPK_1
+2:54
+Want proof?
+
+SPK_1
+2:55
+Try it with your phone's front camera instead.
+
+SPK_2
+2:58
+Woah.
+
+SPK_2
+2:58
+I can actually see them moving now.
+
+SPK_1
+3:01
+Because the phone shows you the video with a tiny delay.
+
+SPK_1
+3:05
+By the time the image of your moving eyes reaches the screen, your eyes have already landed and the feed is back on.
+
+SPK_1
+3:12
+You are finally watching the part your brain always deletes.
+
+SPK_1
+3:16
+But this creates a much bigger problem.
+
+SPK_1
+3:19
+If the feed goes dark three times a second, your vision should flicker like a broken light bulb.
+
+SPK_1
+3:25
+Your whole day should be full of tiny black holes.
+
+SPK_1
+3:29
+So where does all that missing time go?
+
+SPK_1
+3:31
+Here's an experiment you've probably already done.
+
+SPK_1
+3:34
+Without knowing it, glance quickly at a clock with a ticking second hand.
+
+SPK_1
+3:38
+Ever notice that the very first tick seems to hang there a little too long, like the clock froze for a moment?
+
+SPK_1
+3:45
+It's not the clock.
+
+SPK_1
+3:47
+It's you.
+
+SPK_1
+3:48
+This is called the stopped clock illusion or chronostasis.
+
+SPK_1
+3:52
+And it reveals something unsettling.
+
+SPK_1
+3:55
+When your eyes land on the clock, your brain takes that first sharp image and stretches it backwards in time to cover the moment you were blind.
+
+SPK_1
+4:03
+It fills the gap with what came next.
+
+SPK_1
+4:06
+And then it tells you that's what you saw all along.
+
+SPK_2
+4:10
+So my brain just makes up time?
+
+SPK_1
+4:13
+In a way, yes.
+
+SPK_1
+4:15
+In experiments, people reliably feel that first second lasting longer than it really does.
+
+SPK_1
+4:21
+And the bigger the I jump, the more time gets stretched.
+
+SPK_1
+4:25
+Your sense of a smooth, unbroken present is partly a patch job.
+
+SPK_1
+4:30
+And if your brain is willing to edit time to keep the story smooth, what else is it editing?
+
+SPK_1
+4:36
+Quite a lot.
+
+SPK_1
+4:37
+It turns out.
+
+SPK_1
+4:39
+At the back of each eye, there's a spot where the optic nerve, the cable to your brain, plugs into the retina.
+
+SPK_1
+4:46
+There's no room for light sensors there.
+
+SPK_1
+4:48
+None.
+
+SPK_1
+4:49
+So every eye has a hole in its vision.
+
+SPK_2
+4:52
+Hold on.
+
+SPK_2
+4:53
+I have a hole in my eye?
+
+SPK_1
+4:55
+Two, actually, one in each.
+
+SPK_1
+4:58
+And they're not tiny.
+
+SPK_1
+4:59
+Each blind spot is big enough to make a person's head disappear from across a room.
+
+SPK_1
+5:05
+Legend says King Charles II of England liked to use this trick to behead people in his court.
+
+SPK_1
+5:11
+Just by looking slightly to one side, you can find your own.
+
+SPK_1
+5:15
+Right.
+
+SPK_1
+5:15
+Now close your left eye, stare at the cross on screen with your right, and slowly lean closer.
+
+SPK_1
+5:22
+At some point, the dot beside it simply vanishes.
+
+SPK_1
+5:26
+You've never noticed your blind spots because your brain quietly fills them in, copying the colors and patterns around the hole like a photo editing tool.
+
+SPK_1
+5:35
+And it doesn't stop there.
+
+SPK_1
+5:37
+The edges of your vision have very few color sensing cells out there, you're barely seeing color at all.
+
+SPK_1
+5:44
+Yet right now, the edges of Your world don't look gray.
+
+SPK_1
+5:47
+Your brain is filling in the colors based on what it saw the last time your eyes passed by and what it expects to be there.
+
+SPK_1
+5:55
+So the full, sharp, colorful scene in front of you.
+
+SPK_1
+5:58
+It's mostly a reconstruction.
+
+SPK_1
+6:00
+A few real snapshots stitched together with memory and guesswork.
+
+SPK_1
+6:05
+Which raises a fair question.
+
+SPK_1
+6:07
+If your vision is this patchy, this jumpy, and this full of holes, how does anyone ever catch a ball?
+
+SPK_1
+6:14
+It gets worse before it gets better.
+
+SPK_1
+6:16
+Light hits your eye, and the signal has to travel to your brain and get processed.
+
+SPK_1
+6:21
+That takes time.
+
+SPK_1
+6:22
+Roughly a tenth of a second.
+
+SPK_1
+6:25
+That means everything you see has already happened.
+
+SPK_1
+6:28
+You are always living a little bit in the past.
+
+SPK_2
+6:31
+Wait, so everything I'm seeing right now already happened?
+
+SPK_1
+6:36
+Yes.
+
+SPK_1
+6:37
+And a tenth of a second matters.
+
+SPK_1
+6:39
+A fast cricket ball or baseball travels around 4 meters in that time.
+
+SPK_1
+6:44
+If you swung at where you saw the ball, you would always miss.
+
+SPK_1
+6:48
+So your brain cheats again if it predicts.
+
+SPK_1
+6:51
+Researchers who tracked the eyes of top cricket batters found something remarkable.
+
+SPK_1
+6:56
+Their eyes don't follow the ball smoothly.
+
+SPK_1
+6:59
+They jump ahead to the spot where the ball is about to bounce and wait for it to arrive.
+
+SPK_1
+7:05
+The best players in the world aren't watching the ball.
+
+SPK_1
+7:08
+They're watching the future.
+
+SPK_1
+7:10
+And you do this, too.
+
+SPK_1
+7:12
+All day long, when you step off a curb, reach for a cup, or.
+
+SPK_1
+7:16
+Or dodge someone in a crowd, your brain is running a constant forecast and showing you its prediction as if it were the present.
+
+SPK_1
+7:23
+At this point, you might wish your eyes would just hold still.
+
+SPK_1
+7:27
+No jumps, no blindness, no editing.
+
+SPK_1
+7:31
+Be careful what you wish for.
+
+SPK_1
+7:33
+In the 1950s and 60s, scientists found ways to lock an image perfectly in place on the retina using a tiny projector mounted on a contact lens.
+
+SPK_1
+7:43
+Wherever the eye moved, the image moved with it.
+
+SPK_1
+7:46
+And within seconds, the image began to fade away.
+
+SPK_1
+7:50
+Your vision is built to notice change.
+
+SPK_1
+7:53
+Show it something that never changes, and it simply stops reporting it.
+
+SPK_1
+7:57
+Without movement, the world fades to nothing.
+
+SPK_1
+8:00
+That's why, even when you think you're staring perfectly still, your eyes are always trembling with tiny, invisible movements, refreshing the image so it doesn't disappear.
+
+SPK_1
+8:11
+So the blindness isn't a flaw.
+
+SPK_1
+8:13
+It's the price of seeing at all.
+
+SPK_1
+8:15
+Your eyes have to keep jumping to keep the world alive.
+
+SPK_1
+8:19
+And your brain has to keep hiding the jumps so you never see the seams.
+
+SPK_1
+8:24
+Now, let's do the math.
+
+SPK_1
+8:26
+40 Minutes a day, every day.
+
+SPK_1
+8:28
+Over a lifetime of about 80 years, that adds up to more than two years.
+
+SPK_1
+8:33
+Two full years of your life spent in darkness.
+
+SPK_1
+8:37
+This.
+
+SPK_1
+8:37
+That you never experienced and will never remember.
+
+SPK_2
+8:40
+Two years, and I never noticed a thing.
+
+SPK_1
+8:43
+And that's the point.
+
+SPK_1
+8:45
+The world you see isn't a live broadcast.
+
+SPK_1
+8:48
+It's a story.
+
+SPK_1
+8:50
+Your brain gathers a few sharp snapshots, deletes the blur, fills the holes, guesses the colors, stretches time and predicts the future.
+
+SPK_1
+8:59
+And then hands you the result.
+
+SPK_1
+9:01
+Smooth and seamless, as if it were simply reality.
+
+SPK_1
+9:05
+You have never actually seen the world directly.
+
+SPK_1
+9:08
+Not once.
+
+SPK_1
+9:09
+What you've seen every second of your life is your brain's best guess.
+
+SPK_1
+9:14
+And honestly, it's a pretty beautiful guess.
+
+SPK_1
+9:18
+So next time you pass a mirror, try it again.
+
+SPK_1
+9:21
+Left eye, right eye.
+
+SPK_1
+9:23
+And say thanks to the part of you that's been keeping this secret your whole life.
