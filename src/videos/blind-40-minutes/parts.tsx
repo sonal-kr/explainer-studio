@@ -7,7 +7,7 @@ import React from "react";
 import { AbsoluteFill, Easing, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { alpha, FONT, HueName, mix, NB, shadeOf, SPRINGS } from "../../kit/theme";
 import { LightBlob } from "../../kit/atmosphere";
-import { cascade, microLife, popIn, squashStretch, velocity } from "../../kit/motion";
+import { cascade, microLife, popIn, rndRange, squashStretch, velocity } from "../../kit/motion";
 import LOWRES from "./lowres.json";
 import { Label } from "../../kit/shapes/ui";
 import { Person } from "../../kit/characters/Person";
@@ -725,3 +725,193 @@ export const SharpSpot: React.FC<{ x: number; y: number; r: number; ring?: numbe
 );
 
 export { Person };
+
+/* ───────────────────────────── cricket stadium (S09, S10) ───────────────────────────── */
+/** Players' feet on the pitch (set coords). The pitch runs left → right: bowler's stumps at x 290, batter's at 1650. */
+export const PITCH_Y = 896;
+export const STUMPS_BOWL = 290;
+export const STUMPS_BAT = 1650;
+/** 1200 px of pitch ≈ 20 m → 60 px per metre (4 m = 240 px). */
+export const PX_PER_M = 60;
+
+/** Cricket whites (our own kit: plain cream, coloured cap = beanie). Spread into <Person {...CRICKET.batter} />. */
+/** trousers a touch cooler than the shirt so the legs read apart from the body */
+const WHITES_LOW = { light: NB.cream.light, base: mix(NB.cream.base, NB.lilac.light, 0.6), deep: mix(NB.cream.deep, NB.lilac.base, 0.55) };
+export const CRICKET = {
+  batter: { skin: NB.skinLight, hair: "short" as const, hairTone: { light: "#A0603A", base: "#6E3A1E", deep: "#4A1E14" }, beanie: NB.blue, top: "sweater" as const, topTone: NB.cream, bottom: "jeans" as const, bottomTone: WHITES_LOW, shoeTone: NB.blue },
+  bowler: { skin: NB.skinDeep, hair: "short" as const, hairTone: { light: "#5A2E3A", base: "#3A1A2A", deep: "#24101E" }, top: "tee" as const, topTone: NB.cream, bottom: "jeans" as const, bottomTone: WHITES_LOW, shoeTone: NB.orange },
+  fielder: { skin: NB.skinMedium, hair: "bun" as const, hairTone: { light: "#6A3A2A", base: "#45201A", deep: "#2A1010" }, beanie: NB.leaf, top: "sweater" as const, topTone: NB.cream, bottom: "jeans" as const, bottomTone: WHITES_LOW, shoeTone: NB.leaf },
+};
+
+type Fan = { x: number; y: number; r: number; shirt: string; skin: string; ph: number; arms: boolean };
+const FAN_SHIRTS = [NB.magenta.base, NB.yellow.base, NB.cyan.base, NB.orange.base, NB.blue.base, NB.grass.base, NB.pink.base, NB.red.base];
+const FAN_SKINS = [NB.skinPeach.base, NB.skinLight.base, NB.skinMedium.base, NB.skinDeep.base];
+const fansRow = (y: number, r: number, gap: number, far: number, seed: string): Fan[] => {
+  const out: Fan[] = [];
+  for (let x = -80 + rndRange(seed, 0, gap); x < 2000; x += gap) {
+    const k = Math.floor(rndRange(seed + x, 0, FAN_SHIRTS.length));
+    const sk = Math.floor(rndRange(seed + "s" + x, 0, FAN_SKINS.length));
+    out.push({
+      x: x + rndRange(seed + "j" + x, -gap * 0.2, gap * 0.2),
+      y,
+      r,
+      shirt: mix(FAN_SHIRTS[k], NB.lilac.base, far),
+      skin: mix(FAN_SKINS[sk], NB.lilac.base, far * 0.8),
+      ph: rndRange(seed + "p" + x, 0, 6.28),
+      arms: rndRange(seed + "a" + x, 0, 1) > 0.45,
+    });
+  }
+  return out;
+};
+const FANS_UP: Fan[] = [262, 300, 338, 376, 414].flatMap((y, i) => fansRow(y, 9, 25, 0.45, "up" + i));
+const FANS_LO: Fan[] = [466, 512, 558].flatMap((y, i) => fansRow(y, 12.5, 33, 0, "lo" + i));
+
+const Fans: React.FC<{ fans: Fan[]; cheer: number }> = ({ fans, cheer }) => {
+  const frame = useCurrentFrame();
+  return (
+    <g>
+      {fans.map((p, i) => {
+        const hop = Math.sin(frame / 14 + p.ph) * 1.5 - cheer * Math.abs(Math.sin(frame / 5 + p.ph)) * p.r * 0.8;
+        const y = p.y + hop;
+        const up = p.arms && cheer > 0.2;
+        return (
+          <g key={i}>
+            {up && (
+              <>
+                <rect x={p.x - p.r * 1.35} y={y - p.r * 2.3} width={p.r * 0.55} height={p.r * 1.9} rx={p.r * 0.27} fill={p.shirt} transform={`rotate(-14 ${p.x - p.r} ${y - p.r * 0.6})`} />
+                <rect x={p.x + p.r * 0.8} y={y - p.r * 2.3} width={p.r * 0.55} height={p.r * 1.9} rx={p.r * 0.27} fill={p.shirt} transform={`rotate(14 ${p.x + p.r} ${y - p.r * 0.6})`} />
+              </>
+            )}
+            <rect x={p.x - p.r * 1.15} y={y - p.r * 0.5} width={p.r * 2.3} height={p.r * 2.6} rx={p.r * 0.9} fill={p.shirt} />
+            <circle cx={p.x} cy={y - p.r * 1.15} r={p.r} fill={p.skin} />
+          </g>
+        );
+      })}
+    </g>
+  );
+};
+
+/**
+ * A sunny cricket stadium, flat side view (our own design): sky, floodlight masts, a two-tier stand full of fans,
+ * boundary boards (no text, no logos), mown outfield and the pitch. `cheer` 0..1 makes the crowd jump, arms up.
+ */
+export const Stadium: React.FC<{ cheer?: number; children?: React.ReactNode }> = ({ cheer = 0, children }) => {
+  const frame = useCurrentFrame();
+  const bands = [636, 668, 708, 760, 826, 908, 1006, 1120];
+  const pitchT = { light: mix(NB.cream.base, NB.yellow.light, 0.4), base: mix(NB.cream.deep, NB.yellow.deep, 0.35), deep: mix(NB.cream.deep, NB.orange.base, 0.45) };
+  return (
+    <AbsoluteFill style={{ overflow: "hidden" }}>
+      <AbsoluteFill style={{ background: `linear-gradient(180deg, ${NB.blue.light} 0%, ${mix(NB.blue.light, NB.mint.light, 0.6)} 35%, ${NB.mint.light} 60%)` }} />
+      <LightBlob x={1560} y={40} r={420} color={NB.yellow.light} opacity={0.55} />
+      <svg width={1920} height={1080} style={{ position: "absolute", overflow: "visible" }}>
+        {[[300, 90, 0.9], [1050, 60, 1.1], [1700, 120, 0.8]].map(([cx, cy, s], i) => (
+          <g key={i} transform={`translate(${cx + Math.sin(frame / 130 + i) * 14} ${cy}) scale(${s})`} fill={alpha(NB.cream.light, 0.85)}>
+            <circle cx={-50} cy={6} r={30} />
+            <circle cx={0} cy={-10} r={42} />
+            <circle cx={50} cy={4} r={32} />
+            <rect x={-80} y={4} width={160} height={34} rx={17} />
+          </g>
+        ))}
+        {/* floodlight masts (behind the stand) */}
+        {[150, 1770].map((mx) => (
+          <g key={mx}>
+            <rect x={mx - 11} y={110} width={22} height={300} fill={NB.periwinkle.deep} />
+            <rect x={mx - 11} y={110} width={8} height={300} fill={shadeOf(NB.periwinkle, 0.2)} />
+            <rect x={mx - 84} y={30} width={168} height={92} rx={18} fill={NB.lilac.deep} />
+            <rect x={mx - 84} y={98} width={168} height={24} rx={12} fill={shadeOf(NB.lilac, 0.2)} />
+            {[0, 1, 2, 3].map((q) => [0, 1].map((r) => <circle key={`${q}${r}`} cx={mx - 57 + q * 38} cy={55 + r * 34} r={13} fill={NB.yellow.light} />))}
+          </g>
+        ))}
+      </svg>
+      <LightBlob x={150} y={76} r={130} color={NB.yellow.light} opacity={0.45} />
+      <LightBlob x={1770} y={76} r={130} color={NB.yellow.light} opacity={0.45} />
+      <svg width={1920} height={1080} style={{ position: "absolute", overflow: "visible" }}>
+        {/* upper tier */}
+        <rect x={-300} y={228} width={2520} height={204} fill={NB.lilac.base} />
+        {[262, 300, 338, 376, 414].map((y) => <rect key={y} x={-300} y={y + 10} width={2520} height={6} fill={alpha(NB.lilac.deep, 0.35)} />)}
+        <Fans fans={FANS_UP} cheer={cheer * 0.6} />
+        {/* roof canopy + posts */}
+        {[-100, 380, 860, 1340, 1820].map((px) => <rect key={px} x={px} y={220} width={14} height={212} fill={alpha(NB.periwinkle.deep, 0.8)} />)}
+        <path d="M-300,182 Q960,150 2220,182 L2220,232 Q960,206 -300,232Z" fill={NB.periwinkle.light} />
+        <path d="M-300,220 Q960,194 2220,220 L2220,236 Q960,210 -300,236Z" fill={shadeOf(NB.periwinkle, 0.15)} />
+        <path d="M100,176 Q700,156 1300,162" stroke={alpha(NB.cream.light, 0.8)} strokeWidth={8} strokeLinecap="round" fill="none" />
+        {/* lower tier */}
+        <rect x={-300} y={428} width={2520} height={20} fill={NB.periwinkle.deep} />
+        <rect x={-300} y={446} width={2520} height={160} fill={NB.violet.base} />
+        {[466, 512, 558].map((y) => <rect key={y} x={-300} y={y + 18} width={2520} height={7} fill={alpha(NB.violet.light, 0.35)} />)}
+        <Fans fans={FANS_LO} cheer={cheer} />
+        {/* boundary boards (plain colour blocks) */}
+        <rect x={-300} y={590} width={2520} height={50} fill={NB.periwinkle.deep} />
+        {new Array(12).fill(0).map((_, i) => {
+          const col = [NB.magenta, NB.yellow, NB.cyan][i % 3];
+          return (
+            <g key={i}>
+              <rect x={-300 + i * 240 + 6} y={594} width={228} height={42} rx={10} fill={col.base} />
+              <rect x={-300 + i * 240 + 6} y={594} width={228} height={12} rx={6} fill={col.light} />
+            </g>
+          );
+        })}
+        {/* outfield: mown bands */}
+        {bands.slice(0, -1).map((y, i) => <rect key={y} x={-300} y={y} width={2520} height={bands[i + 1] - y} fill={i % 2 ? mix(NB.grass.base, NB.grass.light, 0.5) : NB.grass.base} />)}
+        <rect x={-300} y={636} width={2520} height={8} fill={alpha(NB.grass.deep, 0.35)} />
+        {/* the pitch */}
+        <path d="M250,850 L1680,850 L1720,922 L210,922Z" fill={pitchT.base} />
+        <path d="M250,850 L1680,850 L1688,862 L244,862Z" fill={pitchT.light} />
+        <path d="M214,912 L1716,912 L1720,922 L210,922Z" fill={pitchT.deep} />
+        {[340, 1580].map((cx) => (
+          <path key={cx} d={`M${cx + 12},852 L${cx - 12},920`} stroke={NB.cream.light} strokeWidth={6} strokeLinecap="round" />
+        ))}
+      </svg>
+      {children}
+    </AbsoluteFill>
+  );
+};
+
+/** Three stumps + two bails at (x, PITCH_Y-12). `bail` = [dx, dy, rot] offsets of each flying bail, `tilt` = stumps knocked back. */
+export const Stumps: React.FC<{ x: number; tilt?: number; bails?: [number, number, number][] }> = ({ x, tilt = 0, bails = [[0, 0, 0], [0, 0, 0]] }) => {
+  const base = PITCH_Y - 10;
+  const h = 160;
+  return (
+    <g>
+      <ellipse cx={x + 4} cy={base + 4} rx={34} ry={6} fill={alpha(NB.plum.deep, 0.18)} />
+      {[-16, 0, 16].map((dx, i) => (
+        <g key={i} transform={`rotate(${tilt * (i === 1 ? 1 : 0.6)} ${x + dx} ${base})`}>
+          <rect x={x + dx - 5} y={base - h + (i - 1) * 3} width={10} height={h} rx={5} fill={i === 0 ? NB.cream.deep : NB.cream.base} />
+          <rect x={x + dx - 5} y={base - h + (i - 1) * 3} width={4} height={h} rx={2} fill={NB.cream.light} />
+        </g>
+      ))}
+      {[-8, 8].map((dx, i) => {
+        const [bx, by, br] = bails[i];
+        return <rect key={i} x={x + dx - 11 + bx} y={base - h - 8 + by} width={22} height={7} rx={3.5} fill={NB.yellow.base} transform={`rotate(${br} ${x + dx + bx} ${base - h - 4 + by})`} />;
+      })}
+    </g>
+  );
+};
+
+/** The red cricket ball (seam + highlight). Draw inside an <svg>. */
+export const CricketBall: React.FC<{ x: number; y: number; r?: number; spin?: number; o?: number }> = ({ x, y, r = 13, spin = 0, o = 1 }) => (
+  <g transform={`translate(${x} ${y})`} opacity={o}>
+    <circle r={r} fill={NB.red.base} />
+    <path d={`M${r * 0.15},${-r} A${r},${r} 0 0 1 ${r * 0.15},${r} A${r * 1.25},${r * 1.25} 0 0 0 ${r * 0.15},${-r}Z`} fill={shadeOf(NB.red, 0.2)} />
+    <g transform={`rotate(${spin})`}>
+      <path d={`M${-r * 0.2},${-r * 0.98} Q${r * 0.35},0 ${-r * 0.2},${r * 0.98}`} stroke={NB.cream.base} strokeWidth={r * 0.16} fill="none" strokeDasharray={`${r * 0.18} ${r * 0.12}`} />
+    </g>
+    <circle cx={-r * 0.38} cy={-r * 0.38} r={r * 0.24} fill={alpha(NB.cream.light, 0.85)} />
+  </g>
+);
+
+/** A cricket bat held at (x, y), rotated `a` degrees (0 = hanging straight down, + = clockwise). `len` = full length. */
+export const Bat: React.FC<{ x: number; y: number; a: number; len?: number }> = ({ x, y, a, len = 250 }) => {
+  const grip = len * 0.3;
+  const w = len * 0.17;
+  const wood = { light: mix(NB.cream.light, NB.yellow.light, 0.5), base: mix(NB.cream.deep, NB.orange.light, 0.35), deep: mix(NB.cream.deep, NB.orange.base, 0.6) };
+  return (
+    <g transform={`translate(${x} ${y}) rotate(${a})`}>
+      <rect x={-w * 0.17} y={-len * 0.06} width={w * 0.34} height={grip} rx={w * 0.17} fill={NB.magenta.base} />
+      <rect x={-w * 0.17} y={-len * 0.06} width={w * 0.12} height={grip} rx={w * 0.06} fill={NB.magenta.light} />
+      <rect x={-w / 2} y={grip - len * 0.08} width={w} height={len - grip} rx={w * 0.45} fill={wood.base} />
+      <rect x={w * 0.12} y={grip - len * 0.08} width={w * 0.38} height={len - grip} rx={w * 0.19} fill={shadeOf(wood, 0.25)} />
+      <path d={`M${-w * 0.25},${grip + len * 0.02} L${-w * 0.25},${len * 0.8}`} stroke={alpha(wood.light, 0.9)} strokeWidth={w * 0.14} strokeLinecap="round" />
+    </g>
+  );
+};
