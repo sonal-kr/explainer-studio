@@ -146,3 +146,13 @@ Scale pulse on `pop`, colour flash, `<Burst>`, camera punch-in (zoom +0.08 in 10
   the people. Wherever the oval goes, people vanish and the wall shows through (no fade, no blur). Check the oval's
   and the "+" START positions too: the "+" must sit on plain wall, not on a face or a picture frame, and the oval
   must glide ONTO the head on the cue word (S07 draft 1 had the "+" start on the person's face).
+
+## Lessons from blind-40-minutes S08 (cloud render, Dec 2026)
+
+- "Grey / no colour" areas: draw the set again with CSS `filter: grayscale(.92) brightness(1.07)` inside a radial
+  `mask-image` (a colour matrix, not a blur), and paint colour back with a third copy masked by a union of round
+  `radial-gradient`s. Three copies of `StreetSet` + grayscale rendered a 44 s scene in ~2 min on 20 chunks: cheap.
+- A real on-screen test (blind-spot card) must hold still: only a slow zoom (it doubles as "lean closer"), labels at
+  the top edge, nothing moving near the dot. Then a camera glide onto the dot carries the explanation.
+- A field of many small items revealed by a wave (cells on a retina) should start ~10 frames BEFORE a whip lands,
+  otherwise the shot lands on a bare backdrop for ~0.3 s.

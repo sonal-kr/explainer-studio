@@ -13,8 +13,9 @@ Topic: medicine (human vision / perception) · Length 9:28 · 13 scenes (`scenes
 | S04 | ✅ done, approved by Sonal (Dec 2026). Feed clamp, signal slider, TV director (one line only) |
 | S05 | ✅ done, approved by Sonal (Dec 2026). Phone delay timeline, broken bulb, day of holes, hallway + `WallClock` (`Hallway`/`WallClock`/`tickAngle` now in `parts.tsx`) |
 | S06 | ✅ done, approved by Sonal (Dec 2026). Chronostasis: stretched film strip, patch job |
-| S07 | 🟡 draft 2 rendered (1080p, `out/cloud/blind-40-minutes-S07-draft2.mp4`), waiting for Sonal. Plan rewritten: eye cut-away (optic nerve, retina, no sensors), blind wedges, head vanishes across a room, King Charles II court, test card lead-in |
-| S08–S13 | ⚠️ the files in `plans/` are OLD drafts (a rejected "TV control room" metaphor + old dark style). **Rewrite the plan of the scene first** (step 0 below), then build |
+| S07 | ✅ done, approved by Sonal (Dec 2026). Eye cut-away, blind wedges, head vanishes, King Charles II, test card lead-in |
+| S08 | 🟡 draft 1 rendered (1080p, `out/cloud/blind-40-minutes-S08-draft1.mp4`), waiting for Sonal. Real test card, clone-stamp fill, colour cells, grey edges painted back, patched street (`Patch` now in `parts.tsx`) |
+| S09–S13 | ⚠️ the files in `plans/` are OLD drafts (a rejected "TV control room" metaphor + old dark style). **Rewrite the plan of the scene first** (step 0 below), then build |
 
 ## Hard decisions agreed with Sonal (do not change)
 - **Story = the script, literally.** No invented overarching metaphor (no control room, no live-TV setting, no Brain
@@ -43,7 +44,7 @@ every shot pushes in; shots 2.5–5 s.
 magenta boots; outdoors add `backpack={NB.magenta}`) · `eyeAt(f)` pupil position for the face close-up
 (`x=900 y=2700 size=2400 expression="curious"`) used by the DiveZoom · `Push` `Cut` `Tag` `PopAt` `BigWord` ·
 `Mosaic` `SharpSpot` `useDart` (low-res view, sharp spot, eye darts) · `Bedroom` (day / evening) · `Mirror` · `StreetSet` (morning / dusk) · `EyeBall` (front view, gaze + squash) · `Brain`
-· `DayClock` · `Hallway` + `WallClock` + `tickAngle` (THE clock of S05/S06/S12). Pattern for chaining shots, darts (`useDart`) and the dive: `scenes/S01.tsx`.
+· `DayClock` · `Hallway` + `WallClock` + `tickAngle` (THE clock of S05/S06/S12) · `Patch` (gold tape patch, the "patch job" motif of S06–S08). Pattern for chaining shots, darts (`useDart`) and the dive: `scenes/S01.tsx`.
 
 ## The agreed story, scene by scene (from the script; ✱ = she speaks)
 | Scene | Time | What happens |
