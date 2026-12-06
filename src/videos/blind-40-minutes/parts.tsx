@@ -1,0 +1,481 @@
+/**
+ * Recurring drawings for "blind-40-minutes" (house style v3 + STYLE-HANDOFF):
+ * the girl's look, her bedroom, the cheval mirror, the street (morning / dusk), the big eyeball, the brain, the
+ * day-clock, plus small shot helpers (Push, Tag, Cut, PopAt). All frames are SCENE frames (absolute in the scene).
+ */
+import React from "react";
+import { AbsoluteFill, Easing, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { alpha, FONT, HueName, mix, NB, shadeOf } from "../../kit/theme";
+import { LightBlob } from "../../kit/atmosphere";
+import { cascade, microLife, popIn } from "../../kit/motion";
+import { Label } from "../../kit/shapes/ui";
+import { Person } from "../../kit/characters/Person";
+import { FarCity, Fence, GROUND, Hedge, Lamp, Mansion, Tree } from "../../showcase/StyleMatch";
+
+export { GROUND };
+
+/* ───────────────────────────── the girl ───────────────────────────── */
+/** Main character (same look as the approved Kit-StyleMatch girl). Spread into <Person {...GIRL} />. */
+export const GIRL = {
+  kid: true,
+  skin: NB.skinPeach,
+  hair: "ponytail" as const,
+  hairTone: { light: "#C25A3A", base: "#8E3214", deep: "#5A1A1A" },
+  hairAccent: NB.yellow.base,
+  top: "hoodie" as const,
+  topTone: NB.orange,
+  bottom: "jeans" as const,
+  bottomTone: NB.violet,
+  shoeTone: NB.magenta,
+};
+
+/**
+ * Screen position of the girl's near pupil in the face close-up
+ * (<Person {...GIRL} x={900} y={2700} size={2400} expression="curious" />, pupil centred, not leaning).
+ * Same maths as the verified MotionDemo dive.
+ */
+export const eyeAt = (f: number) => {
+  const u = 2400 / 600;
+  const tilt = ((Math.sin(f / 60) * 1.4 + 5) * Math.PI) / 180;
+  const [px, py] = [8 + 21 + 7.5 * 0.35, -4 + 0.5];
+  const rx = px * Math.cos(tilt) - py * Math.sin(tilt);
+  const ry = px * Math.sin(tilt) + py * Math.cos(tilt);
+  return { x: 900 + u * rx, y: 2700 + u * (-546 + Math.sin(f / 38) + ry) };
+};
+
+/* ───────────────────────────── shot helpers ───────────────────────────── */
+/** Slow eased push-in over a shot (absolute frames s..e). Never static. */
+export const Push: React.FC<{ s: number; e: number; to?: number; ox?: string; oy?: string; children: React.ReactNode }> = ({ s, e, to = 1.07, ox = "50%", oy = "50%", children }) => {
+  const frame = useCurrentFrame();
+  const z = interpolate(frame, [s, e], [1, to], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.inOut(Easing.cubic) });
+  return <AbsoluteFill style={{ transform: `scale(${z})`, transformOrigin: `${ox} ${oy}`, overflow: "hidden" }}>{children}</AbsoluteFill>;
+};
+
+/** Hard cut on motion. */
+export const Cut: React.FC<{ at: number; a: React.ReactNode; b: React.ReactNode }> = ({ at, a, b }) => {
+  const frame = useCurrentFrame();
+  return <AbsoluteFill>{frame < at ? a : b}</AbsoluteFill>;
+};
+
+/** Floating label: pops in at `at`, snaps out at `out`, floats with micro-life. */
+export const Tag: React.FC<{ text: string; hue: HueName; at: number; out?: number; x: number; y: number; seed?: number; size?: number }> = ({ text, hue, at, out, x, y, seed = 0, size = 56 }) => {
+  const frame = useCurrentFrame();
+  const m = microLife(frame, seed * 17);
+  return (
+    <div style={{ position: "absolute", left: x, top: y, transform: `translate(-50%, ${m.y}px) rotate(${m.rot}deg)` }}>
+      <Label text={text} hue={hue} in={at} out={out} size={size} />
+    </div>
+  );
+};
+
+/** Pops children in at `at`, scaling from the ground point (x, y). `at` < 0 = already there. */
+export const PopAt: React.FC<{ at: number; x: number; y: number; children: React.ReactNode }> = ({ at, x, y, children }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  if (at < 0) return <AbsoluteFill>{children}</AbsoluteFill>;
+  const p = popIn(frame, fps, at);
+  return <AbsoluteFill style={{ transform: `scale(${p.scale})`, transformOrigin: `${x}px ${y}px`, opacity: p.opacity }}>{children}</AbsoluteFill>;
+};
+
+/** Big bold one-word title (cream, hue-shifted drop shadow). */
+export const BigWord: React.FC<{ text: string; at: number; size?: number; color?: string; shadow?: string }> = ({ text, at, size = 220, color = NB.cream.light, shadow = NB.violet.base }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const p = popIn(frame, fps, at);
+  return (
+    <div style={{ fontFamily: FONT.display, fontWeight: 700, fontSize: size, color, letterSpacing: 6, transform: `scale(${p.scale})`, opacity: p.opacity, textShadow: `0 ${size * 0.06}px 0 ${shadow}` }}>
+      {text}
+    </div>
+  );
+};
+
+/* ───────────────────────────── bedroom ───────────────────────────── */
+export const FLOOR = 900;
+
+/** Arched window looking out to the garden; evening = dusk sky + first stars. */
+const RoomWindow: React.FC<{ x: number; y: number; w: number; h: number; evening?: boolean }> = ({ x, y, w, h, evening }) => {
+  const frame = useCurrentFrame();
+  const id = `win${x}`;
+  const sky0 = evening ? NB.violet.base : mix(NB.yellow.light, NB.mint.light, 0.4);
+  const sky1 = evening ? NB.orange.light : NB.mint.base;
+  return (
+    <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0 }}>
+      <defs>
+        <linearGradient id={`${id}g`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor={sky0} />
+          <stop offset="100%" stopColor={sky1} />
+        </linearGradient>
+        <clipPath id={`${id}c`}>
+          <rect x={x} y={y} width={w} height={h} rx={w / 2} />
+        </clipPath>
+      </defs>
+      <rect x={x - 18} y={y - 18} width={w + 36} height={h + 36} rx={w / 2 + 18} fill={NB.cream.base} />
+      <rect x={x - 18} y={y - 18} width={20} height={h + 36} rx={10} fill={NB.cream.deep} />
+      <rect x={x} y={y} width={w} height={h} rx={w / 2} fill={`url(#${id}g)`} />
+      <g clipPath={`url(#${id}c)`}>
+        {evening ? (
+          [0, 1, 2, 3, 4].map((i) => <circle key={i} cx={x + 40 + i * 52} cy={y + 60 + (i % 2) * 40} r={4 + (i % 2) * 2} fill={alpha(NB.cream.light, 0.6 + 0.4 * Math.sin(frame / 20 + i))} />)
+        ) : (
+          <g transform={`translate(${Math.sin(frame / 90) * 10} 0)`} fill={alpha(NB.cream.light, 0.9)}>
+            <circle cx={x + 90} cy={y + 110} r={26} />
+            <circle cx={x + 124} cy={y + 100} r={32} />
+            <rect x={x + 60} y={y + 106} width={110} height={26} rx={13} />
+          </g>
+        )}
+        <circle cx={x + w * 0.2} cy={y + h * 0.95} r={w * 0.42} fill={evening ? mix(NB.leaf.deep, NB.violet.deep, 0.4) : NB.leaf.base} />
+        <circle cx={x + w * 0.75} cy={y + h * 1.0} r={w * 0.5} fill={evening ? mix(NB.teal.base, NB.violet.deep, 0.4) : NB.leaf.deep} />
+        <circle cx={x + w * 0.3} cy={y + h * 0.8} r={w * 0.18} fill={evening ? mix(NB.leaf.base, NB.violet.base, 0.4) : NB.leaf.light} />
+      </g>
+      <rect x={x + w / 2 - 6} y={y} width={12} height={h} fill={NB.cream.base} />
+      <rect x={x} y={y + h * 0.5 - 6} width={w} height={12} fill={NB.cream.base} />
+      <path d={`M${x + 30},${y + h * 0.42} L${x + 70},${y + h * 0.18}`} stroke={alpha(NB.cream.light, 0.75)} strokeWidth={10} strokeLinecap="round" />
+      <rect x={x - 30} y={y + h + 14} width={w + 60} height={20} rx={10} fill={NB.cream.deep} />
+    </svg>
+  );
+};
+
+/** The girl's bedroom (side view). evening = warm lamp, dusk window. `intro` >= 0 cascades the furniture in. */
+export const Bedroom: React.FC<{ evening?: boolean; intro?: number; bed?: boolean }> = ({ evening, intro = -1, bed = true }) => {
+  const frame = useCurrentFrame();
+  const at = (i: number) => (intro < 0 ? -1 : cascade(i, intro, 4));
+  const wall = NB.lilac;
+  return (
+    <AbsoluteFill style={{ overflow: "hidden" }}>
+      {/* wall + floor never pop: they are the world */}
+      <AbsoluteFill style={{ background: `linear-gradient(180deg, ${evening ? mix(wall.base, NB.violet.base, 0.25) : wall.light} 0%, ${evening ? mix(wall.base, NB.violet.deep, 0.2) : wall.base} 100%)` }} />
+      <svg width={1920} height={1080} style={{ position: "absolute" }}>
+        <rect x={0} y={0} width={150} height={FLOOR} fill={alpha(shadeOf(wall, 0.2), 0.45)} />
+        <rect x={0} y={FLOOR - 26} width={1920} height={26} fill={NB.cream.base} />
+        <rect x={0} y={FLOOR} width={1920} height={1080 - FLOOR} fill={evening ? mix(NB.orange.base, NB.violet.base, 0.3) : NB.orange.light} />
+        {[0, 1, 2, 3, 4, 5].map((i) => (
+          <rect key={i} x={i * 340 - 40} y={FLOOR + 40 + (i % 2) * 60} width={260} height={10} rx={5} fill={alpha(evening ? NB.orange.deep : NB.orange.base, 0.45)} />
+        ))}
+      </svg>
+      {evening && <LightBlob x={1557} y={520} r={200} color={NB.yellow.light} opacity={0.5} />}
+      <PopAt at={at(0)} x={460} y={600}>
+        <RoomWindow x={340} y={150} w={250} h={420} evening={evening} />
+      </PopAt>
+      {/* two little framed pictures */}
+      <PopAt at={at(1)} x={1010} y={330}>
+        <svg width={1920} height={1080} style={{ position: "absolute" }}>
+          <rect x={900} y={230} width={150} height={120} rx={14} fill={NB.violet.base} />
+          <rect x={912} y={242} width={126} height={96} rx={8} fill={NB.mint.light} />
+          <circle cx={1000} cy={272} r={16} fill={NB.yellow.base} />
+          <path d="M912,338 L960,286 L996,322 L1016,302 L1038,326 L1038,338Z" fill={NB.grass.base} />
+          <rect x={1080} y={260} width={100} height={130} rx={50} fill={NB.magenta.base} />
+          <rect x={1092} y={272} width={76} height={106} rx={38} fill={NB.pink.light} />
+          <path d="M1112,330 q18,-30 36,0" stroke={NB.magenta.deep} strokeWidth={8} fill="none" strokeLinecap="round" />
+        </svg>
+      </PopAt>
+      {bed && (
+        <PopAt at={at(2)} x={400} y={FLOOR}>
+          <svg width={1920} height={1080} style={{ position: "absolute" }}>
+            {/* headboard */}
+            <rect x={60} y={560} width={70} height={FLOOR - 560} rx={30} fill={NB.violet.base} />
+            <rect x={60} y={560} width={26} height={FLOOR - 560} rx={13} fill={shadeOf(NB.violet, 0.2)} />
+            {/* mattress + blanket */}
+            <rect x={90} y={730} width={640} height={70} rx={30} fill={NB.cream.base} />
+            <rect x={90} y={770} width={640} height={100} rx={34} fill={NB.blue.base} />
+            <rect x={90} y={830} width={640} height={40} rx={20} fill={shadeOf(NB.blue, 0.2)} />
+            <path d="M160,790 L680,790" stroke={alpha(NB.blue.light, 0.6)} strokeWidth={10} strokeLinecap="round" />
+            {/* pillow */}
+            <rect x={120} y={690} width={170} height={70} rx={35} fill={NB.pink.light} />
+            <rect x={120} y={724} width={170} height={36} rx={18} fill={NB.pink.base} />
+            {/* legs */}
+            <rect x={110} y={860} width={24} height={40} rx={8} fill={NB.plum.base} />
+            <rect x={690} y={860} width={24} height={40} rx={8} fill={NB.plum.base} />
+          </svg>
+        </PopAt>
+      )}
+      {/* rug */}
+      <PopAt at={at(3)} x={1100} y={980}>
+        <svg width={1920} height={1080} style={{ position: "absolute" }}>
+          <ellipse cx={1100} cy={985} rx={520} ry={58} fill={NB.magenta.base} />
+          <ellipse cx={1100} cy={980} rx={440} ry={40} fill={NB.pink.base} />
+        </svg>
+      </PopAt>
+      {/* plant */}
+      <PopAt at={at(4)} x={1780} y={FLOOR}>
+        <svg width={1920} height={1080} style={{ position: "absolute" }}>
+          {[
+            [1740, 640, 1760, 760], [1800, 610, 1790, 760], [1850, 660, 1810, 770], [1700, 700, 1755, 780],
+          ].map(([lx, ly, bx, by], i) => {
+            const sway = Math.sin(frame / 40 + i) * 4;
+            return (
+              <g key={i} transform={`rotate(${sway} ${bx} ${by})`}>
+                <path d={`M${bx},${by} Q${(lx + bx) / 2 - 30},${(ly + by) / 2} ${lx},${ly} Q${(lx + bx) / 2 + 30},${(ly + by) / 2 + 10} ${bx},${by}Z`} fill={i % 2 ? NB.leaf.base : NB.leaf.light} />
+              </g>
+            );
+          })}
+          <path d={`M1730,770 L1850,770 L1835,${FLOOR} L1745,${FLOOR} Z`} fill={NB.yellow.base} />
+          <path d={`M1730,770 L1770,770 L1765,${FLOOR} L1745,${FLOOR} Z`} fill={shadeOf(NB.yellow, 0.25)} />
+        </svg>
+      </PopAt>
+      {evening && (
+        <PopAt at={at(5)} x={1560} y={FLOOR}>
+          {/* bedside lamp */}
+          <svg width={1920} height={1080} style={{ position: "absolute" }}>
+            <rect x={1480} y={760} width={160} height={140} rx={16} fill={NB.violet.base} />
+            <rect x={1480} y={760} width={50} height={140} rx={16} fill={shadeOf(NB.violet, 0.2)} />
+            <rect x={1550} y={560} width={14} height={200} fill={NB.plum.base} />
+            <path d="M1500,560 L1614,560 L1590,470 L1524,470Z" fill={NB.yellow.base} />
+            <path d="M1500,560 L1540,560 L1540,470 L1524,470Z" fill={NB.yellow.deep} />
+          </svg>
+        </PopAt>
+      )}
+    </AbsoluteFill>
+  );
+};
+
+/* ───────────────────────────── cheval mirror ───────────────────────────── */
+/**
+ * Tall oval floor mirror at (mx, cy) with glass radii (rx, ry). `reflection` is drawn clipped to the glass.
+ */
+export const Mirror: React.FC<{ mx: number; cy: number; rx: number; ry: number; floor?: number; stand?: boolean; reflection?: React.ReactNode; at?: number }> = ({ mx, cy, rx, ry, floor = FLOOR, stand = true, reflection, at = -1 }) => {
+  const frame = useCurrentFrame();
+  const glassBg = `radial-gradient(ellipse at 60% 30%, ${NB.mint.light} 0%, ${mix(NB.cyan.light, NB.lilac.light, 0.5)} 60%, ${mix(NB.cyan.base, NB.lilac.base, 0.5)} 100%)`;
+  const ring = Math.max(18, rx * 0.12);
+  const glint = (frame / 4) % 300;
+  return (
+    <PopAt at={at} x={mx} y={floor}>
+      {stand && (
+        <svg width={1920} height={1080} style={{ position: "absolute" }}>
+          <path d={`M${mx - rx - ring},${cy} L${mx - rx * 0.8},${floor} M${mx + rx + ring},${cy} L${mx + rx * 0.8},${floor}`} stroke={NB.violet.deep} strokeWidth={22} strokeLinecap="round" />
+          <ellipse cx={mx} cy={floor + 4} rx={rx * 1.2} ry={14} fill={alpha(NB.plum.deep, 0.18)} />
+        </svg>
+      )}
+      {/* frame */}
+      <div style={{ position: "absolute", left: mx - rx - ring, top: cy - ry - ring, width: (rx + ring) * 2, height: (ry + ring) * 2, borderRadius: "50%", background: `linear-gradient(90deg, ${NB.cream.deep} 0%, ${NB.cream.base} 35%, ${NB.cream.light} 100%)` }} />
+      {/* glass + reflection */}
+      <AbsoluteFill style={{ clipPath: `ellipse(${rx}px ${ry}px at ${mx}px ${cy}px)` }}>
+        <AbsoluteFill style={{ background: glassBg }} />
+        {reflection}
+        <AbsoluteFill style={{ background: alpha(NB.cyan.light, 0.16) }} />
+        <svg width={1920} height={1080} style={{ position: "absolute" }}>
+          <path d={`M${mx - rx * 0.55},${cy - ry * 0.25} L${mx - rx * 0.1},${cy - ry * 0.7}`} stroke={alpha(NB.cream.light, 0.55)} strokeWidth={rx * 0.1} strokeLinecap="round" />
+          <path d={`M${mx - rx * 0.5},${cy - ry * 0.02} L${mx - rx * 0.25},${cy - ry * 0.3}`} stroke={alpha(NB.cream.light, 0.4)} strokeWidth={rx * 0.05} strokeLinecap="round" />
+          <rect x={mx - rx + glint * rx * 0.01 - rx} y={cy - ry} width={rx * 0.14} height={ry * 2} fill={alpha(NB.cream.light, 0.12)} transform={`rotate(20 ${mx} ${cy})`} />
+        </svg>
+      </AbsoluteFill>
+    </PopAt>
+  );
+};
+
+/* ───────────────────────────── street ───────────────────────────── */
+/**
+ * The approved posh street (Kit-StyleMatch world). dusk = warm evening sky, low sun, everything tinted.
+ * `intro` >= 0 cascades the set in (4 frames apart).
+ */
+export const StreetSet: React.FC<{ dusk?: boolean; intro?: number; children?: React.ReactNode }> = ({ dusk, intro = -1, children }) => {
+  const frame = useCurrentFrame();
+  const at = (i: number) => (intro < 0 ? -1 : cascade(i, intro, 4));
+  const skyTop = dusk ? NB.violet.base : mix(NB.yellow.light, NB.mint.light, 0.45);
+  const skyMid = dusk ? NB.magenta.light : NB.mint.light;
+  const skyLow = dusk ? NB.orange.light : NB.mint.base;
+  return (
+    <AbsoluteFill style={{ overflow: "hidden" }}>
+      <AbsoluteFill style={{ background: `linear-gradient(180deg, ${skyTop} 0%, ${skyMid} 45%, ${skyLow} 100%)` }} />
+      <LightBlob x={dusk ? 1650 : 1500} y={dusk ? 640 : 60} r={dusk ? 420 : 520} color={dusk ? NB.yellow.base : NB.yellow.base} opacity={dusk ? 0.7 : 0.5} />
+      {dusk && <svg width={1920} height={1080} style={{ position: "absolute" }}><circle cx={1650} cy={660} r={70} fill={NB.yellow.light} /></svg>}
+      <svg width={1920} height={1080} style={{ position: "absolute" }}>
+        {[
+          [1160, 90, 1], [1560, 140, 1.2], [1820, 60, 0.8], [900, 200, 0.7],
+        ].map(([cx, cy, s], i) => (
+          <g key={i} transform={`translate(${cx + Math.sin(frame / 120 + i) * 12} ${cy + microLife(frame, i * 30).y * 0.5}) scale(${s})`} fill={alpha(dusk ? NB.pink.light : mix(NB.yellow.light, NB.cream.light, 0.5), 0.85)}>
+            <circle cx={-50} cy={6} r={30} />
+            <circle cx={0} cy={-10} r={42} />
+            <circle cx={50} cy={4} r={32} />
+            <rect x={-80} y={4} width={160} height={34} rx={17} />
+          </g>
+        ))}
+      </svg>
+      <PopAt at={at(0)} x={1400} y={800}>
+        <FarCity />
+      </PopAt>
+      <PopAt at={at(1)} x={1250} y={840}>
+        <Tree x={1250} y={640} s={0.5} seed="ft1" far />
+      </PopAt>
+      <PopAt at={at(2)} x={1700} y={840}>
+        <Tree x={1700} y={620} s={0.6} seed="ft2" far />
+      </PopAt>
+      <svg width={1920} height={1080} style={{ position: "absolute" }}>
+        <path d="M800,760 Q1100,640 1400,700 Q1700,760 1960,660 L1960,900 L800,900Z" fill={NB.grass.base} />
+        <path d="M800,760 Q1100,640 1400,700 Q1460,712 1520,726 Q1200,690 800,800Z" fill={alpha(NB.grass.light, 0.7)} />
+      </svg>
+      <PopAt at={at(3)} x={1450} y={820}>
+        <Hedge x={1000} w={900} y={820} h={110} seed="hh" tone={NB.grass} />
+      </PopAt>
+      <PopAt at={at(4)} x={590} y={GROUND}>
+        <Mansion />
+      </PopAt>
+      <PopAt at={at(5)} x={1040} y={960}>
+        <Tree x={1040} y={560} s={0.8} seed="t2" />
+      </PopAt>
+      <PopAt at={at(6)} x={60} y={930}>
+        <Tree x={60} y={470} s={1.15} seed="t1" />
+      </PopAt>
+      <PopAt at={at(7)} x={220} y={GROUND}>
+        <Hedge x={-40} w={520} y={GROUND} h={140} seed="h1" />
+      </PopAt>
+      <PopAt at={at(8)} x={930} y={GROUND}>
+        <Hedge x={700} w={460} y={GROUND} h={120} seed="h2" />
+      </PopAt>
+      <PopAt at={at(9)} x={600} y={GROUND}>
+        <Fence x0={-20} x1={1200} y={GROUND} />
+      </PopAt>
+      <PopAt at={at(10)} x={1560} y={GROUND}>
+        <Lamp x={1560} />
+      </PopAt>
+      <svg width={1920} height={1080} style={{ position: "absolute" }}>
+        <rect x={-200} y={GROUND} width={2320} height={1080 - GROUND + 200} fill={NB.periwinkle.base} />
+        <rect x={-200} y={GROUND} width={2320} height={18} fill={NB.periwinkle.light} />
+        <rect x={-200} y={GROUND + 18} width={2320} height={10} fill={alpha(NB.periwinkle.deep, 0.5)} />
+        {[120, 520, 920, 1320, 1720].map((lx) => (
+          <path key={lx} d={`M${lx},${GROUND + 60} L${lx + 150},${GROUND + 60}`} stroke={alpha(NB.periwinkle.light, 0.8)} strokeWidth={10} strokeLinecap="round" />
+        ))}
+      </svg>
+      {/* warm evening tint over the whole set (one hue mood, like the rain reference) */}
+      {dusk && <AbsoluteFill style={{ background: `linear-gradient(180deg, ${alpha(NB.violet.base, 0.12)} 0%, ${alpha(NB.orange.base, 0.16)} 100%)` }} />}
+      {children}
+      <AbsoluteFill style={{ transform: `translateY(${microLife(frame, 10).y * 0.6}px)` }}>
+        <Hedge x={-80} w={300} y={1110} h={150} seed="fg1" dark />
+        <Hedge x={1680} w={320} y={1120} h={170} seed="fg2" dark />
+      </AbsoluteFill>
+    </AbsoluteFill>
+  );
+};
+
+/* ───────────────────────────── big eyeball (front view) ───────────────────────────── */
+/**
+ * Her eye as a glossy ball seen from the front. gaze = -1..1 (left / right), squash = [along, across] for darts.
+ * lids = draw her eyelids held wide open (peach skin) around the ball.
+ */
+export const EyeBall: React.FC<{ cx: number; cy: number; r: number; gaze: number; squash?: [number, number]; lids?: number; shut?: number }> = ({ cx, cy, r, gaze, squash = [1, 1], lids = 0, shut = 0 }) => {
+  const ix = cx + gaze * r * 0.42;
+  const ir = r * 0.42;
+  const sk = NB.skinPeach;
+  return (
+    <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
+      <defs>
+        <clipPath id="eyeball-clip">
+          <circle cx={cx} cy={cy} r={r} />
+        </clipPath>
+      </defs>
+      {/* sclera */}
+      <circle cx={cx} cy={cy} r={r} fill={mix(NB.cream.deep, NB.plum.light, 0.16)} />
+      <g clipPath="url(#eyeball-clip)">
+        <circle cx={cx + r * 0.1} cy={cy - r * 0.1} r={r * 0.94} fill={NB.cream.base} />
+        <circle cx={cx + r * 0.4} cy={cy - r * 0.45} r={r * 0.32} fill={alpha(NB.cream.light, 0.8)} />
+        {/* small vessels */}
+        <path d={`M${cx - r * 0.95},${cy + r * 0.1} q${r * 0.2},${-r * 0.06} ${r * 0.34},${r * 0.04} M${cx + r * 0.95},${cy + r * 0.2} q${-r * 0.2},${-r * 0.08} ${-r * 0.3},${r * 0.05}`} stroke={alpha(NB.magenta.light, 0.55)} strokeWidth={r * 0.025} strokeLinecap="round" fill="none" />
+        {/* iris + pupil (squash & stretch during a dart) */}
+        <g transform={`translate(${ix} ${cy}) scale(${squash[0]} ${squash[1]})`}>
+          <circle r={ir} fill={NB.cyan.deep} />
+          <circle r={ir * 0.86} fill={NB.cyan.base} />
+          <circle cx={ir * 0.18} cy={-ir * 0.18} r={ir * 0.5} fill={alpha(NB.cyan.light, 0.55)} />
+          {[0, 1, 2, 3, 4, 5, 6, 7].map((k) => (
+            <rect key={k} x={-ir * 0.02} y={-ir * 0.8} width={ir * 0.04} height={ir * 0.25} fill={alpha(NB.cyan.deep, 0.5)} transform={`rotate(${k * 45})`} />
+          ))}
+          <circle r={ir * 0.44} fill={NB.plum.deep} />
+          <path d={`M${-ir * 0.5},${-ir * 0.3} Q${-ir * 0.3},${-ir * 0.62} ${ir * 0.05},${-ir * 0.66}`} stroke={NB.cream.light} strokeWidth={ir * 0.13} strokeLinecap="round" fill="none" />
+          <circle cx={ir * 0.3} cy={ir * 0.28} r={ir * 0.07} fill={alpha(NB.cream.light, 0.8)} />
+        </g>
+      </g>
+      {/* eyelids: crescents hugging the ball, pulled wide open (lids) or closing (shut 0..1) */}
+      {(lids > 0 || shut > 0) && (
+        <g opacity={Math.min(1, Math.max(lids, shut))}>
+          <path d={`M${cx - r * 1.12},${cy - r * 0.05} Q${cx},${cy - r * (1.75 - shut * 1.6)} ${cx + r * 1.12},${cy - r * 0.05} Q${cx},${cy - r * (1.3 - shut * 1.45)} ${cx - r * 1.12},${cy - r * 0.05}Z`} fill={sk.base} />
+          <path d={`M${cx - r * 0.7},${cy - r * (1.22 - shut * 1.2)} Q${cx},${cy - r * (1.5 - shut * 1.4)} ${cx + r * 0.7},${cy - r * (1.22 - shut * 1.2)}`} stroke={alpha(sk.light, 0.7)} strokeWidth={r * 0.06} strokeLinecap="round" fill="none" />
+          <path d={`M${cx - r * 1.08},${cy + r * 0.1} Q${cx},${cy + r * (1.6 - shut * 1.5)} ${cx + r * 1.08},${cy + r * 0.1} Q${cx},${cy + r * (1.22 - shut * 1.3)} ${cx - r * 1.08},${cy + r * 0.1}Z`} fill={shadeOf(sk, 0.15)} />
+          {[-0.6, -0.3, 0, 0.3, 0.6].map((k) => (
+            <path key={k} d={`M${cx + k * r},${cy - r * (1.32 - Math.abs(k) * 0.35 - shut * 1.2)} l${k * r * 0.12},${-r * 0.16}`} stroke={NB.plum.deep} strokeWidth={r * 0.045} strokeLinecap="round" />
+          ))}
+        </g>
+      )}
+    </svg>
+  );
+};
+
+/* ───────────────────────────── brain (plain organ, no face) ───────────────────────────── */
+export const Brain: React.FC<{ cx: number; cy: number; s?: number; glow?: number }> = ({ cx, cy, s = 1, glow = 0.5 }) => {
+  const frame = useCurrentFrame();
+  const t = NB.pink;
+  const lobes = [
+    [-150, -10, 120], [-60, -90, 125], [60, -95, 120], [150, -30, 115], [110, 60, 100], [-20, 50, 120], [-140, 70, 90],
+  ];
+  const pulse = 1 + Math.sin(frame / 25) * 0.012;
+  return (
+    <>
+      <LightBlob x={cx} y={cy} r={420 * s} color={NB.pink.light} opacity={glow} />
+      <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
+        <g transform={`translate(${cx} ${cy}) scale(${s * pulse})`}>
+          {/* brain stem + cerebellum */}
+          <path d="M40,120 Q60,210 30,280 L80,280 Q100,200 110,120Z" fill={shadeOf(t, 0.25)} />
+          <ellipse cx={150} cy={130} rx={85} ry={55} fill={shadeOf(t, 0.15)} />
+          <path d="M100,120 Q150,105 205,128 M95,145 Q150,132 210,152" stroke={alpha(t.deep, 0.7)} strokeWidth={9} strokeLinecap="round" fill="none" />
+          {/* cerebrum: back cluster (shadow), body, lit bumps */}
+          {lobes.map(([x, y, r], i) => (
+            <circle key={`s${i}`} cx={x - 12} cy={y + 14} r={r} fill={shadeOf(t, 0.2)} />
+          ))}
+          {lobes.map(([x, y, r], i) => (
+            <circle key={`b${i}`} cx={x} cy={y} r={r * 0.9} fill={t.base} />
+          ))}
+          {lobes.slice(0, 4).map(([x, y, r], i) => (
+            <circle key={`l${i}`} cx={x + r * 0.25} cy={y - r * 0.35} r={r * 0.4} fill={alpha(t.light, 0.8)} />
+          ))}
+          {/* folds */}
+          {[
+            "M-210,-20 Q-170,-60 -130,-20 Q-100,10 -60,-30",
+            "M-120,-120 Q-80,-160 -30,-120 Q0,-90 40,-140",
+            "M20,-60 Q60,-100 110,-60 Q150,-30 200,-70",
+            "M-180,60 Q-140,30 -100,70 Q-60,100 -10,60",
+            "M10,20 Q50,-10 90,30 Q130,60 180,20",
+            "M-60,-60 Q-30,-20 0,-50",
+          ].map((d, i) => (
+            <path key={i} d={d} stroke={t.deep} strokeWidth={11} strokeLinecap="round" fill="none" opacity={0.75} />
+          ))}
+          <path d="M-150,-150 Q-60,-215 60,-200" stroke={alpha(NB.cream.light, 0.75)} strokeWidth={16} strokeLinecap="round" fill="none" />
+        </g>
+      </svg>
+    </>
+  );
+};
+
+/* ───────────────────────────── day clock ───────────────────────────── */
+/** A 24-hour day dial. `slivers` = [angleDeg, visible 0..1] tiny blind moments; `wedge` = 0..1 the gathered 40 min. */
+export const DayClock: React.FC<{ cx: number; cy: number; r: number; slivers: { a: number; v: number }[]; wedge: number; hand: number }> = ({ cx, cy, r, slivers, wedge, hand }) => {
+  const wedgeDeg = (40 / 1440) * 360; // 40 minutes of a 24 h day = 10°
+  const arc = (a0: number, a1: number, rr: number) => {
+    const p = (a: number) => [cx + Math.sin((a * Math.PI) / 180) * rr, cy - Math.cos((a * Math.PI) / 180) * rr];
+    const [x0, y0] = p(a0);
+    const [x1, y1] = p(a1);
+    return `M${cx},${cy} L${x0},${y0} A${rr},${rr} 0 ${a1 - a0 > 180 ? 1 : 0} 1 ${x1},${y1}Z`;
+  };
+  return (
+    <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
+      <ellipse cx={cx} cy={cy + r + 70} rx={r * 1.1} ry={36} fill={alpha(mix(NB.lilac.deep, NB.plum.base, 0.3), 0.4)} />
+      <circle cx={cx} cy={cy} r={r + 34} fill={NB.violet.base} />
+      <circle cx={cx} cy={cy} r={r} fill={NB.cream.light} />
+      <path d={`M${cx - r * 0.7},${cy - r * 0.55} Q${cx - r * 0.3},${cy - r * 0.92} ${cx + r * 0.2},${cy - r * 0.9}`} stroke={alpha(NB.yellow.light, 0.9)} strokeWidth={14} strokeLinecap="round" fill="none" />
+      {new Array(24).fill(0).map((_, i) => {
+        const a = (i / 24) * Math.PI * 2;
+        const big = i % 6 === 0;
+        return (
+          <rect key={i} x={cx - (big ? 7 : 4)} y={cy - r + 18} width={big ? 14 : 8} height={big ? 40 : 22} rx={4} fill={big ? NB.violet.base : NB.lilac.base} transform={`rotate(${(a * 180) / Math.PI} ${cx} ${cy})`} />
+        );
+      })}
+      {/* blind slivers */}
+      {slivers.map((s, i) => (s.v > 0 ? <path key={i} d={arc(s.a, s.a + 1.6, r - 6)} fill={NB.violet.deep} opacity={Math.min(1, s.v)} /> : null))}
+      {/* gathered 40-minute wedge */}
+      {wedge > 0 && <path d={arc(0, wedgeDeg * wedge, r - 4)} fill={NB.violet.deep} />}
+      {/* hand */}
+      <g transform={`rotate(${hand} ${cx} ${cy})`}>
+        <rect x={cx - 9} y={cy - r * 0.72} width={18} height={r * 0.78} rx={9} fill={NB.orange.base} />
+      </g>
+      <circle cx={cx} cy={cy} r={24} fill={NB.orange.deep} />
+      <circle cx={cx + 5} cy={cy - 5} r={8} fill={NB.orange.light} />
+    </svg>
+  );
+};
+
+export { Person };
