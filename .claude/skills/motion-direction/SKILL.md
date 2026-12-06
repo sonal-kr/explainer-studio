@@ -116,3 +116,12 @@ Scale pulse on `pop`, colour flash, `<Burst>`, camera punch-in (zoom +0.08 in 10
   until the number's last spoken word (`end` = that cue), so the shot has its subject from the first frame.
 - Saccade-style streaks read best when short (8–12 frames, snap spring) and only the *shaky* beat streaks
   continuously; the stretched-mosaic streak (`Mosaic smear + rowShift`) renders cheaply in the cloud (no CSS blur).
+
+## Lessons from blind-40-minutes S04 (cloud render, Dec 2026)
+
+- A camera "being moved" (shaky footage on a monitor) must shake the WHOLE time, not only in separate snap-spring
+  swings: snap springs settle in ~12 frames, so steps 40+ frames apart read as a still picture most of the time.
+  Add a continuous handheld wobble (two sines, e.g. `34·sin(f/3.1) + 20·sin(f/1.9)` px) faded in/out over ~15 frames
+  on top of the big swings; its speed then drives the smear/streak lines continuously.
+- A blink on the front-view `EyeBall`: its `shut` lids only make a thin band. Draw an upper lid that slides down
+  (skin cap clipped to the ball, lash line on its edge) — `BlinkLid` in `blind-40-minutes/scenes/S04.tsx`.

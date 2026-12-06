@@ -552,7 +552,9 @@ const useControlRoom = (c: Cues) => {
   const cut2 = c.shaky + 24;
   const W2 = SCR2.w;
   const steps: [number, number][] = [[c.director + 16, -W2 * 0.55], [c.camera - 6, W2 * 0.35], [c.moved - 6, -W2 * 0.45], [c.so - 4, W2 * 0.3], [c.audience + 6, -W2 * 0.35], [c.neverSees - 2, W2 * 0.25], [c.shaky - 10, -W2 * 0.3], [c.shaky + 6, W2 * 0.42]];
-  const shift = (f: number) => swingPath(steps, f, fps, 0);
+  // the big swings + a continuous handheld shake while the camera is being moved (fades out as it settles)
+  const shakeK = (f: number) => interpolate(f, [c.director + 10, c.director + 24, c.shaky + 4, c.shaky + 20], [0, 1, 1, 0], clamp);
+  const shift = (f: number) => swingPath(steps, f, fps, 0) + shakeK(f) * (34 * Math.sin(f / 3.1) + 20 * Math.sin(f / 1.9));
   return { cut1, cut2, shift };
 };
 
