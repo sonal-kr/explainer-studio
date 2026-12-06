@@ -301,7 +301,8 @@ const ShotD: React.FC<{ c: Cues }> = ({ c }) => {
           </svg>
           <Person {...CRICKET.fielder} x={x} y={FY} size={FS} pose={up ? "armOut" : frame < T.CD + 36 ? "walk" : "idle"} stride={Math.sin(frame / 6) * 0.6 * (1 - back)} expression={caught ? "happy" : "curious"} look={[0, -0.5]} pupil={[0.5, -0.9]} flip seed="fielder" />
           <svg width={1920} height={1080} style={{ position: "absolute", overflow: "visible" }}>
-            {t > 0 && <CricketBall x={bx} y={by} r={17} spin={caught ? 0 : frame * 14} />}
+            {t > 0 && !caught && <SpeedTrail x={bx} y={by} px={520 + (hand[0] - 520) * Math.max(0, t - 0.06)} py={-80 + (hand[1] + 80) * Math.max(0, t - 0.06) ** 2} r={20} />}
+            {t > 0 && <CricketBall x={bx} y={by} r={20} spin={caught ? 0 : frame * 14} />}
           </svg>
         </Stadium>
       </AbsoluteFill>
@@ -410,7 +411,8 @@ const ShotF: React.FC<{ c: Cues }> = ({ c }) => {
   const { fps } = useVideoConfig();
   const start = T.EF + 20;
   const glow = popIn(frame, fps, start + 2);
-  const eye = popIn(frame, fps, start + 2);
+  const settle = interpolate(frame, [start, start + 14], [1.05, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
+  const eyeO = interpolate(frame, [start - 2, start + 4], [0, 1], clamp);
   const cam = camF(frame, fps, c);
   const nPath = `M${NERVE[0][0]},${NERVE[0][1]} C${NERVE[1][0]},${NERVE[1][1]} ${NERVE[2][0]},${NERVE[2][1]} ${NERVE[3][0]},${NERVE[3][1]}`;
   const s0 = c.signal - 6;
@@ -453,7 +455,7 @@ const ShotF: React.FC<{ c: Cues }> = ({ c }) => {
             </g>
           )}
         </svg>
-        <AbsoluteFill style={{ transform: `scale(${eye.scale})`, transformOrigin: `${EYE.x}px ${EYE.y}px`, opacity: eye.opacity }}>
+        <AbsoluteFill style={{ transform: `scale(${settle})`, transformOrigin: `${EYE.x}px ${EYE.y}px`, opacity: eyeO }}>
           <EyeSection c={c} />
         </AbsoluteFill>
       </AbsoluteFill>
@@ -719,7 +721,7 @@ const Bowler: React.FC<{ c: Cues }> = ({ c }) => {
 };
 /** The batter: stance → backlift → swing (`a` = bat angle, 0 = down, + clockwise; he faces left). */
 const Batter: React.FC<{ a: number; out?: boolean; look?: number }> = ({ a, out, look = -0.4 }) => {
-  const swinging = a > 40 && a < 200;
+  const swinging = a > 115 && a < 200; // the low sweep (through the ball) stays at the hip; arm out only for the follow-through
   const hand: P = swinging ? [BAT_X - 254 * PU, PITCH_Y - 482 * PU] : [BAT_X - 76 * PU, PITCH_Y - 290 * PU];
   return (
     <>
@@ -852,7 +854,7 @@ const BALL_V = 5;
 const realX = (f: number, c: Cues) => 1500 + (f - TA(c)) * BALL_V;
 const batAngle = (f: number, fps: number, c: Cues) => {
   const lift = spring({ frame: f - (TA(c) - 14), fps, config: SPRINGS.slide });
-  const swing = spring({ frame: f - (c.always - 12), fps, config: SPRINGS.snap });
+  const swing = spring({ frame: f - (c.always - 6), fps, config: SPRINGS.snap });
   return 22 + Math.sin(f / 12) * 5 * (1 - lift) - 145 * lift + 285 * swing;
 };
 const ShotM: React.FC<{ c: Cues }> = ({ c }) => {
@@ -867,7 +869,7 @@ const ShotM: React.FC<{ c: Cues }> = ({ c }) => {
   const ballX = after > 0 ? STUMPS_BAT + after * 3 : rx;
   const ballYv = after > 0 ? Math.min(PITCH_Y - 12, ballY(STUMPS_BAT) + after * after * 0.08) : ballY(rx);
   const gx = rx - 4 * PX_PER_M;
-  const whiff = frame - c.always;
+  const whiff = frame - (c.always + 2);
   const ghostO = whiff > 0 ? Math.max(0, 1 - whiff / 12) : 1;
   const ghostS = whiff > 0 ? 1 + whiff * 0.05 : 1;
   const a = batAngle(frame, fps, c);
@@ -879,7 +881,7 @@ const ShotM: React.FC<{ c: Cues }> = ({ c }) => {
   const tilt = after > 0 ? 12 * spring({ frame: after, fps, config: SPRINGS.pop }) : 0;
   const sx = (x: number) => 960 + (x - cx) * z;
   const sy = (y: number) => 540 + (y - cy) * z;
-  const trail = interpolate(frame, [c.always - 8, c.always, c.always + 14], [0, 1, 0], clamp);
+  const trail = interpolate(frame, [c.always - 3, c.always + 3, c.always + 18], [0, 1, 0], clamp);
   return (
     <AbsoluteFill style={{ overflow: "hidden" }}>
       <AbsoluteFill style={{ transform: `translate(${960 - cx * z}px, ${540 - cy * z}px) scale(${z})`, transformOrigin: "0 0" }}>

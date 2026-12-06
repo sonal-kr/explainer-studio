@@ -156,3 +156,15 @@ Scale pulse on `pop`, colour flash, `<Burst>`, camera punch-in (zoom +0.08 in 10
   the top edge, nothing moving near the dot. Then a camera glide onto the dot carries the explanation.
 - A field of many small items revealed by a wave (cells on a retina) should start ~10 frames BEFORE a whip lands,
   otherwise the shot lands on a bare backdrop for ~0.3 s.
+
+## Lessons from blind-40-minutes S09 (cloud render, Dec 2026)
+
+- Don't `popIn` a drawing that is plugged into something fixed (the eye cut-away joined to the optic nerve): while it
+  scales up, a gap opens at the joint. Fade it in over ~6 frames with a small settle (scale 1.05 → 1) instead.
+- A small fast ball over a busy, colourful crowd gets lost: draw it at r ≥ 15 (set px, camera zoom ≥ 1.4) and give it a
+  short cream speed streak behind it (direction = where it was 3 frames ago; none while it holds still).
+- Measuring a distance in a side view: lay the ruler on the ground with dashed drop lines from the ball's two
+  positions, and show the number as a pill `Tag` (a `BigNumber` over grass/tan pitch is hard to read).
+- A swing that must hit (or whiff) a moving target: start the `snap` spring ~6 frames before the contact frame (snap
+  passes its midpoint ~4 frames in), and keep the hand at the target's height through the contact. Switch to a pose
+  with a different hand position (`armOut`) only for the follow-through, never mid-sweep.
