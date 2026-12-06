@@ -2,13 +2,14 @@
 import type { VideoDef } from "../kit/video";
 import data_blind_40_minutes from "./blind-40-minutes/scenes.json";
 import blind_40_minutes_S01 from "./blind-40-minutes/scenes/S01";
+import blind_40_minutes_S02 from "./blind-40-minutes/scenes/S02";
 import data_demo from "./demo/scenes.json";
 import demo_S01 from "./demo/scenes/S01";
 import data_style_draft from "./style-draft/scenes.json";
 import style_draft_S01 from "./style-draft/scenes/S01";
 
 export const VIDEOS: VideoDef[] = [
-  { slug: "blind-40-minutes", data: data_blind_40_minutes as unknown as VideoDef["data"], scenes: { 1: blind_40_minutes_S01 } },
+  { slug: "blind-40-minutes", data: data_blind_40_minutes as unknown as VideoDef["data"], scenes: { 1: blind_40_minutes_S01, 2: blind_40_minutes_S02 } },
   { slug: "demo", data: data_demo as unknown as VideoDef["data"], scenes: { 1: demo_S01 } },
   { slug: "style-draft", data: data_style_draft as unknown as VideoDef["data"], scenes: { 1: style_draft_S01 } },
 ];
