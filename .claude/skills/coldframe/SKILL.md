@@ -50,6 +50,25 @@ Scenes without an animation file show a placeholder, so check all scenes exist f
 Alternative: Sonal downloads every `<slug>-Sxx` 4K render and lines them up in Premiere (they are frame-exact
 slices of the voiceover, so they butt together perfectly).
 
+## Review a cloud render (do this after every render, then fix and re-render)
+
+1. Wait: `gh run watch <run-id> --exit-status --interval 30` (run it in the background).
+2. Download **only the MP4 artifact** (the run also holds the bundle and 20 part artifacts — don't fetch those):
+   ```bash
+   name=$(gh api repos/sonal-kr/explainer-studio/actions/runs/<run-id>/artifacts --jq '.artifacts[].name' | grep -v -E "bundle|part" | head -1)
+   gh run download <run-id> -n "$name" -D out/cloud/tmp && mv out/cloud/tmp/*.mp4 out/cloud/<name>.mp4 && rm -rf out/cloud/tmp
+   ```
+3. Check the frame count line: `gh run view <run-id> --log | grep "Frames in output:"`.
+4. Pull frames with the ffmpeg bundled in Remotion (it has no fps/tile/xstack filters — seek per frame):
+   ```bash
+   FF=node_modules/@remotion/compositor-win32-x64-msvc/ffmpeg.exe
+   for t in 1.0 3.9 4.1 8.2 12.2 16.3; do "$FF" -v error -y -ss $t -i out/cloud/<name>.mp4 -frames:v 1 -vf scale=640:-1 out/review/t$t.png; done
+   ```
+   Sample **every transition (start, middle, just after)**, each character entrance, and the last second of
+   every shot (does anything freeze?).
+5. Write each problem found into the right skill (`motion-direction`, `cinematic-style`) with the fix and why,
+   then fix the code, push, and render again. Review renders at `quality=1080p`; the last one at `4k`.
+
 ## If a render fails
 
 `gh run view <run-id> --log-failed`. Common causes: a cue word not found (fix the `useCue` text), a file not pushed,

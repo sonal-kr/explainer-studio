@@ -58,7 +58,7 @@ Use ≥ 2 different ones per scene. Scene entrances (`S07.enter`): `"iris"`, `"s
 violet colour iris, not an opacity fade), `"cut"`. Element exits: shrink with `snap`, slide off with `glide`, or
 transform into the next thing. Never just fade.
 
-### Transition timing — learned from cloud renders (showreel, Dec 2026)
+### Transition timing — learned from 3 cloud render rounds of `Kit-Showreel` (Dec 2026; values verified in round 3)
 
 - **Pre-roll the incoming shot ~30 frames** so its main subject is already built when revealed: start its
   `<Sequence>` 30 frames before the transition (round 1 used 12 for iris / 24 for whip: an iris still revealed an
