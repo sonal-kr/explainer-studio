@@ -10,12 +10,11 @@
 import React from "react";
 import { AbsoluteFill, Easing, getInputProps, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { alpha, mix, NB, SPRINGS, shadeOf } from "../../../kit/theme";
-import { cascade, glide, microLife, popIn, squashStretch, velocity } from "../../../kit/motion";
+import { cascade, glide, microLife, popIn } from "../../../kit/motion";
 import { IrisWipe, WhipSlide } from "../../../kit/transitions";
 import { useCue } from "../../../kit/sync";
 import { SceneComponent } from "../../../kit/video";
-import { Bedroom, Brain, Cut, EyeBall, GIRL, GROUND, Person, Push, StreetSet, Tag } from "../parts";
-import LOWRES from "../lowres.json";
+import { Bedroom, Brain, Cut, EyeBall, GIRL, GROUND, Mosaic, Person, Push, SharpSpot, StreetSet, Tag, useDart } from "../parts";
 
 /* transition frames (scene frames) */
 const T = { AB: 300, BC: 610, CD: 915, DE: 1235, EG: 1630, GH: 1880, HI: 2020, I12: 2190, IJ: 2420 } as const;
@@ -24,72 +23,13 @@ const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
 type Cues = Record<string, number>;
 
-/** Sum of snap springs toward each target: smooth eye darts (same as S01). */
-const dartPath = (targets: [number, number][], f: number, fps: number) => {
-  let v = 0;
-  let prev = 0;
-  for (const [at, to] of targets) {
-    v += (to - prev) * spring({ frame: f - at, fps, config: SPRINGS.snap });
-    prev = to;
-  }
-  return v;
-};
-const useDart = (targets: [number, number][], peak = 0.3) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const g = dartPath(targets, frame, fps);
-  const v = velocity((f) => dartPath(targets, f, fps), frame);
-  const ss = squashStretch(v, peak);
-  return { g, v, squash: [ss.along, ss.across] as [number, number] };
-};
-
 /* ───────────────────────────── low-res mosaic ───────────────────────────── */
-type Grid = { cols: number; rows: number; c: string[] };
-const LR = LOWRES as unknown as Record<string, Record<string, Grid>>;
-
-/**
- * The crisp plate as big square blocks. `show(cx, cy)` = opacity per block (for the crumble), `smear` stretches
- * blocks sideways, `drift` slides rows a little (smeary wobble).
- */
-const Mosaic: React.FC<{ plate: string; cell: number; show?: (cx: number, cy: number) => number; smear?: number; drift?: number }> = ({ plate, cell, show, smear = 1, drift = 0 }) => {
-  const g = LR[plate]?.[String(cell)];
-  if (!g) return null;
-  const rects: React.ReactNode[] = [];
-  for (let r = 0; r < g.rows; r++) {
-    for (let q = 0; q < g.cols; q++) {
-      const cx = (q + 0.5) * cell;
-      const cy = (r + 0.5) * cell;
-      const o = show ? show(cx, cy) : 1;
-      if (o <= 0.001) continue;
-      const w = (cell + 2) * smear;
-      const dx = drift * Math.sin(r * 1.7 + q * 0.45);
-      rects.push(<rect key={r * g.cols + q} x={cx - w / 2 + dx} y={cy - cell / 2 - 1} width={w} height={cell + 2} rx={3} fill={g.c[r * g.cols + q]} opacity={Math.min(1, o)} />);
-    }
-  }
-  return (
-    <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0 }}>
-      {rects}
-    </svg>
-  );
-};
-
 /** Block opacity for a crumble that starts at the frame edges and closes in on (x, y). */
 const crumble = (frame: number, at: number, x: number, y: number) => (cx: number, cy: number) => {
   const d = Math.hypot(cx - x, cy - y) / 1100;
   const delay = 24 * Math.max(0, 1 - d);
   return interpolate(frame, [at + delay, at + delay + 7], [0, 1], clamp);
 };
-
-/** The sharp spot: crisp content clipped to a circle, with a thin cyan ring. */
-const SharpSpot: React.FC<{ x: number; y: number; r: number; ring?: number; children: React.ReactNode }> = ({ x, y, r, ring = 1, children }) => (
-  <>
-    <AbsoluteFill style={{ clipPath: `circle(${Math.max(0, r)}px at ${x}px ${y}px)` }}>{children}</AbsoluteFill>
-    <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0, opacity: ring }}>
-      <circle cx={x} cy={y} r={r + 12} stroke={alpha(NB.cyan.light, 0.35)} strokeWidth={20} fill="none" />
-      <circle cx={x} cy={y} r={r} stroke={NB.cyan.light} strokeWidth={7} fill="none" />
-    </svg>
-  </>
-);
 
 /* ───────────────────────────── her hand (POV, thumb up) ───────────────────────────── */
 const THUMB = { x: 1006, y: 438 }; // the thumbnail centre

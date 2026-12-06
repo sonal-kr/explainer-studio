@@ -4,10 +4,11 @@
  * day-clock, plus small shot helpers (Push, Tag, Cut, PopAt). All frames are SCENE frames (absolute in the scene).
  */
 import React from "react";
-import { AbsoluteFill, Easing, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
-import { alpha, FONT, HueName, mix, NB, shadeOf } from "../../kit/theme";
+import { AbsoluteFill, Easing, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { alpha, FONT, HueName, mix, NB, shadeOf, SPRINGS } from "../../kit/theme";
 import { LightBlob } from "../../kit/atmosphere";
-import { cascade, microLife, popIn } from "../../kit/motion";
+import { cascade, microLife, popIn, squashStretch, velocity } from "../../kit/motion";
+import LOWRES from "./lowres.json";
 import { Label } from "../../kit/shapes/ui";
 import { Person } from "../../kit/characters/Person";
 import { FarCity, Fence, GROUND, Hedge, Lamp, Mansion, Tree } from "../../showcase/StyleMatch";
@@ -477,5 +478,69 @@ export const DayClock: React.FC<{ cx: number; cy: number; r: number; slivers: { 
     </svg>
   );
 };
+
+/* ───────────────────────────── eye darts ───────────────────────────── */
+/** Sum of snap springs toward each target [frame, value]: smooth eye darts. */
+export const dartPath = (targets: [number, number][], f: number, fps: number) => {
+  let v = 0;
+  let prev = 0;
+  for (const [at, to] of targets) {
+    v += (to - prev) * spring({ frame: f - at, fps, config: SPRINGS.snap });
+    prev = to;
+  }
+  return v;
+};
+/** Eye dart value `g`, its speed `v` and the pupil squash & stretch for <Person eyeSquash> / <EyeBall squash>. */
+export const useDart = (targets: [number, number][], peak = 0.3) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const g = dartPath(targets, frame, fps);
+  const v = velocity((f) => dartPath(targets, f, fps), frame);
+  const ss = squashStretch(v, peak);
+  return { g, v, squash: [ss.along, ss.across] as [number, number] };
+};
+
+/* ───────────────────────────── low-res mosaic (what the eye really sees) ───────────────────────────── */
+type Grid = { cols: number; rows: number; c: string[] };
+const LR = LOWRES as unknown as Record<string, Record<string, Grid>>;
+
+/**
+ * A crisp plate (sampled into lowres.json by scripts/sample-plate.mjs) drawn as big square blocks.
+ * `show(cx, cy)` = opacity per block (crumble), `smear` stretches blocks sideways, `drift` wobbles rows a little,
+ * `rowShift(r)` = extra x offset per row (streaks).
+ */
+export const Mosaic: React.FC<{ plate: string; cell: number; show?: (cx: number, cy: number) => number; smear?: number; drift?: number; rowShift?: (r: number) => number }> = ({ plate, cell, show, smear = 1, drift = 0, rowShift }) => {
+  const g = LR[plate]?.[String(cell)];
+  if (!g) return null;
+  const rects: React.ReactNode[] = [];
+  for (let r = 0; r < g.rows; r++) {
+    const rs = rowShift ? rowShift(r) : 0;
+    for (let q = 0; q < g.cols; q++) {
+      const cx = (q + 0.5) * cell;
+      const cy = (r + 0.5) * cell;
+      const o = show ? show(cx, cy) : 1;
+      if (o <= 0.001) continue;
+      const w = (cell + 2) * smear;
+      const dx = drift * Math.sin(r * 1.7 + q * 0.45) + rs;
+      rects.push(<rect key={r * g.cols + q} x={cx - w / 2 + dx} y={cy - cell / 2 - 1} width={w} height={cell + 2} rx={3} fill={g.c[r * g.cols + q]} opacity={Math.min(1, o)} />);
+    }
+  }
+  return (
+    <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0 }}>
+      {rects}
+    </svg>
+  );
+};
+
+/** The sharp spot: crisp content clipped to a circle, with a thin cyan ring. */
+export const SharpSpot: React.FC<{ x: number; y: number; r: number; ring?: number; children: React.ReactNode }> = ({ x, y, r, ring = 1, children }) => (
+  <>
+    <AbsoluteFill style={{ clipPath: `circle(${Math.max(0, r)}px at ${x}px ${y}px)` }}>{children}</AbsoluteFill>
+    <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0, opacity: ring }}>
+      <circle cx={x} cy={y} r={r + 12} stroke={alpha(NB.cyan.light, 0.35)} strokeWidth={20} fill="none" />
+      <circle cx={x} cy={y} r={r} stroke={NB.cyan.light} strokeWidth={7} fill="none" />
+    </svg>
+  </>
+);
 
 export { Person };
