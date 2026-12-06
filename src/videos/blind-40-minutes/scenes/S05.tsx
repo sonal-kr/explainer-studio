@@ -621,8 +621,9 @@ const ShotIJ: React.FC<{ c: Cues }> = ({ c }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const s0 = T.HI - PRE;
-  const walkEnd = T.HI + 120;
-  const gx = interpolate(frame, [s0, walkEnd], [340, 820], { ...clamp, easing: Easing.out(Easing.quad) });
+  // she walks in from off-screen only after the whip has landed (never mid-transition)
+  const walkEnd = T.HI + 170;
+  const gx = interpolate(frame, [T.HI + 12, walkEnd], [-140, 820], { ...clamp, easing: Easing.out(Easing.quad) });
   const walking = frame < walkEnd - 8;
   const glance = frame >= c.glance - 4;
   const d = useDart([[walkEnd + 20, -0.6], [c.without - 4, 0.3]]);
@@ -712,9 +713,9 @@ const ShotK2: React.FC<{ c: Cues }> = ({ c }) => {
         <rect x={BAR_X - 30} y={BAR_Y - 44} width={1920 - 2 * (BAR_X - 30)} height={88} rx={44} fill={alpha(NB.mint.light, 0.55)} />
         {bars}
       </svg>
-      <Tag text="First tick" hue="mango" at={c.first} out={c.tooLong - 8} x={1520} y={300} seed={93} size={64} />
-      <Tag text="Too long" hue="coral" at={c.tooLong} out={c.froze - 8} x={1520} y={300} seed={94} size={64} />
-      <Tag text="Froze?" hue="aqua" at={c.froze} x={1520} y={300} seed={95} size={68} />
+      <Tag text="First tick" hue="mango" at={c.first} out={c.tooLong - 8} x={1590} y={300} seed={93} size={64} />
+      <Tag text="Too long" hue="coral" at={c.tooLong} out={c.froze - 8} x={1590} y={300} seed={94} size={64} />
+      <Tag text="Froze?" hue="aqua" at={c.froze} x={1590} y={300} seed={95} size={68} />
     </AbsoluteFill>
   );
 };

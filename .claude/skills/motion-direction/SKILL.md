@@ -125,3 +125,14 @@ Scale pulse on `pop`, colour flash, `<Burst>`, camera punch-in (zoom +0.08 in 10
   on top of the big swings; its speed then drives the smear/streak lines continuously.
 - A blink on the front-view `EyeBall`: its `shut` lids only make a thin band. Draw an upper lid that slides down
   (skin cap clipped to the ball, lash line on its edge) — `BlinkLid` in `blind-40-minutes/scenes/S04.tsx`.
+
+## Lessons from blind-40-minutes S05 (cloud render, Dec 2026)
+
+- A character who *walks into* a shot that arrives by WhipSlide must start off-screen and begin walking only after
+  the whip lands (≥ 10 frames after `at`): with the 30-frame pre-roll she was already mid-frame and visible sliding
+  in with the incoming half. Pre-roll the set, not the character's entrance.
+- A "camera saccade" (the view jumping to a new subject, like her glance at the clock) reads well as one `snap`
+  spring on the camera (zoom + centre) with a `NB.night` overlay at ~0.8 × the move's speed: the frame dims only
+  while it moves (the feed is cut), so it matches saccadic masking and needs no blur.
+- Flicker beats (vision "going dark" 3× a second, a broken bulb) stay photosensitivity-safe: < 3 dims per second,
+  partial (≤ 45 % `NB.night`), the bulb changes only its glass and halo, never a full-frame flash.
