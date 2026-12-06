@@ -288,7 +288,7 @@ const ShotH: React.FC<{ c: Record<string, number> }> = ({ c }) => {
         )}
       </StreetSet>
       <div style={{ position: "absolute", left: 1460, top: 150, transform: `translate(-50%, ${microLife(frame, 12).y}px)` }}>
-        <BigNumber to={3} from={0} start={c.three} end={c.three + 30} hue="coral" size={190} />
+        <BigNumber to={3} from={3} start={c.three} end={c.three + 1} hue="coral" size={190} />
       </div>
       <Tag text="per second" hue="coral" at={c.second} x={1460} y={390} seed={9} />
     </Push>

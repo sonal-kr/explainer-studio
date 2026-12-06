@@ -101,3 +101,10 @@ transform into the next thing. Never just fade.
 ## Emphasis (pick ONE per beat)
 
 Scale pulse on `pop`, colour flash, `<Burst>`, camera punch-in (zoom +0.08 in 10 frames). Never several at once.
+
+## Lessons from blind-40-minutes S01 (cloud render, Dec 2026)
+
+- `<BigNumber>` counting up a small number (e.g. 0 → 3) shows wrong in-between values ("2") on screen. For small
+  counts set `from` = `to` (it just pops); count up only for big numbers (40, 150,000) where the roll reads as growth.
+- Match-cut dive into the girl's pupil works with `eyeAt()` (in `src/videos/blind-40-minutes/parts.tsx`): the next
+  shot's background must be `NB.plum.deep` (her pupil colour).
