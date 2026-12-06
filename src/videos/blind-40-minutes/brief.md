@@ -32,6 +32,38 @@ Recurring visual motifs:
 Key numbers (use `<BigNumber>`): 3 / second · 40 minutes / day · 150,000 jumps / day · 1/10 second · 4 meters · 1950s · 80 years · 2 years.
 Key terms (use `<Label>`, ≤ 4 words): Saccades · Saccadic masking · Fovea · Chronostasis · Blind spot · Optic nerve.
 
+## Visual throughline (storyboard decisions)
+
+**Main metaphor: your vision is a live TV broadcast, run from a control room inside your head.**
+- The **eye** = a round camera lens (aqua neon iris, dark pupil). Every circle in the video rhymes with it: mirror,
+  pupil, clock face, cricket ball, contact lens, porthole/iris transitions.
+- The **Brain** = the director/editor in a dark control room (wall of monitors, one big "LIVE" screen). It wears a
+  headset, cuts the feed, stretches clips on a timeline, paints over holes, colours the edges, plays a forecast.
+- **The feed cut** = signature graphic for every blind moment: iris snaps shut to `void` (#02010E), red REC dot
+  (`plasmaRed`) blinks off, 4–10 frames later reopens. Used in S01, S03, S04, S05, S12, S13.
+- Final turn (S12–S13): the "LIVE" label peels off the big screen to reveal it was a **story** (film strip of
+  snapshots) all along.
+
+**Scale over the video:** room & mirror (S01) → into the eye (S02–S03) → into the control room in the brain (S04–S08)
+→ out into the world, cricket ground at night & a street (S09–S10) → microscopic, the retina lab (S11) →
+a whole 80-year lifetime as one timeline (S12) → back to the room & mirror (S13).
+
+**Mood per act**
+| Act | Scenes | Mood | Temperature |
+|---|---|---|---|
+| Cold open: the mirror | S01 | sunset-tinted room → `void` | warm → cool |
+| The glitch (saccades, masking) | S02–S05 | `body` (eye) / `tech` (control room) | cool, plasma for alarms |
+| Edited time | S05–S06 | `tech` + `void` | cool, gold clock |
+| Holes and invented colour | S07–S08 | `body` | warm magenta / aqua |
+| Watching the future | S09–S10 | night stadium (`deepspace` field + floodlight gold) | hot ball, cool field |
+| The price of seeing | S11 | `lab` → `void` | cool, fading |
+| Two years & the story | S12–S13 | `void` → warm room | cool → warm ending |
+
+**Characters**
+- You (girl, hoodie, medium skin): S01, S02, S05, S06, S07, S08, S09, S12, S13; only on viewer lines or "you do X" moments.
+- Nova: S02, S07, S10, S13 (wonder/humour beats only).
+- Brain (custom, rose/orchid glossy blob-brain with a headset, two small arms, mango tools): S02, S04–S08, S10, S12–S13.
+
 Notes:
 - Timestamps were made from a Whisper transcript (ElevenLabs credits ran out) with `scripts/whisper-merge.mjs`.
   87% of words are Whisper-timed; the gaps (2:50–3:20, 6:04–6:38, two viewer lines) were placed on the real speech
