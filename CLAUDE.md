@@ -37,11 +37,12 @@ Sonal is new to coding. Explain in plain words, keep replies short, and do the t
 | 2. Add voiceover files | Sonal | copies `voiceover.mp3`, `timestamps.json`, `script.txt` into `public/videos/<slug>/` |
 | 3. Split into scenes (35–55 s, cut at pauses) | Claude | `npm run split -- <slug>` → `src/videos/<slug>/scenes.json` + `scenes.md` |
 | 4. Storyboard all scenes | Claude | `plan-scenes` skill → `src/videos/<slug>/plans/S01.md …` |
-| 5. "Make scene N" (one session each) | Claude | `make-scene` skill → `src/videos/<slug>/scenes/S0N.tsx`, stills check, push, cloud render |
-| 6. Final video | Claude | `coldframe` skill, composition `<slug>-FULL` (all scenes + full voiceover, 4K 60 fps) |
+| 5. "Make scene N" (one session each) | Claude | `make-scene` skill → `src/videos/<slug>/scenes/S0N.tsx`, stills check, push, **1080p draft** cloud render, review, send to Sonal |
+| 6. Final video (only after ALL scenes are approved) | Claude | `coldframe` skill, composition `<slug>-FULL` (all scenes + full voiceover, **4K 60 fps**) |
 
-Sonal may say just "make scene 7" — use the video in `src/videos/` that is not `demo` or `style-draft` and was changed most recently,
-or ask if there are several.
+Sonal may say just "make scene 7": use the video in `src/videos/` that is not `demo` or `style-draft` and was changed most
+recently (now: **`blind-40-minutes`**), or ask if there are several. Read `STYLE-HANDOFF.md` and that video's `brief.md`
+first; the `make-scene` skill says what to do. Scene drafts render at 1080p; 4K 60 fps only for the final FULL video.
 
 ## Repo map
 

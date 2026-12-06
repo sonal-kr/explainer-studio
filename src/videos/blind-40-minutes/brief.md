@@ -1,74 +1,67 @@
-# blind-40-minutes
+# blind-40-minutes — video brief (read fully before "make scene N")
 
 Title: You Go Blind 40 Minutes Every Day (And Never Notice)
 Thumbnail text: YOU'RE BLIND RIGHT NOW
-Topic: medicine (vision science / perception)
-Length: 9:28 · 13 scenes (see scenes.md)
+Topic: medicine (human vision / perception) · Length 9:28 · 13 scenes (`scenes.md`)
 
-Main moods:
-- `body` — inside the eye / brain (fovea, retina, optic nerve, blind spot), warm pink-magenta
-- `tech` — the "camera / video feed" metaphors (saccadic masking, TV director, phone delay, prediction)
-- `void` — the blindness itself: hard cuts to near-dark for "blind", the 40-minute wedge, the fading image, "2 years in darkness"
-- Cold open and ending in a cosy room with a round mirror (warm `sunset` tint), so the video starts and ends in the same place.
+## Status
+| Scene | State |
+|---|---|
+| S01 | ✅ done, approved by Sonal (Dec 2026). Reference implementation for every later scene |
+| S02–S13 | ⚠️ the files in `plans/` are OLD drafts (a rejected "TV control room" metaphor + old dark style). **Rewrite the plan of the scene first** (step 0 below), then build |
 
-Characters:
-- **You** (viewer) = a **girl** (the voice is a young girl). Hoodie, skin medium, hair with bun. She reacts:
-  confused (S01), wow (S05), disbelieving (S06), alarmed (S07), uneasy (S09), quiet awe (S12/S13).
-- **Nova** = guide/mascot, appears as the helper in explainer shots (points, thinks), not in every scene.
-- **The Brain** = a soft pink brain character that "edits": paint roller, scissors, a stopwatch. It is the
-  secret hero; it gets a warm "thank you" in the last shot.
+## Hard decisions agreed with Sonal (do not change)
+- **Story = the script, literally.** No invented overarching metaphor (no control room, no live-TV setting, no Brain
+  character with props). Only the comparisons the narrator actually speaks get drawn, and only for their own line
+  (phone camera vs eye, shaky phone video, "cuts the feed", TV director cutting away, broken light bulb, photo
+  editing tool, "not a live broadcast — it's a story").
+- **The narrator is never on screen.** One main character lives the story: **the girl** (11, American).
+  Her eye is used for every biology explanation (cut-aways, dives into her pupil, her eyeball, optic nerve, retina).
+- **No Nova** in this video. **The brain = a plain pink organ, no face** (`<Brain>` in `parts.tsx`).
+- **Side stories get their own small scenes:** King Charles II (S07), cricket batters in a stadium full of crowd
+  (S09/S10 — players catch/hit the ball, not the girl), 1950s scientists with a contact-lens projector (S11).
+- She **lives in a big mansion in a posh US neighbourhood** (her lilac mansion street = `StreetSet`, her bedroom =
+  `Bedroom`, cheval mirror = `Mirror`). When she speaks a VIEWER line she is on screen, talking, in a real place.
+- **Labels used often** (≤ 4 words, `Tag` / `BigNumber`). Small numbers pop (`from = to`), big numbers count up.
+- **Renders:** every scene draft = **1080p** cloud render for Sonal's review. **4K 60 fps only at the very end**, once
+  all 13 scenes are approved (render `blind-40-minutes-FULL` in 4K).
 
-Recurring visual motifs:
-- **The round mirror** — opens (S01) and closes (S13) the video. Reflection eyes stay frozen while the real eyes move.
-- **The feed cut** — every blind moment is the same graphic: a quick iris-shut to dark violet (`void`) and back, with a
-  tiny "REC" dot that blinks off. Reused for saccades, blinks, the 3-per-second counter and the 40-minute total.
-- **Sharp circle vs. smeary world** — the fovea is always one crisp glowing aqua circle; everything outside it is blurred,
-  low-res, desaturated. Same circle hops around in saccade shots (S03) and in the cricket shot (S10).
-- **Brain as editor** — gaps/holes in the image get patched with a paint roller (blind spot, colour fill-in), time gets
-  stretched like taffy (chronostasis clock).
-- **Clock** — stopped-clock illusion (S06) uses one stylised clock; the same clock returns for "40 minutes a day" and
-  "2 years" (S12).
+## Look & motion
+House style v3 "Neon Bright Cinematic" + `STYLE-HANDOFF.md` (repo root) — read it. Bright saturated flat vector,
+hue-shifted plum shadows, no outlines, never black; Person v4; springs pop/slide/snap; IrisWipe / WhipSlide /
+DiveZoom / Cut (≥ 2 kinds per scene); incoming shot pre-rolls 30 f; characters enter ≥ 6 f after a transition lands;
+every shot pushes in; shots 2.5–5 s.
 
-Key numbers (use `<BigNumber>`): 3 / second · 40 minutes / day · 150,000 jumps / day · 1/10 second · 4 meters · 1950s · 80 years · 2 years.
-Key terms (use `<Label>`, ≤ 4 words): Saccades · Saccadic masking · Fovea · Chronostasis · Blind spot · Optic nerve.
+## Reusable parts — `parts.tsx` (use these, don't redraw)
+`GIRL` (spread into `<Person {...GIRL}/>`: peach skin, auburn ponytail + yellow band, orange hoodie, violet jeans,
+magenta boots; outdoors add `backpack={NB.magenta}`) · `eyeAt(f)` pupil position for the face close-up
+(`x=900 y=2700 size=2400 expression="curious"`) used by the DiveZoom · `Push` `Cut` `Tag` `PopAt` `BigWord` ·
+`Bedroom` (day / evening) · `Mirror` · `StreetSet` (morning / dusk) · `EyeBall` (front view, gaze + squash) · `Brain`
+· `DayClock`. Pattern for chaining shots, darts (`useDart`) and the dive: `scenes/S01.tsx`.
 
-## Visual throughline (storyboard decisions)
+## The agreed story, scene by scene (from the script; ✱ = she speaks)
+| Scene | Time | What happens |
+|---|---|---|
+| S01 ✅ | 0:00 | Mirror test: left eye, right eye — she can't see her eyes move ✱. Blind ~3×/s, ~40 min/day, never noticed. Ends inside her head: eye → nerve → brain |
+| S02 | 0:43 | Her brain hides the gaps (edits time, invents colours, paints over holes) — the world isn't exactly real. Her eye vs a phone camera; only the fovea (tiny patch of her retina) is sharp; she holds out her arm: only her thumbnail is sharp, the rest is a smeary low-res mess |
+| S03 | 1:28 | Saccades: her eyes jump (hundreds of degrees per second), land, grab a snapshot, jump. Reading: eyes hop ~3×/s, >150,000 jumps/day, more than heartbeats. A camera swung that fast blurs (shaky phone video) — her world doesn't. Where did the blur go? |
+| S04 | 2:11 | Her brain cuts the feed just before the eyes move (few hundredths of a second): saccadic masking. TV director cutting away (that one line only). That's why the mirror fails. Blinks are hidden too (room doesn't go dark 15×/min). "Try your phone's front camera" — she picks up her phone |
+| S05 | 2:58 | ✱ "Whoa, I can see them moving!" — the phone shows the video with a tiny delay. Vision should flicker like a broken bulb; where does the missing time go? Hallway: she glances at a ticking clock — the first tick hangs too long |
+| S06 | 3:45 | Stopped clock illusion (chronostasis): her brain stretches the first sharp image backwards to cover the blind moment ✱ "So my brain just makes up time?" Bigger jump = more stretch; the smooth present is a patch job |
+| S07 | 4:30 | Optic nerve plugs into her retina — no light sensors there: a hole in each eye ✱ "I have a hole in my eye?!" Big enough to make a head disappear across a room. Separate little scene: King Charles II "beheading" courtiers by looking aside (playful, no gore) |
+| S08 | 5:16 | Real on-screen blind-spot test (cross + dot, held still ~6 s). Her brain fills the hole like a photo editing tool. Edges of vision have few colour cells — her brain paints the colours in. The scene is mostly a reconstruction |
+| S09 | 6:00 | Snapshots stitched with memory and guesswork. How does anyone catch a ball? Signal takes ~0.1 s → she lives in the past ✱ "So everything I'm seeing already happened?" Cricket stadium full of crowd: a fast ball travels ~4 m in 0.1 s |
+| S10 | 6:48 | Her brain predicts. Researchers tracked top cricket batters' eyes: they jump ahead to the bounce point and wait. She does it too: stepping off a curb, reaching for a cup, dodging people in a crowd |
+| S11 | 7:31 | 1950s–60s lab: a tiny projector on a contact lens locks an image on the retina → it fades away. Vision needs change; her eyes always tremble to refresh the image |
+| S12 | 8:11 | The blindness is the price of seeing. 40 min/day × 80 years > 2 years in darkness ✱ "Two years… and I never noticed a thing." Not a live broadcast… |
+| S13 | 8:48 | …it's a story: snapshots, blur deleted, holes filled, colours guessed, time stretched, future predicted — her brain's best guess. Back at the mirror: left eye, right eye, thanks to the part of her keeping the secret |
 
-**Main metaphor: your vision is a live TV broadcast, run from a control room inside your head.**
-- The **eye** = a round camera lens (aqua neon iris, dark pupil). Every circle in the video rhymes with it: mirror,
-  pupil, clock face, cricket ball, contact lens, porthole/iris transitions.
-- The **Brain** = the director/editor in a dark control room (wall of monitors, one big "LIVE" screen). It wears a
-  headset, cuts the feed, stretches clips on a timeline, paints over holes, colours the edges, plays a forecast.
-- **The feed cut** = signature graphic for every blind moment: iris snaps shut to `void` (#02010E), red REC dot
-  (`plasmaRed`) blinks off, 4–10 frames later reopens. Used in S01, S03, S04, S05, S12, S13.
-- Final turn (S12–S13): the "LIVE" label peels off the big screen to reveal it was a **story** (film strip of
-  snapshots) all along.
+## Facts to keep right
+Saccade peak ~500–900°/s ("hundreds of degrees per second"); saccade lasts ~20–100 ms; blinks ~15/min;
+heartbeats ~100,000/day; blind spot ~5–7° wide; signal delay ~0.1 s; fast ball ~40 m/s → ~4 m in 0.1 s;
+40 min × 365 × 80 ≈ 2.2 years. Cricket eye-tracking study: Land & McLeod (2000). Stabilised-image experiments:
+Ditchburn, Riggs, Yarbus (1950s–60s).
 
-**Scale over the video:** room & mirror (S01) → into the eye (S02–S03) → into the control room in the brain (S04–S08)
-→ out into the world, cricket ground at night & a street (S09–S10) → microscopic, the retina lab (S11) →
-a whole 80-year lifetime as one timeline (S12) → back to the room & mirror (S13).
-
-**Mood per act**
-| Act | Scenes | Mood | Temperature |
-|---|---|---|---|
-| Cold open: the mirror | S01 | sunset-tinted room → `void` | warm → cool |
-| The glitch (saccades, masking) | S02–S05 | `body` (eye) / `tech` (control room) | cool, plasma for alarms |
-| Edited time | S05–S06 | `tech` + `void` | cool, gold clock |
-| Holes and invented colour | S07–S08 | `body` | warm magenta / aqua |
-| Watching the future | S09–S10 | night stadium (`deepspace` field + floodlight gold) | hot ball, cool field |
-| The price of seeing | S11 | `lab` → `void` | cool, fading |
-| Two years & the story | S12–S13 | `void` → warm room | cool → warm ending |
-
-**Characters**
-- You (girl, hoodie, medium skin): S01, S02, S05, S06, S07, S08, S09, S12, S13; only on viewer lines or "you do X" moments.
-- Nova: S02, S07, S10, S13 (wonder/humour beats only).
-- Brain (custom, rose/orchid glossy blob-brain with a headset, two small arms, mango tools): S02, S04–S08, S10, S12–S13.
-
-Notes:
-- Timestamps were made from a Whisper transcript (ElevenLabs credits ran out) with `scripts/whisper-merge.mjs`.
-  87% of words are Whisper-timed; the gaps (2:50–3:20, 6:04–6:38, two viewer lines) were placed on the real speech
-  pauses from silence detection — expect up to ~0.3 s drift on cues in those spots.
-- The cricket batters fact: keep it a cricket ball (Sonal's audience), baseball only as a tiny secondary icon.
-- King Charles II "beheading" = playful, no gore: a courtier's head simply vanishes into the background pattern.
-- Blind-spot test (S08) needs a real usable on-screen test: cross on the left, dot on the right, on a plain background,
-  held still for several seconds.
+## Timestamps note
+Made from a Whisper transcript (`scripts/whisper-merge.mjs`); 87 % Whisper-timed, gaps placed on real speech pauses
+(2:50–3:20, 6:04–6:38, the S06 and S12 viewer lines) — cues there may drift up to ~0.3 s.

@@ -40,7 +40,7 @@ npx github:Razee4315/coldframe runs
 npx github:Razee4315/coldframe download <run-id>
 ```
 
-## Final video
+## Final video (only after Sonal approved ALL scenes — scene drafts are 1080p)
 
 `<slug>-FULL` = every scene back to back + the whole voiceover, 4K 60 fps:
 ```bash
