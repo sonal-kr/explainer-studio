@@ -120,6 +120,14 @@ Rules that made them work:
   (e.g. a floating light ring instead of their creature, a cat instead of their birds).
 - Check with `npm run stills -- Kit-RefN --frames 60 --scale 0.5`, then final at `--scale 1`, copy to `art/`.
 
+### Low-res / blurry views (what the eye "really" sees) — no CSS blur
+Recipe from blind-40-minutes S02: render the crisp shot as a "plate" (the scene returns it when it gets the input
+prop `plate`), sample it once with `node scripts/sample-plate.mjs <comp> <out.json> <plate…> --cells 32,64`, and
+draw the JSON as square blocks (`Mosaic` in `blind-40-minutes/scenes/S02.tsx`). The sharp spot = the crisp shot
+clipped to a circle with a thin cyan ring; several sharp spots = CSS `mask-image` with one radial-gradient per spot.
+Crumble crisp → mosaic from the frame edges in (≈24 f); "smeary" = blocks stretched sideways + slow row drift.
+Re-sample whenever the plate's drawing changes.
+
 ## 10. Checklist (every scene, from stills)
 - [ ] Bright saturated background, never black; subject is the brightest thing
 - [ ] Flat 2–3 step shading, highlight streaks on glossy things, no outlines
