@@ -27,7 +27,7 @@ const PopAt: React.FC<{ at: number; x: number; y: number; children: React.ReactN
   return <AbsoluteFill style={{ transform: `scale(${p.scale})`, transformOrigin: `${x}px ${y}px`, opacity: p.opacity }}>{children}</AbsoluteFill>;
 };
 
-const GIRL = { from: 330, to: 900, at: 70 };
+const GIRL = { from: 330, to: 900, at: 84 };
 const girlX = (f: number, fps: number) => glide(f, fps, GIRL.at, GIRL.from, GIRL.to, 0.08);
 
 /* ─────────────────────────── Shot A: the street ─────────────────────────── */
@@ -119,7 +119,7 @@ export const Street: React.FC = () => {
           y={GROUND + 112}
           size={560}
           flip
-          in={56}
+          in={64}
           pose={dadWaves ? "wave" : "idle"}
           expression="happy"
           skin={NB.skinDeep}
@@ -138,7 +138,7 @@ export const Street: React.FC = () => {
           y={GROUND + 132}
           size={470}
           kid
-          in={48}
+          in={58}
           pose="strap"
           stride={stride}
           lean={lean}
@@ -163,7 +163,7 @@ export const Street: React.FC = () => {
         </AbsoluteFill>
       </AbsoluteFill>
       <div style={{ position: "absolute", left: 1180, top: 150, transform: `translateY(${microLife(frame, 5).y}px) rotate(${microLife(frame, 5).rot}deg)` }}>
-        <Label text="Morning walk" hue="coral" in={135} size={52} />
+        <Label text="Morning walk" hue="coral" in={150} size={52} />
       </div>
     </AbsoluteFill>
   );

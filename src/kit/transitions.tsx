@@ -31,7 +31,9 @@ export const IrisWipe: React.FC<{ at: number; a: React.ReactNode; b: React.React
   const t = interpolate(frame, [at, at + duration], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) });
   if (t >= 1) return <AbsoluteFill>{b}</AbsoluteFill>;
   const r = 60 * 35 * t; // base radius 60 px, scale 0 -> 35
-  const inner = Math.max(0, r - 60 - 140 * (1 - t)); // the colour band leads, the new shot follows inside it
+  // a thin colour band leads (70 px shrinking to 30 px) and the new shot follows right inside it — a thick band
+  // reads as a solid blob swallowing the subject (found in showreel round 2)
+  const inner = Math.max(0, r - (30 + 40 * (1 - t)));
   return (
     <AbsoluteFill>
       {a}

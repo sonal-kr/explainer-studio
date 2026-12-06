@@ -60,9 +60,11 @@ transform into the next thing. Never just fade.
 
 ### Transition timing — learned from cloud renders (showreel, Dec 2026)
 
-- **Pre-roll the incoming shot** so it arrives already built: start its `<Sequence>` 12 frames before an
-  `IrisWipe` and **24 frames before a `WhipSlide`** (during a whip the whole incoming frame is visible while it
-  slides). Background/world elements cascade during the pre-roll.
+- **Pre-roll the incoming shot ~30 frames** so its main subject is already built when revealed: start its
+  `<Sequence>` 30 frames before the transition (round 1 used 12 for iris / 24 for whip: an iris still revealed an
+  empty village). Only secondary details may still be cascading at the reveal.
+- **Iris band stays thin** (`IrisWipe` leads with a 70 → 30 px colour ring and the new shot right inside it). A thick
+  band reads as a solid blob swallowing the subject.
 - **Characters and labels enter only after the landing** (≥ 6 frames after the transition ends). A character
   popping in mid-whip reads as a tiny shrinking blip.
 - Chain transitions as nested components (`a` = outgoing shot, `b` = the next transition) and keep shots
@@ -70,7 +72,8 @@ transform into the next thing. Never just fade.
 
 ### Characters never freeze
 
-- After a travel/walk ends, give a **secondary action within ~1 s**: an eye dart (`pupil` on `snap`), a wave,
+- After a travel/walk ends — and in any shot where a character just sits — give a **secondary action within
+  ~1–2 s**: an eye dart (`pupil` on `snap`), a glance at another subject with an expression change, a wave,
   a head tilt, a page turn. A character standing still for 2+ s looks dead even with breathing.
 
 ## 6. Clean flat vector rendering

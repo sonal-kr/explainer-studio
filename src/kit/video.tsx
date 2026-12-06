@@ -36,7 +36,7 @@ const Entrance: React.FC<{ enter: Enter; children: React.ReactNode }> = ({ enter
     return (
       <AbsoluteFill style={{ background: C.ink }}>
         <AbsoluteFill style={{ clipPath: `circle(${r}px at 50% 50%)`, background: "#6A1FF0" }} />
-        <AbsoluteFill style={{ clipPath: `circle(${Math.max(0, r - 60 - 140 * (1 - t))}px at 50% 50%)` }}>{children}</AbsoluteFill>
+        <AbsoluteFill style={{ clipPath: `circle(${Math.max(0, r - (30 + 40 * (1 - t)))}px at 50% 50%)` }}>{children}</AbsoluteFill>
       </AbsoluteFill>
     );
   }

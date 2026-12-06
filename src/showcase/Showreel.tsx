@@ -44,7 +44,7 @@ const Tag: React.FC<{ text: string; hue: HueName; at: number; out?: number; x: n
 /* shot windows (global frames). Each incoming shot starts when its transition starts. */
 const S = { city: 0, village: 235, street: 480, rain: 725, chair: 970 } as const;
 /** Incoming shots start this many frames before their transition so they arrive already built (whips need more: the whole frame is visible while sliding). Characters and labels enter only after the landing. */
-const PRE = { iris: 12, whip: 24 } as const;
+const PRE = { iris: 30, whip: 30 } as const;
 const END = 1200;
 
 const City = () => (
