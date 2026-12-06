@@ -433,7 +433,7 @@ const ShotE: React.FC<{ c: Cues }> = ({ c }) => {
           <EyeBall cx={470} cy={330} r={78} gaze={eye.g} squash={eye.squash} />
         </AbsoluteFill>
         <div style={{ position: "absolute", left: 960, top: 330, transform: "translate(-50%, -50%)" }}>
-          <BigNumber from={0} to={150000} start={c.hundred - 6} end={c.jumps2} hue="aqua" size={170} />
+          <BigNumber from={0} to={150000} start={T.DE + 8} end={c.jumps2} hue="aqua" size={170} />
         </div>
         {gt > 0 && (
           <div style={{ position: "absolute", left: 1365, top: 330, transform: "translate(-50%, -50%)" }}>

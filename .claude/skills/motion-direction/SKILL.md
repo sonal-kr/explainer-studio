@@ -108,3 +108,11 @@ Scale pulse on `pop`, colour flash, `<Burst>`, camera punch-in (zoom +0.08 in 10
   counts set `from` = `to` (it just pops); count up only for big numbers (40, 150,000) where the roll reads as growth.
 - Match-cut dive into the girl's pupil works with `eyeAt()` (in `src/videos/blind-40-minutes/parts.tsx`): the next
   shot's background must be `NB.plum.deep` (her pupil colour).
+
+## Lessons from blind-40-minutes S03 (cloud render, Dec 2026)
+
+- A number shot must not open on an empty frame waiting for the cue word: the iris landed on a bare mint studio for
+  ~1 s before "150,000" popped. Pop the `<BigNumber>` ~8 frames after the transition lands and let the count roll
+  until the number's last spoken word (`end` = that cue), so the shot has its subject from the first frame.
+- Saccade-style streaks read best when short (8–12 frames, snap spring) and only the *shaky* beat streaks
+  continuously; the stretched-mosaic streak (`Mosaic smear + rowShift`) renders cheaply in the cloud (no CSS blur).
