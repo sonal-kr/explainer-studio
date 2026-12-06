@@ -11,8 +11,9 @@ Topic: medicine (human vision / perception) · Length 9:28 · 13 scenes (`scenes
 | S02 | ✅ done, approved by Sonal (Dec 2026). Low-res mosaic via `scripts/sample-plate.mjs`; `Mosaic`/`SharpSpot`/`useDart` now in `parts.tsx` |
 | S03 | ✅ done, approved by Sonal (Dec 2026). Saccades; streaks = stretched mosaic rows |
 | S04 | ✅ done, approved by Sonal (Dec 2026). Feed clamp, signal slider, TV director (one line only) |
-| S05 | 🟡 draft 2 rendered (1080p, `out/cloud/blind-40-minutes-S05-draft2.mp4`), waiting for Sonal. Plan rewritten; phone delay timeline, broken bulb, day of holes, hallway + `WallClock` (`Hallway`/`WallClock`/`tickAngle` now in `parts.tsx`) |
-| S06–S13 | ⚠️ the files in `plans/` are OLD drafts (a rejected "TV control room" metaphor + old dark style). **Rewrite the plan of the scene first** (step 0 below), then build |
+| S05 | ✅ done, approved by Sonal (Dec 2026). Phone delay timeline, broken bulb, day of holes, hallway + `WallClock` (`Hallway`/`WallClock`/`tickAngle` now in `parts.tsx`) |
+| S06 | 🟡 draft 1 rendering (1080p). Plan rewritten; clock continuity from S05, stretched film strip, VIEWER line in the hallway, lab experiment, patch job |
+| S07–S13 | ⚠️ the files in `plans/` are OLD drafts (a rejected "TV control room" metaphor + old dark style). **Rewrite the plan of the scene first** (step 0 below), then build |
 
 ## Hard decisions agreed with Sonal (do not change)
 - **Story = the script, literally.** No invented overarching metaphor (no control room, no live-TV setting, no Brain
