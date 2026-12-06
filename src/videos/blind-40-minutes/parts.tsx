@@ -644,6 +644,22 @@ export const WallClock: React.FC<{ cx: number; cy: number; r: number; sec: numbe
   );
 };
 
+/* ───────────────────────────── patch (the "patch job" motif of S06–S08) ───────────────────────────── */
+/** A gold see-through patch with dashed seams and four cream tape strips. Draw inside an <svg>. */
+export const Patch: React.FC<{ x: number; y: number; w: number; h: number; r: number; s?: number; glow?: number; o?: number }> = ({ x, y, w, h, r, s = 1, glow = 0, o = 1 }) => (
+  <g transform={`translate(${x} ${y}) rotate(${r}) scale(${s})`} opacity={o}>
+    <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={14} fill={alpha(NB.yellow.light, 0.3 + 0.35 * glow)} />
+    <rect x={-w / 2 + 8} y={-h / 2 + 8} width={w - 16} height={h - 16} rx={10} fill="none" stroke={NB.yellow.deep} strokeWidth={6} strokeDasharray="16 12" strokeLinecap="round" />
+    {[[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([sx, sy], i) => (
+      <g key={i} transform={`translate(${(sx * w) / 2} ${(sy * h) / 2}) rotate(${sx * sy * -40})`}>
+        <rect x={-46} y={-16} width={92} height={32} rx={6} fill={alpha(NB.plum.deep, 0.15)} transform="translate(3 5)" />
+        <rect x={-46} y={-16} width={92} height={32} rx={6} fill={NB.cream.base} />
+        <rect x={-46} y={-16} width={92} height={10} rx={5} fill={NB.cream.light} />
+      </g>
+    ))}
+  </g>
+);
+
 /* ───────────────────────────── eye darts ───────────────────────────── */
 /** Sum of snap springs toward each target [frame, value]: smooth eye darts. */
 export const dartPath = (targets: [number, number][], f: number, fps: number) => {
