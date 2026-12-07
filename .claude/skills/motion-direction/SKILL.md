@@ -205,3 +205,12 @@ Scale pulse on `pop`, colour flash, `<Burst>`, camera punch-in (zoom +0.08 in 10
   frame the outgoing one starts to leave (`exitE + 4`), not on the next cue word; waiting for the cue left an empty
   mint frame for ~0.5 s.
 - A "price tag" (or any hanging sign with text) must hang at ≤ 25°: at 60° the text read sideways.
+
+## Lessons from blind-40-minutes S13 (cloud render, Dec 2026)
+
+- A closing iris on a character's face: don't trust a computed head point. `y - 500·size/600` landed on the
+  reflection's CHEST; measure the face centre on a still of that exact shot (with every scale/push applied) and
+  put the iris centre there, otherwise the last frame of the video is a sweater.
+- A screen frame from the previous scene's last shot can glide straight into a card grid (same bezel = same object):
+  a continuity cut with no transition. Six list items ~1.2 s apart work as six cards on screen from the start,
+  each acting on its cue with a yellow ring + caption on the active one.

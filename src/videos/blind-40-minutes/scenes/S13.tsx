@@ -445,7 +445,7 @@ const ShotStory: React.FC<{ c: Cues }> = ({ c }) => {
         </AbsoluteFill>
       )}
       <AbsoluteFill style={{ background: NB.cream.light, opacity: flash }} />
-      <Tag text="It's a story" hue="mango" at={c.story - 8} out={c.brain - 18} x={960} y={22} seed={1310} size={72} />
+      <Tag text="It's a story" hue="mango" at={c.story - 8} out={c.brain - 2} x={960} y={22} seed={1310} size={72} />
       <Tag text="Smooth & seamless" hue="aqua" at={c.smooth} out={c.reality - 10} x={960} y={930} seed={1311} size={76} />
       <Tag text="Reality" hue="mango" at={c.reality} out={c.youHave - 24} x={960} y={930} seed={1312} size={84} />
       <Tag text="Never directly" hue="coral" at={c.directly} out={c.notOnce - 8} x={420} y={330} seed={1313} size={70} />
@@ -603,7 +603,7 @@ const VIEW_O: P = [1190, 670];
 const toScreen = ([x, y]: P): P => [VIEW_O[0] + (x - VIEW_O[0]) * VIEW_S, VIEW_O[1] + (y - VIEW_O[1]) * VIEW_S];
 const GX = 1010;
 const RX = MX + 40 + (MX - GX) * 0.12;
-const FACE_R = toScreen([RX, 600]);
+const FACE_R = toScreen([RX, 538]); // her reflected face (checked on the draft-1 render: y 600 hit her chest)
 const HEAD_G = toScreen([GX + 10, 560]);
 const BUBBLE = { x: 560, y: 360, r: 175 };
 const ShotThanks: React.FC<{ c: Cues }> = ({ c }) => {
