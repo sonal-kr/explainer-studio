@@ -168,3 +168,17 @@ Scale pulse on `pop`, colour flash, `<Burst>`, camera punch-in (zoom +0.08 in 10
 - A swing that must hit (or whiff) a moving target: start the `snap` spring ~6 frames before the contact frame (snap
   passes its midpoint ~4 frames in), and keep the hand at the target's height through the contact. Switch to a pose
   with a different hand position (`armOut`) only for the follow-through, never mid-sweep.
+
+## Lessons from blind-40-minutes S10 (stills + cloud render, Dec 2026)
+
+- A follow camera on a fixed-size set (Stadium, StreetSet = 1920×1080) shows bare background past the set's edge as
+  soon as its centre drifts too far: clamp the centre to `[960/z, 1920-960/z] × [540/z, 1080-540/z]` (`Cam` +
+  `camClamp` in `blind-40-minutes/scenes/S10.tsx`), and use the clamped centre for screen-space Tag positions.
+- `EyeBall lids` draws its lashes ~1.3 r above the centre: keep labels off that strip (put the title to the side).
+  A ring drawn on the sclera must be a deep tone (cyan.deep / violet), cream on cream disappears.
+- A "gaze ring" (cyan ring + dashed line from the eye) that jumps on a `snap` spring with a partial night dim while it
+  moves reads clearly as a predictive saccade; the same ring reused in every shot made the batters and the girl's
+  everyday examples one visual idea.
+- Side-by-side cards for a quick list of examples (curb / cup / crowd, ~1.3 s each): pop all cards in at the
+  transition (cascaded) and start each card's action on its cue; popping later cards on their cue left 2/3 of the
+  frame empty for over a second.

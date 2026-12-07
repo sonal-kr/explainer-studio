@@ -857,7 +857,7 @@ const ShotL: React.FC<{ c: Cues }> = ({ c }) => {
         {/* hold still: a thin cream ring closes around the iris */}
         {holdK > 0 && (
           <Svg>
-            <circle cx={EYE_L.x} cy={EYE_L.y} r={EYE_L.r * (0.62 + 0.3 * (1 - holdK))} stroke={alpha(NB.cream.light, 0.8 * holdK)} strokeWidth={6} strokeDasharray="16 12" fill="none" />
+            <circle cx={EYE_L.x} cy={EYE_L.y} r={EYE_L.r * (0.62 + 0.3 * (1 - holdK))} stroke={alpha(NB.cyan.deep, 0.85 * holdK)} strokeWidth={8} strokeDasharray="16 12" fill="none" />
           </Svg>
         )}
       </AbsoluteFill>
@@ -875,7 +875,7 @@ const ShotL: React.FC<{ c: Cues }> = ({ c }) => {
           );
         })}
       </Svg>
-      <Tag text="Hold still" hue="sky" at={c.hold + 8} x={960} y={30} seed={522} size={84} />
+      <Tag text="Hold still" hue="sky" at={c.hold + 8} x={400} y={300} seed={522} size={84} />
       <Tag text="No jumps" hue="aqua" at={c.noJumps + 4} x={ICONS[0]} y={ICON_Y + 92} seed={523} size={50} />
       <Tag text="No blindness" hue="orchid" at={c.noBlind + 4} x={ICONS[1]} y={ICON_Y + 92} seed={524} size={50} />
       <Tag text="No editing" hue="mango" at={c.noEdit + 4} x={ICONS[2]} y={ICON_Y + 92} seed={525} size={50} />
