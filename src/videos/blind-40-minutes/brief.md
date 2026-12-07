@@ -15,8 +15,9 @@ Topic: medicine (human vision / perception) · Length 9:28 · 13 scenes (`scenes
 | S06 | ✅ done, approved by Sonal (Dec 2026). Chronostasis: stretched film strip, patch job |
 | S07 | ✅ done, approved by Sonal (Dec 2026). Eye cut-away, blind wedges, head vanishes, King Charles II, test card lead-in |
 | S08 | ✅ done, approved by Sonal (Dec 2026). Real test card, clone-stamp fill, colour cells, grey edges painted back, patched street (`Patch` now in `parts.tsx`) |
-| S09 | 🟡 draft 2 rendered (1080p, `out/cloud/blind-40-minutes-S09-draft2.mp4`), waiting for Sonal. Snapshot collage, eye → brain delay, 0.1 s stopwatch, car vs ghost, cricket stadium (`Stadium`/`CRICKET`/`CricketBall`/`Stumps`/`Bat` now in `parts.tsx`) |
-| S10–S13 | ⚠️ the files in `plans/` are OLD drafts (a rejected "TV control room" metaphor + old dark style). **Rewrite the plan of the scene first** (step 0 below), then build |
+| S09 | ✅ done, approved by Sonal (Dec 2026). Snapshot collage, eye → brain delay, 0.1 s stopwatch, car vs ghost, cricket stadium (`Stadium`/`CRICKET`/`CricketBall`/`Stumps`/`Bat` now in `parts.tsx`) |
+| S10 | 🟡 draft 1 in progress (plan rewritten: batters' eyes jump to the bounce spot, gaze ring = where the eyes look, yellow ghost = prediction) |
+| S11–S13 | ⚠️ the files in `plans/` are OLD drafts (a rejected "TV control room" metaphor + old dark style). **Rewrite the plan of the scene first** (step 0 below), then build |
 
 ## Hard decisions agreed with Sonal (do not change)
 - **Story = the script, literally.** No invented overarching metaphor (no control room, no live-TV setting, no Brain
