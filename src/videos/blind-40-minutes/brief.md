@@ -18,7 +18,7 @@ Topic: medicine (human vision / perception) · Length 9:28 · 13 scenes (`scenes
 | S09 | ✅ done, approved by Sonal (Dec 2026). Snapshot collage, eye → brain delay, 0.1 s stopwatch, car vs ghost, cricket stadium (`Stadium`/`CRICKET`/`CricketBall`/`Stumps`/`Bat` now in `parts.tsx`) |
 | S10 | ✅ done, approved by Sonal (Dec 2026). Brain predicts, batters' eyes jump to the bounce spot (cyan gaze ring), curb/cup/crowd cards, forecast timeline, eye held still |
 | S11 | ✅ done, approved by Sonal (Dec 2026). 1950s lab, contact-lens projector locks THE PICTURE on the retina and it fades; retina cells report only change; her street fades and the eye's tremble refreshes it |
-| S12 | 🟡 draft 1 rendered (1080p, `out/cloud/blind-40-minutes-S12-draft1.mp4`), waiting for Sonal. Her street (blindness not a flaw), price tag on her eye, gaze ring keeps the world alive, brain patches the seams, the math (40 min × 365 × 80 = 2+ years) on a lifetime bar with four ages of her, dive into the 2-year block of darkness, memory strip, "never noticed" on her bed, her world in a frame with LIVE struck out |
+| S12 | 🟡 draft 2 rendered (1080p, `out/cloud/blind-40-minutes-S12-draft2.mp4`), waiting for Sonal. Her street (blindness not a flaw), price tag on her eye, gaze ring keeps the world alive, brain patches the seams, the math (40 min × 365 × 80 = 2+ years) on a lifetime bar with four ages of her, dive into the 2-year block of darkness, memory strip, "never noticed" on her bed, her world in a frame with LIVE struck out |
 | S13 | ⚠️ the file in `plans/` is an OLD draft (a rejected "TV control room" metaphor + old dark style). **Rewrite the plan of the scene first** (step 0 below), then build |
 
 ## Hard decisions agreed with Sonal (do not change)
