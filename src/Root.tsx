@@ -9,6 +9,7 @@ import { StyleMatch } from "./showcase/StyleMatch";
 import { MotionDemo } from "./showcase/MotionDemo";
 import { RefChair, RefCity, RefRain, RefVillage } from "./showcase/RefMatch";
 import { Showreel, SHOWREEL_FRAMES } from "./showcase/Showreel";
+import { ThumbBlind40 } from "./showcase/Thumbnails";
 
 /**
  * Composition ids:
@@ -32,6 +33,9 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="Kit-Ref5" component={RefChair} durationInFrames={120} fps={FPS} width={W} height={H} />
       <Composition id="Kit-Showreel" component={Showreel} durationInFrames={SHOWREEL_FRAMES} fps={FPS} width={W} height={H} />
       <Composition id="Kit-Characters" component={CharacterSheet} durationInFrames={600} fps={FPS} width={W} height={H} />
+    </Folder>
+    <Folder name="Thumbnails">
+      <Composition id="blind-40-minutes-THUMB" component={ThumbBlind40} durationInFrames={60} fps={FPS} width={W} height={H} />
     </Folder>
     {VIDEOS.map((v) => (
       <Folder key={v.slug} name={v.slug}>
