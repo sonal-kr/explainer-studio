@@ -16,8 +16,9 @@ Topic: medicine (human vision / perception) · Length 9:28 · 13 scenes (`scenes
 | S07 | ✅ done, approved by Sonal (Dec 2026). Eye cut-away, blind wedges, head vanishes, King Charles II, test card lead-in |
 | S08 | ✅ done, approved by Sonal (Dec 2026). Real test card, clone-stamp fill, colour cells, grey edges painted back, patched street (`Patch` now in `parts.tsx`) |
 | S09 | ✅ done, approved by Sonal (Dec 2026). Snapshot collage, eye → brain delay, 0.1 s stopwatch, car vs ghost, cricket stadium (`Stadium`/`CRICKET`/`CricketBall`/`Stumps`/`Bat` now in `parts.tsx`) |
-| S10 | 🟡 draft 2 rendered (1080p, `out/cloud/blind-40-minutes-S10-draft2.mp4`), waiting for Sonal. Brain predicts, batters' eyes jump to the bounce spot (cyan gaze ring = where the eyes look, yellow ghost = prediction), curb/cup/crowd cards, forecast timeline, eye held still |
-| S11–S13 | ⚠️ the files in `plans/` are OLD drafts (a rejected "TV control room" metaphor + old dark style). **Rewrite the plan of the scene first** (step 0 below), then build |
+| S10 | ✅ done, approved by Sonal (Dec 2026). Brain predicts, batters' eyes jump to the bounce spot (cyan gaze ring), curb/cup/crowd cards, forecast timeline, eye held still |
+| S11 | 🟡 draft 1 rendered (1080p, `out/cloud/blind-40-minutes-S11-draft1.mp4`), waiting for Sonal. 1950s lab, contact-lens projector locks THE PICTURE on the retina and it fades; retina cells report only change; her street fades and the eye's tremble refreshes it |
+| S12–S13 | ⚠️ the files in `plans/` are OLD drafts (a rejected "TV control room" metaphor + old dark style). **Rewrite the plan of the scene first** (step 0 below), then build |
 
 ## Hard decisions agreed with Sonal (do not change)
 - **Story = the script, literally.** No invented overarching metaphor (no control room, no live-TV setting, no Brain

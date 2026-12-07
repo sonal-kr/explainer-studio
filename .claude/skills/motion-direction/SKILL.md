@@ -182,3 +182,16 @@ Scale pulse on `pop`, colour flash, `<Burst>`, camera punch-in (zoom +0.08 in 10
 - Side-by-side cards for a quick list of examples (curb / cup / crowd, ~1.3 s each): pop all cards in at the
   transition (cascaded) and start each card's action on its cue; popping later cards on their cue left 2/3 of the
   frame empty for over a second.
+
+## Lessons from blind-40-minutes S11 (stills + cloud render, Dec 2026)
+
+- "An image fades away": don't lower each part's opacity (a fading red house over green hills turns muddy brown).
+  Draw the part, then its silhouette in the flat "nothing" colour on top with opacity = fade (`Picture` in
+  `blind-40-minutes/scenes/S11.tsx`). Parts become pale shapes one by one, then merge when the background goes.
+- A world that fades "patch by patch" (CSS `mask-image` union of radial gradients over a flat colour veil): keep each
+  patch ≤ ~480 px on a grid (~480 px apart) and stagger starts ~9 frames. Patches of 760 px blanked the whole street
+  ~1 s before the narrator said "to nothing".
+- A seismograph-style tremor trace: sample the tremble function at ~0.12 frame per point (stretched time); 1 point per
+  frame of a 4 Hz+ wiggle draws a solid scribble.
+- A cut-away eye's optic nerve must be a tapered pink cord running off-frame: a round-capped straight orange stroke
+  made the whole eye read as a magnifying glass.
