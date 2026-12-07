@@ -215,12 +215,12 @@ const ShotD: React.FC<{ c: Cues }> = ({ c }) => {
         <Svg>
           {[0, 1, 2].map((i) => {
             const gx = left + (i + 1) * CARD.w + i * gap;
-            return gap > 1 ? <rect key={i} x={gx} y={CARD.y + 20} width={gap} height={CARD.h - 40} rx={Math.min(16, gap / 2)} fill={NB.night} opacity={popIn(frame, fps, cascade(i, T.CD + 14, 4)).opacity} /> : null;
+            return gap > 1 ? <rect key={i} x={gx} y={CARD.y + 20} width={gap} height={CARD.h - 40} rx={Math.min(16, gap / 2)} fill={NB.night} opacity={popIn(frame, fps, cascade(i, T.CD - 20, 4)).opacity} /> : null;
           })}
         </Svg>
         {/* the 4 snapshot cards (crops of one street) */}
         {[0, 1, 2, 3].map((i) => {
-          const p = popIn(frame, fps, cascade(i, T.CD + 2, 4));
+          const p = popIn(frame, fps, cascade(i, T.CD - 30, 4));
           const x = left + i * (CARD.w + gap);
           return (
             <div key={i} style={{ position: "absolute", left: x - border, top: CARD.y - border, width: CARD.w + border * 2, height: CARD.h + border * 2, borderRadius: 18 + border, background: NB.cream.light, transform: `scale(${p.scale})`, opacity: p.opacity, overflow: "hidden" }}>
@@ -303,7 +303,7 @@ const ShotMath: React.FC<{ c: Cues }> = ({ c }) => {
   const exitE = c.lifetime - 34;
   const ex = glide(frame, fps, exitE, 0, -2100, 0.06);
   // F: the lifetime bar
-  const barT = spring({ frame: frame - (c.lifetime - 22), fps, config: SPRINGS.slide });
+  const barT = spring({ frame: frame - (exitE + 4), fps, config: SPRINGS.slide });
   // G: the block
   const block = spring({ frame: frame - (c.two - 14), fps, config: SPRINGS.pop });
   const num = popIn(frame, fps, c.two - 2);
@@ -345,7 +345,7 @@ const ShotMath: React.FC<{ c: Cues }> = ({ c }) => {
             <rect x={BAR.x0} y={BAR.y + BAR.h * 0.55} width={(BAR.x1 - BAR.x0) * barT} height={BAR.h * 0.45} rx={BAR.h * 0.22} fill={shadeOf(NB.lilac, 0.2)} />
             <path d={`M${BAR.x0 + 24},${BAR.y + 10} L${BAR.x0 + Math.max(24, (BAR.x1 - BAR.x0) * barT - 24)},${BAR.y + 10}`} stroke={alpha(NB.cream.light, 0.8)} strokeWidth={7} strokeLinecap="round" />
             {[0, 20, 40, 60, 80].map((yr, i) => {
-              const p = popIn(frame, fps, cascade(i, c.lifetime - 10, 5));
+              const p = popIn(frame, fps, cascade(i, exitE + 14, 5));
               return (
                 <g key={yr} opacity={p.opacity} transform={`translate(${yearX(yr)} ${BAR.y + BAR.h + 22}) scale(${p.scale})`}>
                   <rect x={-4} y={-18} width={8} height={18} rx={4} fill={NB.violet.base} />
@@ -369,7 +369,7 @@ const ShotMath: React.FC<{ c: Cues }> = ({ c }) => {
           })}
         </Svg>
         {AGES.map((a, i) => (
-          <Person key={i} {...a.props} x={yearX(a.yr)} y={BAR.y + 6} size={a.size} in={cascade(i, c.lifetime - 4, 6)} pose={i === 3 && frame > c.eighty + 10 ? "wave" : "idle"} expression="happy" pupil={[i === 3 ? -0.3 : 0.4, -0.3]} seed={`age${i}`} />
+          <Person key={i} {...a.props} x={yearX(a.yr)} y={BAR.y + 6} size={a.size} in={cascade(i, exitE + 20, 6)} pose={i === 3 && frame > c.eighty + 10 ? "wave" : "idle"} expression="happy" pupil={[i === 3 ? -0.3 : 0.4, -0.3]} seed={`age${i}`} />
         ))}
         {/* the 2-year block */}
         <AbsoluteFill style={{ transform: `scale(${Math.max(0, block)})`, transformOrigin: `${BLOCK.x}px ${BLOCK.y}px` }}>

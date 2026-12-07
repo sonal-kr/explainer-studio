@@ -195,3 +195,13 @@ Scale pulse on `pop`, colour flash, `<Burst>`, camera punch-in (zoom +0.08 in 10
   frame of a 4 Hz+ wiggle draws a solid scribble.
 - A cut-away eye's optic nerve must be a tapered pink cord running off-frame: a round-capped straight orange stroke
   made the whole eye read as a magnifying glass.
+
+## Lessons from blind-40-minutes S12 (cloud render, Dec 2026)
+
+- A hard `Cut` shows the new shot on its very first frame: if its subject pops in (`popIn` from 0) at or after the
+  cut, the shot opens on a bare backdrop for ~0.2 s. Start the pop ~30 frames BEFORE the cut (the shot isn't drawn
+  yet, so the cascade is already finished when it appears). Same as the 30-frame pre-roll rule for transitions.
+- A layout change inside one long shot (clock leaves, lifetime bar arrives): start the incoming element on the SAME
+  frame the outgoing one starts to leave (`exitE + 4`), not on the next cue word; waiting for the cue left an empty
+  mint frame for ~0.5 s.
+- A "price tag" (or any hanging sign with text) must hang at ≤ 25°: at 60° the text read sideways.
