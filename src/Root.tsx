@@ -9,7 +9,7 @@ import { StyleMatch } from "./showcase/StyleMatch";
 import { MotionDemo } from "./showcase/MotionDemo";
 import { RefChair, RefCity, RefRain, RefVillage } from "./showcase/RefMatch";
 import { Showreel, SHOWREEL_FRAMES } from "./showcase/Showreel";
-import { ThumbBlind40 } from "./showcase/Thumbnails";
+import { ThumbBlind40, ThumbBlind40B } from "./showcase/Thumbnails";
 
 /**
  * Composition ids:
@@ -36,6 +36,7 @@ export const RemotionRoot: React.FC = () => (
     </Folder>
     <Folder name="Thumbnails">
       <Composition id="blind-40-minutes-THUMB" component={ThumbBlind40} durationInFrames={60} fps={FPS} width={W} height={H} />
+      <Composition id="blind-40-minutes-THUMB-B" component={ThumbBlind40B} durationInFrames={60} fps={FPS} width={W} height={H} />
     </Folder>
     {VIDEOS.map((v) => (
       <Folder key={v.slug} name={v.slug}>

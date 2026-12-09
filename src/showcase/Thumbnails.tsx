@@ -37,8 +37,26 @@ const UPPER = `M${IN.join(",")} ${c(UP1)} ${c(UP2)}`;
 const LOWER = `M${OUT.join(",")} ${c(LO1)} ${c(LO2)}`;
 
 const IRIS = { x: 1325, y: 532, r: 262 };
-const SK = { light: mix(NB.yellow.light, NB.orange.light, 0.35), base: NB.orange.base, deep: NB.orange.deep };
-const INKC = NB.violet.deep; // shadow ink on the warm side
+/** Colour grade: the shadow side (behind the headline) + the key-light pool around the eye. The eye itself never changes. */
+type Look = { side: [string, string, string]; pool: { light: string; base: string; deep: string }; ink: string; cheek: string; word: [string, string, string]; forty: string };
+/** A: blue shadow side, warm orange light on the eye. */
+export const LOOK_WARM: Look = {
+  side: [mix(NB.blue.deep, NB.night, 0.6), mix(NB.blue.deep, NB.night, 0.1), NB.blue.base],
+  pool: { light: mix(NB.yellow.light, NB.orange.light, 0.35), base: NB.orange.base, deep: NB.orange.deep },
+  ink: NB.violet.deep,
+  cheek: NB.yellow.base,
+  word: [NB.yellow.light, NB.yellow.base, NB.orange.light],
+  forty: NB.yellow.base,
+};
+/** B: swapped: orange shadow side, cool blue light on the eye. */
+export const LOOK_COOL: Look = {
+  side: [mix(NB.orange.deep, NB.plum.deep, 0.22), mix(NB.orange.base, NB.orange.deep, 0.45), NB.blue.deep],
+  pool: { light: mix(NB.blue.light, NB.cyan.light, 0.35), base: NB.blue.base, deep: NB.blue.deep },
+  ink: NB.night,
+  cheek: NB.cyan.base,
+  word: [NB.cream.light, NB.cream.base, NB.yellow.light],
+  forty: NB.cyan.light,
+};
 const HAIR = { light: "#C25A3A", base: "#8E3214", deep: "#5A1A1A" };
 
 /** Point + outward normal along the upper lid (t 0..1 across both segments). */
@@ -130,7 +148,9 @@ const Iris: React.FC = () => {
 };
 
 /** The whole face close-up (everything that gets sliced by the glitch). */
-const Face: React.FC = () => {
+const Face: React.FC<{ look: Look }> = ({ look }) => {
+  const SK = look.pool;
+  const INKC = look.ink;
   const upLashes = new Array(34).fill(0).map((_, i) => {
     const t = 0.05 + (i / 33) * 0.93;
     const a = upperAt(t);
@@ -153,9 +173,9 @@ const Face: React.FC = () => {
     <g>
       <defs>
         <linearGradient id="skinG" x1="0" y1="0" x2="1920" y2="0" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor={mix(NB.blue.deep, NB.night, 0.6)} />
-          <stop offset="0.35" stopColor={mix(NB.blue.deep, NB.night, 0.1)} />
-          <stop offset="1" stopColor={NB.blue.base} />
+          <stop offset="0" stopColor={look.side[0]} />
+          <stop offset="0.35" stopColor={look.side[1]} />
+          <stop offset="1" stopColor={look.side[2]} />
         </linearGradient>
         {/* warm key light: a soft pool around the eye, falling off into the blue */}
         <radialGradient id="warmG" cx="1450" cy="540" r="920" gradientUnits="userSpaceOnUse" gradientTransform="translate(1450 540) scale(1 0.85) translate(-1450 -540)">
@@ -170,8 +190,8 @@ const Face: React.FC = () => {
           <stop offset="1" stopColor={alpha(SK.light, 0)} />
         </radialGradient>
         <radialGradient id="cheekG" cx="1460" cy="1000" r="520" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor={alpha(NB.yellow.base, 0.4)} />
-          <stop offset="1" stopColor={alpha(NB.yellow.base, 0)} />
+          <stop offset="0" stopColor={alpha(look.cheek, 0.4)} />
+          <stop offset="1" stopColor={alpha(look.cheek, 0)} />
         </radialGradient>
         <radialGradient id="socketG" cx="1320" cy="520" r="720" gradientUnits="userSpaceOnUse">
           <stop offset="0.55" stopColor={alpha(mix(SK.deep, INKC, 0.3), 0.3)} />
@@ -319,38 +339,37 @@ const Glitch: React.FC = () => {
   );
 };
 
-/** Poster lockup: three lines set to the same width, BLIND carries the eye's RGB split. */
-const LOCK = { x: 82, w: 640 };
-const Headline: React.FC = () => {
-  const t = (y: number, size: number, text: string, fill: string, dx = 0, extra: React.SVGProps<SVGTextElement> = {}) => (
-    <text x={LOCK.x + dx} y={y} fontFamily={mont.fontFamily} fontWeight={900} fontSize={size} textLength={LOCK.w} lengthAdjust="spacing" fill={fill} {...extra}>
-      {text}
+/** Poster lockup: lines set to the same width; BLIND carries the eye's RGB split, 40 is the hook. */
+const LOCK = { x: 82, w: 670 };
+const Headline: React.FC<{ look: Look }> = ({ look }) => {
+  const t = (y: number, size: number, fill: string, dx: number, children: React.ReactNode) => (
+    <text x={LOCK.x + dx} y={y} fontFamily={mont.fontFamily} fontWeight={900} fontSize={size} textLength={LOCK.w} lengthAdjust="spacing" fill={fill}>
+      {children}
     </text>
   );
   return (
     <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0, overflow: "visible", filter: `drop-shadow(0 14px 26px ${alpha(NB.night, 0.6)})` }}>
       <defs>
-        <linearGradient id="blindG" x1="0" y1="490" x2="0" y2="640" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor={NB.yellow.light} />
-          <stop offset="0.55" stopColor={NB.yellow.base} />
-          <stop offset="1" stopColor={NB.orange.light} />
+        <linearGradient id="blindG" x1="0" y1="420" x2="0" y2="570" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor={look.word[0]} />
+          <stop offset="0.55" stopColor={look.word[1]} />
+          <stop offset="1" stopColor={look.word[2]} />
         </linearGradient>
       </defs>
-      {t(468, 160, "YOU'RE", NB.cream.light)}
-      {t(634, 196, "BLIND", NB.cyan.base, -8)}
-      {t(634, 196, "BLIND", NB.magenta.base, 8)}
-      {t(634, 196, "BLIND", "url(#blindG)")}
-      {t(718, 94, "RIGHT NOW", NB.cream.light)}
+      {t(566, 206, NB.cyan.base, -8, "BLIND")}
+      {t(566, 206, NB.magenta.base, 8, "BLIND")}
+      {t(566, 206, "url(#blindG)", 0, "BLIND")}
+      {t(664, 92, NB.cream.light, 0, <>FOR <tspan fill={look.forty}>40</tspan> MINS</>)}
     </svg>
   );
 };
 
-export const ThumbBlind40: React.FC = () => (
+const Thumb: React.FC<{ look: Look }> = ({ look }) => (
   <AbsoluteFill style={{ background: NB.night }}>
     <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0 }}>
       <defs>
         <g id="face">
-          <Face />
+          <Face look={look} />
         </g>
       </defs>
       <use href="#face" />
@@ -358,7 +377,10 @@ export const ThumbBlind40: React.FC = () => (
     </svg>
     {/* cinematic vignette */}
     <AbsoluteFill style={{ background: `radial-gradient(ellipse 75% 85% at 62% 50%, ${alpha(NB.night, 0)} 55%, ${alpha(NB.night, 0.55)} 100%)` }} />
-    <Headline />
+    <Headline look={look} />
     <Grain opacity={0.08} />
   </AbsoluteFill>
 );
+
+export const ThumbBlind40: React.FC = () => <Thumb look={LOOK_WARM} />;
+export const ThumbBlind40B: React.FC = () => <Thumb look={LOOK_COOL} />;
