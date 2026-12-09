@@ -37,7 +37,8 @@ const UPPER = `M${IN.join(",")} ${c(UP1)} ${c(UP2)}`;
 const LOWER = `M${OUT.join(",")} ${c(LO1)} ${c(LO2)}`;
 
 const IRIS = { x: 1325, y: 532, r: 262 };
-const SK = NB.skinPeach;
+const SK = { light: mix(NB.yellow.light, NB.orange.light, 0.35), base: NB.orange.base, deep: NB.orange.deep };
+const INKC = NB.violet.deep; // shadow ink on the warm side
 const HAIR = { light: "#C25A3A", base: "#8E3214", deep: "#5A1A1A" };
 
 /** Point + outward normal along the upper lid (t 0..1 across both segments). */
@@ -152,23 +153,29 @@ const Face: React.FC = () => {
     <g>
       <defs>
         <linearGradient id="skinG" x1="0" y1="0" x2="1920" y2="0" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor={mix(SK.deep, NB.plum.deep, 0.78)} />
-          <stop offset="0.3" stopColor={mix(SK.deep, NB.plum.deep, 0.42)} />
-          <stop offset="0.55" stopColor={SK.deep} />
-          <stop offset="0.8" stopColor={SK.base} />
-          <stop offset="1" stopColor={mix(SK.base, SK.light, 0.6)} />
+          <stop offset="0" stopColor={mix(NB.blue.deep, NB.night, 0.6)} />
+          <stop offset="0.35" stopColor={mix(NB.blue.deep, NB.night, 0.1)} />
+          <stop offset="1" stopColor={NB.blue.base} />
         </linearGradient>
+        {/* warm key light: a soft pool around the eye, falling off into the blue */}
+        <radialGradient id="warmG" cx="1450" cy="540" r="920" gradientUnits="userSpaceOnUse" gradientTransform="translate(1450 540) scale(1 0.85) translate(-1450 -540)">
+          <stop offset="0" stopColor={mix(SK.base, SK.light, 0.5)} />
+          <stop offset="0.42" stopColor={SK.base} />
+          <stop offset="0.62" stopColor={SK.deep} />
+          <stop offset="0.8" stopColor={alpha(SK.deep, 0.55)} />
+          <stop offset="1" stopColor={alpha(SK.deep, 0)} />
+        </radialGradient>
         <radialGradient id="litG" cx="1500" cy="60" r="650" gradientUnits="userSpaceOnUse">
           <stop offset="0" stopColor={alpha(SK.light, 0.75)} />
           <stop offset="1" stopColor={alpha(SK.light, 0)} />
         </radialGradient>
         <radialGradient id="cheekG" cx="1460" cy="1000" r="520" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor={alpha(NB.pink.base, 0.55)} />
-          <stop offset="1" stopColor={alpha(NB.pink.base, 0)} />
+          <stop offset="0" stopColor={alpha(NB.yellow.base, 0.4)} />
+          <stop offset="1" stopColor={alpha(NB.yellow.base, 0)} />
         </radialGradient>
         <radialGradient id="socketG" cx="1320" cy="520" r="720" gradientUnits="userSpaceOnUse">
-          <stop offset="0.55" stopColor={alpha(NB.plum.deep, 0.28)} />
-          <stop offset="1" stopColor={alpha(NB.plum.deep, 0)} />
+          <stop offset="0.55" stopColor={alpha(mix(SK.deep, INKC, 0.3), 0.3)} />
+          <stop offset="1" stopColor={alpha(mix(SK.deep, INKC, 0.3), 0)} />
         </radialGradient>
         <radialGradient id="scleraG" cx={IRIS.x + 60} cy={IRIS.y - 40} r="640" gradientUnits="userSpaceOnUse">
           <stop offset="0.35" stopColor={NB.cream.light} />
@@ -180,8 +187,9 @@ const Face: React.FC = () => {
         </clipPath>
       </defs>
 
-      {/* skin, lit from the upper right, falling into plum shadow on the left */}
+      {/* skin, lit from the upper right, falling into blue shadow on the left */}
       <rect x={0} y={0} width={1920} height={1080} fill="url(#skinG)" />
+      <rect x={0} y={0} width={1920} height={1080} fill="url(#warmG)" />
       <rect x={0} y={0} width={1920} height={1080} fill="url(#litG)" />
       <rect x={0} y={0} width={1920} height={1080} fill="url(#cheekG)" />
       <rect x={0} y={0} width={1920} height={1080} fill="url(#socketG)" />
@@ -195,13 +203,13 @@ const Face: React.FC = () => {
       })}
 
       {/* lid fold + under-eye crease */}
-      <path d="M800,530 C940,260 1250,150 1455,156 C1665,162 1845,272 1935,420" stroke={alpha(mix(SK.deep, NB.plum.deep, 0.35), 0.85)} strokeWidth={16} strokeLinecap="round" fill="none" />
+      <path d="M800,530 C940,260 1250,150 1455,156 C1665,162 1845,272 1935,420" stroke={alpha(mix(SK.deep, INKC, 0.35), 0.85)} strokeWidth={16} strokeLinecap="round" fill="none" />
       <path d="M830,520 C960,290 1250,190 1450,196 C1640,202 1810,290 1900,420" stroke={alpha(SK.light, 0.35)} strokeWidth={22} strokeLinecap="round" fill="none" />
-      <path d="M870,770 C1090,905 1570,910 1840,728" stroke={alpha(mix(SK.deep, NB.plum.deep, 0.3), 0.55)} strokeWidth={12} strokeLinecap="round" fill="none" />
+      <path d="M870,770 C1090,905 1570,910 1840,728" stroke={alpha(mix(SK.deep, INKC, 0.3), 0.55)} strokeWidth={12} strokeLinecap="round" fill="none" />
       <path d="M960,830 C1160,925 1520,925 1740,800" stroke={alpha(SK.light, 0.4)} strokeWidth={18} strokeLinecap="round" fill="none" />
 
       {freckles.map((f, i) => (
-        <circle key={i} cx={f.x} cy={f.y} r={f.r} fill={alpha(mix(SK.deep, NB.plum.base, 0.25), f.o)} />
+        <circle key={i} cx={f.x} cy={f.y} r={f.r} fill={alpha(mix(SK.deep, INKC, 0.3), f.o)} />
       ))}
 
       {/* the eye */}
@@ -229,7 +237,7 @@ const Face: React.FC = () => {
       {upLashes.map((d, i) => (
         <path key={i} d={d} fill={mix(HAIR.deep, NB.plum.deep, 0.5)} />
       ))}
-      <path d={LOWER} stroke={alpha(mix(SK.deep, NB.plum.deep, 0.4), 0.7)} strokeWidth={8} fill="none" transform="translate(0 6)" />
+      <path d={LOWER} stroke={alpha(mix(SK.deep, INKC, 0.4), 0.7)} strokeWidth={8} fill="none" transform="translate(0 6)" />
       {loLashes.map((d, i) => (
         <path key={i} d={d} fill={alpha(mix(HAIR.deep, NB.plum.deep, 0.5), 0.85)} />
       ))}
