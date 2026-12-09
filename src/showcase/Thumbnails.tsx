@@ -255,7 +255,7 @@ const Glitch: React.FC = () => {
     o: 0.35 + rnd(`go${i}`) * 0.55,
   }));
   const shards = new Array(14).fill(0).map((_, i) => ({
-    x: 700 + rnd(`sx${i}`) * 90 - i * 6,
+    x: 772 + rnd(`sx${i}`) * 50 - i * 2,
     y: DEAD.y - 40 + rnd(`sy${i}`) * (DEAD.h + 80),
     s: 8 + rnd(`ss${i}`) * 20,
     c: [NB.cyan.base, NB.magenta.light, NB.cream.base][i % 3],
@@ -311,28 +311,29 @@ const Glitch: React.FC = () => {
   );
 };
 
+/** Poster lockup: three lines set to the same width, BLIND carries the eye's RGB split. */
+const LOCK = { x: 82, w: 640 };
 const Headline: React.FC = () => {
-  const blind: React.CSSProperties = {
-    fontSize: 214,
-    fontWeight: 900,
-    letterSpacing: -6,
-    lineHeight: 0.86,
-    position: "relative",
-  };
+  const t = (y: number, size: number, text: string, fill: string, dx = 0, extra: React.SVGProps<SVGTextElement> = {}) => (
+    <text x={LOCK.x + dx} y={y} fontFamily={mont.fontFamily} fontWeight={900} fontSize={size} textLength={LOCK.w} lengthAdjust="spacing" fill={fill} {...extra}>
+      {text}
+    </text>
+  );
   return (
-    <div style={{ position: "absolute", left: 76, top: 258, fontFamily: mont.fontFamily, color: NB.cream.light }}>
-      <div style={{ fontSize: 96, fontWeight: 800, letterSpacing: -2, lineHeight: 1, textShadow: `0 8px 24px ${alpha(NB.night, 0.45)}` }}>YOU'RE</div>
-      <div style={{ position: "relative", marginTop: 6 }}>
-        {/* RGB ghosts */}
-        <div style={{ ...blind, position: "absolute", left: -8, top: 0, color: NB.cyan.base }}>BLIND</div>
-        <div style={{ ...blind, position: "absolute", left: 8, top: 0, color: NB.magenta.base }}>BLIND</div>
-        <div style={{ ...blind, color: NB.yellow.base, background: `linear-gradient(180deg, ${NB.yellow.light} 10%, ${NB.yellow.base} 55%, ${NB.orange.light} 100%)`, WebkitBackgroundClip: "text", backgroundClip: "text", WebkitTextFillColor: "transparent", filter: `drop-shadow(0 14px 22px ${alpha(NB.night, 0.55)})` }}>BLIND</div>
-      </div>
-      <div style={{ display: "flex", alignItems: "center", gap: 20, marginTop: 34, padding: "14px 30px 16px 24px", borderRadius: 999, background: alpha(NB.night, 0.6), width: "fit-content" }}>
-        <div style={{ width: 30, height: 30, borderRadius: 30, background: NB.red.base, boxShadow: `0 0 0 9px ${alpha(NB.red.base, 0.3)}, 0 0 26px ${NB.red.light}` }} />
-        <div style={{ fontSize: 62, fontWeight: 900, letterSpacing: 1, lineHeight: 1 }}>RIGHT NOW</div>
-      </div>
-    </div>
+    <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0, overflow: "visible", filter: `drop-shadow(0 14px 26px ${alpha(NB.night, 0.6)})` }}>
+      <defs>
+        <linearGradient id="blindG" x1="0" y1="490" x2="0" y2="640" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor={NB.yellow.light} />
+          <stop offset="0.55" stopColor={NB.yellow.base} />
+          <stop offset="1" stopColor={NB.orange.light} />
+        </linearGradient>
+      </defs>
+      {t(468, 160, "YOU'RE", NB.cream.light)}
+      {t(634, 196, "BLIND", NB.cyan.base, -8)}
+      {t(634, 196, "BLIND", NB.magenta.base, 8)}
+      {t(634, 196, "BLIND", "url(#blindG)")}
+      {t(718, 94, "RIGHT NOW", NB.cream.light)}
+    </svg>
   );
 };
 
