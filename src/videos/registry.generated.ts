@@ -14,13 +14,14 @@ import blind_40_minutes_S10 from "./blind-40-minutes/scenes/S10";
 import blind_40_minutes_S11 from "./blind-40-minutes/scenes/S11";
 import blind_40_minutes_S12 from "./blind-40-minutes/scenes/S12";
 import blind_40_minutes_S13 from "./blind-40-minutes/scenes/S13";
+import sound_blind_40_minutes from "./blind-40-minutes/sound.json";
 import data_demo from "./demo/scenes.json";
 import demo_S01 from "./demo/scenes/S01";
 import data_style_draft from "./style-draft/scenes.json";
 import style_draft_S01 from "./style-draft/scenes/S01";
 
 export const VIDEOS: VideoDef[] = [
-  { slug: "blind-40-minutes", data: data_blind_40_minutes as unknown as VideoDef["data"], scenes: { 1: blind_40_minutes_S01, 2: blind_40_minutes_S02, 3: blind_40_minutes_S03, 4: blind_40_minutes_S04, 5: blind_40_minutes_S05, 6: blind_40_minutes_S06, 7: blind_40_minutes_S07, 8: blind_40_minutes_S08, 9: blind_40_minutes_S09, 10: blind_40_minutes_S10, 11: blind_40_minutes_S11, 12: blind_40_minutes_S12, 13: blind_40_minutes_S13 } },
+  { slug: "blind-40-minutes", data: data_blind_40_minutes as unknown as VideoDef["data"], scenes: { 1: blind_40_minutes_S01, 2: blind_40_minutes_S02, 3: blind_40_minutes_S03, 4: blind_40_minutes_S04, 5: blind_40_minutes_S05, 6: blind_40_minutes_S06, 7: blind_40_minutes_S07, 8: blind_40_minutes_S08, 9: blind_40_minutes_S09, 10: blind_40_minutes_S10, 11: blind_40_minutes_S11, 12: blind_40_minutes_S12, 13: blind_40_minutes_S13 }, sound: sound_blind_40_minutes },
   { slug: "demo", data: data_demo as unknown as VideoDef["data"], scenes: { 1: demo_S01 } },
   { slug: "style-draft", data: data_style_draft as unknown as VideoDef["data"], scenes: { 1: style_draft_S01 } },
 ];

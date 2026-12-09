@@ -13,6 +13,7 @@ import React from "react";
 import { interpolate, useCurrentFrame, useVideoConfig, spring } from "remotion";
 import { alpha, C, FONT, HueName, SPRINGS } from "../theme";
 import { rnd, rndRange } from "../motion";
+import { CountTicks, Sfx } from "../sound";
 
 export const Label: React.FC<{ text: string; hue?: HueName; in?: number; out?: number; size?: number; solid?: boolean }> = ({
   text,
@@ -29,6 +30,8 @@ export const Label: React.FC<{ text: string; hue?: HueName; in?: number; out?: n
   const v = a * (1 - b);
   const t = C[hue];
   return (
+    <>
+    {inAt > 0 && <Sfx at={inAt} name="pop" dedupe />}
     <div
       style={{
         transform: `scale(${Math.max(0, v)}) translateY(${(1 - v) * 20}px)`,
@@ -48,6 +51,7 @@ export const Label: React.FC<{ text: string; hue?: HueName; in?: number; out?: n
     >
       {text}
     </div>
+    </>
   );
 };
 
@@ -73,6 +77,9 @@ export const BigNumber: React.FC<{
   const val = from + (to - from) * eased;
   const c = C[hue];
   return (
+    <>
+    {start > 0 && <Sfx at={start} name="pop" dedupe />}
+    {start > 0 && from !== to && <CountTicks start={start + 4} end={end} />}
     <div
       style={{
         fontFamily: FONT.display,
@@ -89,6 +96,7 @@ export const BigNumber: React.FC<{
       {fmt(val, decimals)}
       {suffix}
     </div>
+    </>
   );
 };
 

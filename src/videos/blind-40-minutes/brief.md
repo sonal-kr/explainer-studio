@@ -21,6 +21,12 @@ Topic: medicine (human vision / perception) · Length 9:28 · 13 scenes (`scenes
 | S12 | ✅ done, approved by Sonal (Dec 2026). Her street (blindness not a flaw), price tag on her eye, gaze ring keeps the world alive, brain patches the seams, the math (40 min × 365 × 80 = 2+ years) on a lifetime bar with four ages of her, dive into the 2-year block of darkness, memory strip, "never noticed" on her bed, her world in a frame with LIVE struck out |
 | S13 | ✅ done, approved by Sonal (Dec 2026). S12's screen frame glides into 6 brain-job cards, finished picture, "never directly", life strip with GUESS stamps, dusk street "beautiful guess", back at the mirror, violet iris closes on her reflected face |
 
+## Sound (added Dec 2026, Sonal's choices)
+Music: calm curious ambient, quiet bed (~24 dB under the voice, a little lower while anyone speaks) —
+"Ambient Zone" by Art Flower (FMA, CC0), track 0:00–7:46 then crossfade (7:46) into 0:48 onward; built by
+`npm run music -- blind-40-minutes` from `sound.json`. SFX: medium (auto pops/whooshes + clock ticks in S05/S06,
+catch + stumps S09, bat hit S10, GUESS stamps S13). Visuals unchanged.
+
 ## Hard decisions agreed with Sonal (do not change)
 - **Story = the script, literally.** No invented overarching metaphor (no control room, no live-TV setting, no Brain
   character with props). Only the comparisons the narrator actually speaks get drawn, and only for their own line

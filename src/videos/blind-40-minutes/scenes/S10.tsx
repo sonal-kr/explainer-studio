@@ -9,6 +9,7 @@
  *
  * Visual language: cyan gaze ring (+ dashed line from the eye) = where the eyes look; yellow dashed ghost = prediction.
  */
+import { Sfx } from "../../../kit/sound";
 import React from "react";
 import { AbsoluteFill, Easing, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { alpha, mix, NB, SPRINGS, shadeOf } from "../../../kit/theme";
@@ -422,6 +423,7 @@ const ShotF: React.FC<{ c: Cues }> = ({ c }) => {
   const ringO = after > 0 ? Math.max(0, 1 - after / 14) : 1;
   return (
     <AbsoluteFill style={{ overflow: "hidden" }}>
+      <Sfx at={HIT} name="impact" variant={2} gain={0.5} />
       <Cam cx={1330} cy={690} z={z}>
         <Stadium cheer={cheer}>
           <BothStumps />

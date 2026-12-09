@@ -11,6 +11,7 @@ import { SceneData, SceneProvider, VideoData } from "./sync";
 import { Grain, Backdrop } from "./atmosphere";
 import { C, FONT, SPRINGS, alpha } from "./theme";
 import { VIDEOS } from "../videos/registry.generated";
+import { Sfx, SoundProvider } from "./sound";
 
 const getVideo = (slug: string) => {
   const v = VIDEOS.find((x) => x.slug === slug);
@@ -21,7 +22,8 @@ const getVideo = (slug: string) => {
 export type Enter = "cut" | "fade" | "zoom" | "iris" | "slide";
 export type SceneComponent = React.FC & { enter?: Enter };
 export type SceneModule = SceneComponent;
-export type VideoDef = { slug: string; data: VideoData; scenes: Record<number, SceneComponent> };
+export type SoundConfig = { sfx?: boolean; music?: { out: string } };
+export type VideoDef = { slug: string; data: VideoData; scenes: Record<number, SceneComponent>; sound?: SoundConfig };
 
 const Entrance: React.FC<{ enter: Enter; children: React.ReactNode }> = ({ enter, children }) => {
   const frame = useCurrentFrame();
@@ -63,14 +65,23 @@ const Entrance: React.FC<{ enter: Enter; children: React.ReactNode }> = ({ enter
   );
 };
 
-export const SceneShell: React.FC<{ scene: SceneData; enter?: Enter; children: React.ReactNode }> = ({ scene, enter = "cut", children }) => (
+export const SceneShell: React.FC<{ scene: SceneData; enter?: Enter; sfx?: boolean; children: React.ReactNode }> = ({ scene, enter = "cut", sfx = false, children }) => (
   <SceneProvider scene={scene}>
-    <AbsoluteFill style={{ background: C.ink, overflow: "hidden" }}>
-      <Entrance enter={enter}>{children}</Entrance>
-      <Grain />
-    </AbsoluteFill>
+    <SoundProvider sfx={sfx} scene={scene.name}>
+      <AbsoluteFill style={{ background: C.ink, overflow: "hidden" }}>
+        <Entrance enter={enter}>{children}</Entrance>
+        <Grain />
+      </AbsoluteFill>
+      {enter !== "cut" && <Sfx at={0} name="whoosh" variant={1} />}
+    </SoundProvider>
   </SceneProvider>
 );
+
+/** Background music bed (built by `npm run music -- <slug>`), already levelled and ducked under the voice. */
+const Music: React.FC<{ video: VideoDef; scene?: SceneData }> = ({ video, scene }) =>
+  video.sound?.music ? (
+    <Html5Audio src={staticFile(video.sound.music.out)} trimBefore={scene?.startFrame} trimAfter={scene?.endFrame} />
+  ) : null;
 
 /** Shown for scenes that have no animation file yet, so the FULL video always renders end to end. */
 export const Placeholder: React.FC = () => {
@@ -99,10 +110,11 @@ export const SceneComposition: React.FC<{ slug: string; id: number }> = ({ slug,
   const Comp = sceneComp(video, s) as SceneComponent;
   return (
     <AbsoluteFill>
-      <SceneShell scene={s} enter={Comp.enter ?? "cut"}>
+      <SceneShell scene={s} enter={Comp.enter ?? "cut"} sfx={!!video.sound?.sfx}>
         <Comp />
       </SceneShell>
       {video.data.audio && <Html5Audio src={staticFile(video.data.audio)} trimBefore={s.startFrame} trimAfter={s.endFrame} />}
+      <Music video={video} scene={s} />
     </AbsoluteFill>
   );
 };
@@ -117,7 +129,7 @@ export const FullComposition: React.FC<{ slug: string }> = ({ slug }) => {
         const Comp = sceneComp(video, s) as SceneComponent;
         return (
           <Series.Sequence key={s.id} durationInFrames={s.durationInFrames} name={s.name}>
-            <SceneShell scene={s} enter={Comp.enter ?? "cut"}>
+            <SceneShell scene={s} enter={Comp.enter ?? "cut"} sfx={!!video.sound?.sfx}>
               <Comp />
             </SceneShell>
           </Series.Sequence>
@@ -125,6 +137,7 @@ export const FullComposition: React.FC<{ slug: string }> = ({ slug }) => {
       })}
     </Series>
     {video.data.audio && <Html5Audio src={staticFile(video.data.audio)} />}
+    <Music video={video} />
   </AbsoluteFill>
 );
 };

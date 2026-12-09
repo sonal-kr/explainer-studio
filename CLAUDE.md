@@ -70,6 +70,7 @@ scripts/                        split-scenes.mjs, sync.mjs, new-video.mjs, still
 - `npm run sync` — after adding a scene file (registers it)
 - `npm run stills -- <slug>-S07 [--count 8] [--frames 120,900] [--scale 0.25]` — preview frames into `out/stills/`
 - `npm run check` — TypeScript check (run before every push)
+- `npm run music -- <slug>` — build the background-music bed from `src/videos/<slug>/sound.json` (audio only, see `sound-design`)
 - Cloud render: see `coldframe` skill (`npx github:Razee4315/coldframe render <slug>-S07 --chunks 20`)
 
 Composition ids: `<slug>-S01` … one scene with its slice of the voice; `<slug>-FULL` whole video; `Kit-Sheet`,

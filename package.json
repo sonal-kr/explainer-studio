@@ -11,7 +11,8 @@
     "new-video": "node scripts/new-video.mjs",
     "stills": "node scripts/stills.mjs",
     "check": "tsc --noEmit",
-    "sync": "node scripts/sync.mjs"
+    "sync": "node scripts/sync.mjs",
+    "music": "node scripts/build-music.mjs"
   },
   "dependencies": {
     "@remotion/cli": "4.0.548",

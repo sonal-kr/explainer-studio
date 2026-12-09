@@ -14,6 +14,7 @@
 import React from "react";
 import { AbsoluteFill, Easing, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { NB, SPRINGS, W } from "./theme";
+import { Sfx } from "./sound";
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
@@ -26,6 +27,14 @@ export const IrisWipe: React.FC<{ at: number; a: React.ReactNode; b: React.React
   y = 540,
   duration = 18,
 }) => {
+  return (
+    <>
+      {at > 0 && <Sfx at={at + Math.round(duration / 2)} name="whoosh" variant={1} peak dedupe />}
+      <IrisWipeInner at={at} a={a} b={b} color={color} x={x} y={y} duration={duration} />
+    </>
+  );
+};
+const IrisWipeInner: React.FC<{ at: number; a: React.ReactNode; b: React.ReactNode; color: string; x: number; y: number; duration: number }> = ({ at, a, b, color, x, y, duration }) => {
   const frame = useCurrentFrame();
   if (frame < at) return <AbsoluteFill>{a}</AbsoluteFill>;
   const t = interpolate(frame, [at, at + duration], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) });
@@ -43,7 +52,13 @@ export const IrisWipe: React.FC<{ at: number; a: React.ReactNode; b: React.React
   );
 };
 
-export const WhipSlide: React.FC<{ at: number; a: React.ReactNode; b: React.ReactNode; dir?: 1 | -1 }> = ({ at, a, b, dir = 1 }) => {
+export const WhipSlide: React.FC<{ at: number; a: React.ReactNode; b: React.ReactNode; dir?: 1 | -1 }> = ({ at, a, b, dir = 1 }) => (
+  <>
+    {at > 0 && <Sfx at={at + 4} name="whoosh" variant={0} peak dedupe />}
+    <WhipSlideInner at={at} a={a} b={b} dir={dir} />
+  </>
+);
+const WhipSlideInner: React.FC<{ at: number; a: React.ReactNode; b: React.ReactNode; dir: 1 | -1 }> = ({ at, a, b, dir }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   if (frame < at) return <AbsoluteFill>{a}</AbsoluteFill>;
@@ -65,7 +80,13 @@ export const DiveZoom: React.FC<{ at: number; a: React.ReactNode; b: React.React
   y,
   maxScale = 60,
   duration = 20,
-}) => {
+}) => (
+  <>
+    {at > 0 && <Sfx at={at + duration} name="open" variant={0} peak dedupe />}
+    <DiveZoomInner at={at} a={a} b={b} x={x} y={y} maxScale={maxScale} duration={duration} />
+  </>
+);
+const DiveZoomInner: React.FC<{ at: number; a: React.ReactNode; b: React.ReactNode; x: number; y: number; maxScale: number; duration: number }> = ({ at, a, b, x, y, maxScale, duration }) => {
   const frame = useCurrentFrame();
   if (frame >= at + duration) return <AbsoluteFill>{b}</AbsoluteFill>;
   // exponential zoom feels like constant speed into the target; ease-in so it starts gently and rushes at the end

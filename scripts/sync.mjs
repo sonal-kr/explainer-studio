@@ -28,7 +28,13 @@ for (const slug of fs.readdirSync(root).sort()) {
     lines.push(`import ${id}_${f.replace(".tsx", "")} from "./${slug}/scenes/${f.replace(".tsx", "")}";`);
     entries.push(`${n}: ${id}_${f.replace(".tsx", "")}`);
   }
-  defs.push(`  { slug: ${JSON.stringify(slug)}, data: data_${id} as unknown as VideoDef["data"], scenes: { ${entries.join(", ")} } },`);
+  // optional sound.json: music bed + sound effects (see the sound-design skill)
+  let sound = "";
+  if (fs.existsSync(path.join(dir, "sound.json"))) {
+    lines.push(`import sound_${id} from "./${slug}/sound.json";`);
+    sound = `, sound: sound_${id}`;
+  }
+  defs.push(`  { slug: ${JSON.stringify(slug)}, data: data_${id} as unknown as VideoDef["data"], scenes: { ${entries.join(", ")} }${sound} },`);
   console.log(`${slug}: ${files.length} scene file(s)`);
 }
 lines.push("", "export const VIDEOS: VideoDef[] = [", ...defs, "];", "");

@@ -7,6 +7,7 @@
  * beautiful guess → (iris) F bedroom, she walks to the mirror → (cut) G mirror close-up: left eye, right eye →
  * (cut) H at the mirror: thanks, her brain in a bubble, push in, violet iris closes on her reflection.
  */
+import { Sfx } from "../../../kit/sound";
 import React from "react";
 import { AbsoluteFill, Easing, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { alpha, FONT, HueName, mix, NB, SPRINGS, shadeOf } from "../../../kit/theme";
@@ -493,6 +494,7 @@ const ShotLife: React.FC<{ c: Cues }> = ({ c }) => {
               <div style={{ position: "absolute", left: 0, top: 0, width: 1920, height: 1080, transform: `scale(${MEM.w / 1920})`, transformOrigin: "0 0" }}>
                 <MemSet k={k} />
               </div>
+              <Sfx at={c.best - 2 + i * 5} name="impact-soft" variant={i % 2} gain={0.4} />
               {s > 0.001 && (
                 <div style={{ position: "absolute", left: MEM.w - 150, top: MEM.h - 80, transform: `translate(-50%, -50%) rotate(-12deg) scale(${1.9 - 0.9 * s})`, opacity: Math.min(1, s * 3) }}>
                   <div style={{ padding: "8px 26px", borderRadius: 18, border: `8px solid ${NB.yellow.deep}`, background: alpha(NB.yellow.light, 0.9), fontFamily: FONT.display, fontWeight: 700, fontSize: 52, color: NB.orange.deep, letterSpacing: 4, boxShadow: `0 6px 0 ${alpha(NB.plum.deep, 0.25)}` }}>GUESS</div>

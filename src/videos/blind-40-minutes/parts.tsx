@@ -10,6 +10,7 @@ import { LightBlob } from "../../kit/atmosphere";
 import { cascade, microLife, popIn, rndRange, squashStretch, velocity } from "../../kit/motion";
 import LOWRES from "./lowres.json";
 import { Label } from "../../kit/shapes/ui";
+import { Sfx } from "../../kit/sound";
 import { Person } from "../../kit/characters/Person";
 import { FarCity, Fence, GROUND, Hedge, Lamp, Mansion, Tree } from "../../showcase/StyleMatch";
 
@@ -84,9 +85,12 @@ export const BigWord: React.FC<{ text: string; at: number; size?: number; color?
   const { fps } = useVideoConfig();
   const p = popIn(frame, fps, at);
   return (
+    <>
+    {at > 0 && <Sfx at={at} name="impact-soft" dedupe />}
     <div style={{ fontFamily: FONT.display, fontWeight: 700, fontSize: size, color, letterSpacing: 6, transform: `scale(${p.scale})`, opacity: p.opacity, textShadow: `0 ${size * 0.06}px 0 ${shadow}` }}>
       {text}
     </div>
+    </>
   );
 };
 
@@ -583,6 +587,15 @@ export const Hallway: React.FC<{ intro?: number }> = ({ intro = -1 }) => {
     </AbsoluteFill>
   );
 };
+
+/** Clock tick-tock SOUND on the same tick frames as `tickAngle` (draws nothing). */
+export const Ticks: React.FC<{ ticks: number[]; gain?: number }> = ({ ticks, gain = 0.9 }) => (
+  <>
+    {ticks.map((t, i) => (
+      <Sfx key={i} at={t} name="tick" variant={i % 2} gain={gain} dedupe />
+    ))}
+  </>
+);
 
 /** Second-hand angle in degrees: `start` + 6° per tick; every tick lands on the pop spring (small mechanical recoil). */
 export const tickAngle = (ticks: number[], f: number, fps: number, start = 0) => {

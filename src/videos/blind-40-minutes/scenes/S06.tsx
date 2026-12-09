@@ -16,7 +16,7 @@ import { LightBlob } from "../../../kit/atmosphere";
 import { Label } from "../../../kit/shapes/ui";
 import { isSpeaking, useCue, useScene } from "../../../kit/sync";
 import { SceneComponent } from "../../../kit/video";
-import { Cut, eyeAt, GIRL, HALL_CLOCK, Hallway, Person, Push, Tag, tickAngle, useDart, WallClock } from "../parts";
+import { Cut, eyeAt, GIRL, HALL_CLOCK, Hallway, Person, Push, Tag, tickAngle, Ticks, useDart, WallClock } from "../parts";
 
 /* transition frames (scene frames) */
 const T = { AB: 95, BC: 205, CD: 560, D12: 715, D23: 960, DE: 1215, EF: 1460, FG: 1775, GH: 1965, HI: 2160, IJ: 2385 } as const;
@@ -107,6 +107,7 @@ const ShotA: React.FC<{ c: Cues }> = ({ c }) => {
   const z = 2.64 + interpolate(frame, [0, T.AB], [0, 0.06], ease);
   return (
     <AbsoluteFill>
+      <Ticks ticks={A_TICKS} />
       <HallView cx={HALL_CLOCK.x} cy={HALL_CLOCK.y + 40} z={z} sec={sec} ripple={A_TICKS} />
       <TickBars pre={[293, 84, 84]} bounds={[-20, ...A_TICKS]} x0={610} y={960} w={700} id="a" />
       <Tag text="Not the clock" hue="aqua" at={c.notClock} x={1590} y={300} seed={101} size={64} />
@@ -160,6 +161,7 @@ const ShotC: React.FC<{ c: Cues }> = ({ c }) => {
   const upY = frame >= 300 && frame < 345 ? -0.2 : -0.8;
   return (
     <AbsoluteFill style={{ background: `radial-gradient(ellipse at 45% 40%, ${NB.lilac.light} 0%, ${NB.lilac.base} 65%, ${mix(NB.lilac.deep, NB.violet.base, 0.3)} 100%)`, overflow: "hidden" }}>
+      <Ticks ticks={C_TICKS} />
       <AbsoluteFill style={{ transform: `scale(${push * (1 + 0.14 * punch)})`, transformOrigin: `${interpolate(punch, [0, 1], [50, 72])}% ${interpolate(punch, [0, 1], [50, 50])}%` }}>
         <svg width={1920} height={1080} style={{ position: "absolute" }}>
           <ellipse cx={1000} cy={985} rx={820} ry={60} fill={alpha(mix(NB.lilac.deep, NB.plum.base, 0.3), 0.35)} />
@@ -200,6 +202,7 @@ const ShotD1: React.FC<{ c: Cues }> = ({ c }) => {
   const ring = interpolate(frame, [c.land - 4, c.land + 26], [0, 1], clamp);
   return (
     <AbsoluteFill>
+      <Ticks ticks={ticks} />
       <HallView cx={cam.cx} cy={cam.cy} z={cam.z} sec={sec} glow={hang * 0.8} wobble={hang * 1.2 * Math.sin(frame / 2.6)}>
         <Person {...GIRL} x={GX} y={GY} size={540} pose="idle" expression="curious" look={glance ? [0.6, -0.8] : [-0.3, 0]} pupil={glance ? [0.9, -0.9] : [d.g, 0]} eyeSquash={d.squash} hairSwing={glance ? 5 * Math.exp(-(frame - g0) / 12) : 0} seed="girl" />
         <svg width={1920} height={1080} style={{ position: "absolute", overflow: "visible" }}>
@@ -414,6 +417,7 @@ const ShotE: React.FC<{ c: Cues }> = ({ c }) => {
   const d = useDart([[-100, 0.9], [c.allAlong - 40, 0.2], [c.allAlong + 10, 0.9]]);
   return (
     <AbsoluteFill>
+      <Ticks ticks={ticks} />
       <HallView cx={1000} cy={470} z={z} sec={sec} ripple={ticks}>
         <Person {...GIRL} x={GX} y={GY} size={540} pose="idle" expression={frame > c.tells ? "happy" : "curious"} look={[0.6, -0.8 + 0.4 * nod]} pupil={[d.g, -0.9 + 0.5 * nod]} eyeSquash={d.squash} seed="girl" />
         <ThoughtStrip c={c} at={T.DE + 28} />
@@ -439,6 +443,7 @@ const ShotF: React.FC<{ c: Cues }> = ({ c }) => {
   const lookUp = frame >= c.yes + 6 && frame < c.yes + 50;
   return (
     <AbsoluteFill style={{ transform: `scale(${punch})`, overflow: "hidden" }}>
+      <Ticks ticks={ticks} />
       <HallView cx={cam.cx} cy={cam.cy} z={cam.z} sec={sec} ripple={ticks}>
         <Person {...GIRL} x={GX} y={GY} size={540} pose={shrug ? "shrug" : "idle"} expression={frame >= c.yes - 4 ? "uneasy" : frame < c.just ? "surprised" : "curious"} talking={isSpeaking(scene, frame)} look={[0.6 * (1 - turn) + (lookUp ? 0.5 : 0), -0.8 * (1 - turn) + (lookUp ? -0.6 : 0)]} pupil={[0.9 * (1 - turn) + d.g, -0.9 * (1 - turn) + (lookUp ? -0.8 : 0)]} eyeSquash={d.squash} seed="girl" />
       </HallView>
@@ -687,6 +692,7 @@ const ShotJ: React.FC<{ c: Cues }> = ({ c }) => {
   const away = frame >= T.IJ + 70 && frame < T.IJ + 120;
   return (
     <AbsoluteFill>
+      <Ticks ticks={ticks} />
       <HallView cx={960} cy={540} z={z} sec={sec} ripple={ticks}>
         <Person {...GIRL} x={GX} y={GY} size={540} pose="idle" expression="happy" look={away ? [-0.2, 0] : [0.6, -0.8]} pupil={[d.g, away ? 0 : -0.9]} eyeSquash={d.squash} seed="girl" />
         <svg width={1920} height={1080} style={{ position: "absolute", overflow: "visible" }}>

@@ -7,6 +7,7 @@
  * "already happened?" → (whip) K stadium: bowler runs in → (cut) L the ball travels 4 m in 0.1 s → (whip) M the batter
  * swings at where he saw the ball and misses.
  */
+import { Sfx } from "../../../kit/sound";
 import React from "react";
 import { AbsoluteFill, Easing, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { alpha, mix, NB, SPRINGS, shadeOf } from "../../../kit/theme";
@@ -293,6 +294,7 @@ const ShotD: React.FC<{ c: Cues }> = ({ c }) => {
   const cheer = spring({ frame: frame - (catchAt + 4), fps, config: SPRINGS.slide });
   return (
     <AbsoluteFill style={{ overflow: "hidden" }}>
+      <Sfx at={catchAt} name="impact-soft" gain={0.55} />
       <AbsoluteFill style={{ transform: `scale(${z})`, transformOrigin: `${FX}px 620px` }}>
         <Stadium cheer={cheer}>
           <svg width={1920} height={1080} style={{ position: "absolute", overflow: "visible" }}>
@@ -884,6 +886,7 @@ const ShotM: React.FC<{ c: Cues }> = ({ c }) => {
   const trail = interpolate(frame, [c.always - 3, c.always + 3, c.always + 18], [0, 1, 0], clamp);
   return (
     <AbsoluteFill style={{ overflow: "hidden" }}>
+      <Sfx at={hitT} name="impact" variant={2} gain={0.45} />
       <AbsoluteFill style={{ transform: `translate(${960 - cx * z}px, ${540 - cy * z}px) scale(${z})`, transformOrigin: "0 0" }}>
         <Stadium>
           <svg width={1920} height={1080} style={{ position: "absolute", overflow: "visible" }}>

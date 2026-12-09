@@ -16,7 +16,7 @@ import { LightBlob } from "../../../kit/atmosphere";
 import { BigNumber, Label } from "../../../kit/shapes/ui";
 import { isSpeaking, useCue, useScene } from "../../../kit/sync";
 import { SceneComponent } from "../../../kit/video";
-import { Bedroom, BigWord, Cut, eyeAt, GIRL, GROUND, HALL_CLOCK, Hallway, Mirror, Person, Push, StreetSet, Tag, tickAngle, useDart, WallClock } from "../parts";
+import { Bedroom, BigWord, Cut, eyeAt, GIRL, GROUND, HALL_CLOCK, Hallway, Mirror, Person, Push, StreetSet, Tag, tickAngle, Ticks, useDart, WallClock } from "../parts";
 
 /* transition frames (scene frames) */
 const T = { A12: 100, AB: 222, BC: 440, CD: 870, DE: 1115, EF: 1295, F12: 1505, FG: 1640, GH: 1855, HI: 2030, IK: 2445, K12: 2515 } as const;
@@ -640,6 +640,7 @@ const ShotIJ: React.FC<{ c: Cues }> = ({ c }) => {
   const sec = SEC0 + tickAngle(HALL_TICKS, frame, fps);
   return (
     <AbsoluteFill>
+      <Ticks ticks={HALL_TICKS} />
       <HallView cx={cx} cy={cy} z={z} sec={sec} ripple={frame > g0 ? HALL_TICKS : []}>
         <Person {...GIRL} x={gx} y={HALL_CLOCK.y + 690} size={540} pose={walking ? "walk" : "idle"} stride={Math.sin(frame / 9)} lean={walking ? 4 : 0} expression={glance ? "curious" : "happy"} look={glance ? [0.6, -0.8] : [d.g * 0.4, 0]} pupil={glance ? [0.9, -0.9] : [d.g, 0]} eyeSquash={d.squash} hairSwing={walking ? Math.sin((frame - 3) / 9) * 6 : glance ? 4 * Math.exp(-(frame - c.glance) / 12) : 0} seed="girl" />
       </HallView>
@@ -708,6 +709,7 @@ const ShotK2: React.FC<{ c: Cues }> = ({ c }) => {
   }
   return (
     <AbsoluteFill>
+      <Ticks ticks={K_TICKS} />
       <HallView cx={HALL_CLOCK.x} cy={HALL_CLOCK.y + 40} z={z} sec={sec} glow={hang * 0.9} wobble={wobble} ripple={K_TICKS} />
       <svg width={1920} height={1080} style={{ position: "absolute" }}>
         <rect x={BAR_X - 30} y={BAR_Y - 44} width={1920 - 2 * (BAR_X - 30)} height={88} rx={44} fill={alpha(NB.mint.light, 0.55)} />

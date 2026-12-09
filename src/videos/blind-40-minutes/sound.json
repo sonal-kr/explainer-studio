@@ -1,0 +1,18 @@
+{
+  "_about": "Music bed + sound effects for this video. Rebuild the bed with: npm run music -- blind-40-minutes",
+  "sfx": true,
+  "music": {
+    "track": "assets/music/art-flower-ambient-zone.mp3",
+    "out": "music/blind-40-minutes-bed.mp3",
+    "segments": [
+      { "at": 0, "from": 0 },
+      { "at": 466, "from": 48, "xfade": 8 }
+    ],
+    "fadeIn": 1.5,
+    "fadeOut": 6,
+    "gapDb": -37,
+    "speechDb": -40.5,
+    "maxBoostDb": 8,
+    "maxCutDb": 22
+  }
+}
