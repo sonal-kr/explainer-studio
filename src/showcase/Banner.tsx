@@ -325,8 +325,25 @@ export const ChannelBanner: React.FC<{ guides?: boolean }> = ({ guides }) => (
 export const ChannelBannerGuides: React.FC = () => <ChannelBanner guides />;
 
 /* ───────────── channel logo: the drop-world (a drop-shaped planet with a gold ring) ───────────── */
+export type LogoPal = {
+  bg: [string, string, string];
+  halo: string;
+  drop: { lit: string; shadow: string; band: string; bandDark: string };
+  ring: [string, string, string]; // outer edge, body, shine
+  moon: [string, string]; // shadow, body
+  moonGlow: string;
+};
+export const LOGO_PALS: Record<string, LogoPal> = {
+  A: { bg: [NB.violet.base, mix(NB.violet.base, NB.violet.deep, 0.55), mix(NB.blue.deep, NB.dusk, 0.5)], halo: NB.cyan.base, drop: { lit: NB.cyan.base, shadow: NB.blue.base, band: NB.cyan.light, bandDark: NB.blue.deep }, ring: [NB.orange.base, NB.yellow.base, NB.yellow.light], moon: [NB.pink.deep, NB.magenta.light], moonGlow: NB.yellow.light },
+  B: { bg: [NB.blue.base, NB.blue.deep, mix(NB.blue.deep, NB.night, 0.55)], halo: NB.orange.light, drop: { lit: NB.yellow.base, shadow: NB.orange.base, band: NB.yellow.light, bandDark: NB.orange.deep }, ring: [NB.cyan.deep, NB.cyan.base, NB.cyan.light], moon: [NB.magenta.deep, NB.magenta.light], moonGlow: NB.cyan.light },
+  C: { bg: [NB.teal.light, NB.teal.base, NB.teal.deep], halo: NB.pink.light, drop: { lit: NB.pink.base, shadow: NB.magenta.base, band: NB.pink.light, bandDark: NB.magenta.deep }, ring: [NB.orange.base, NB.yellow.base, NB.yellow.light], moon: [NB.cyan.deep, NB.cyan.base], moonGlow: NB.yellow.light },
+  D: { bg: [NB.violet.base, NB.violet.deep, mix(NB.violet.deep, NB.night, 0.5)], halo: NB.grass.light, drop: { lit: NB.grass.light, shadow: NB.grass.base, band: NB.yellow.light, bandDark: NB.grass.deep }, ring: [NB.magenta.deep, NB.magenta.base, NB.magenta.light], moon: [NB.cyan.deep, NB.cyan.base], moonGlow: NB.cyan.light },
+  E: { bg: [NB.yellow.light, NB.yellow.base, NB.orange.base], halo: NB.cream.light, drop: { lit: NB.blue.light, shadow: NB.blue.base, band: NB.cyan.light, bandDark: NB.blue.deep }, ring: [NB.magenta.deep, NB.magenta.base, NB.magenta.light], moon: [NB.violet.deep, NB.violet.light], moonGlow: NB.cream.light },
+  F: { bg: [NB.magenta.base, NB.magenta.deep, mix(NB.plum.deep, NB.night, 0.3)], halo: NB.cyan.light, drop: { lit: NB.cyan.base, shadow: NB.cyan.deep, band: NB.mint.light, bandDark: NB.teal.light }, ring: [NB.orange.base, NB.yellow.base, NB.yellow.light], moon: [NB.grass.deep, NB.grass.light], moonGlow: NB.yellow.light },
+};
+
 /** The mark, drawn in a 800×800 box centred on (400, 400). Reuse anywhere with a transform. */
-export const DropWorld: React.FC<{ id?: string }> = ({ id = "dw" }) => {
+export const DropWorld: React.FC<{ id?: string; pal?: LogoPal }> = ({ id = "dw", pal = LOGO_PALS.A }) => {
   const c = { x: 400, y: 470, r: 205 }; // round bottom of the drop
   const top = 118;
   const DROP = `M400,${top} C458,${top + 105} ${c.x + c.r},${c.y - 150} ${c.x + c.r},${c.y} A${c.r},${c.r} 0 0 1 ${c.x - c.r},${c.y} C${c.x - c.r},${c.y - 150} 342,${top + 105} 400,${top}Z`;
@@ -334,9 +351,9 @@ export const DropWorld: React.FC<{ id?: string }> = ({ id = "dw" }) => {
   const ring = { x: 400, y: 492, rx: 338, ry: 96 };
   const half = (front: boolean) => (
     <g clipPath={`url(#${id}-${front ? "front" : "back"})`} transform={`rotate(${tilt} ${ring.x} ${ring.y})`}>
-      <ellipse cx={ring.x} cy={ring.y} rx={ring.rx} ry={ring.ry} fill="none" stroke={NB.orange.base} strokeWidth={34} />
-      <ellipse cx={ring.x} cy={ring.y - 3} rx={ring.rx} ry={ring.ry} fill="none" stroke={NB.yellow.base} strokeWidth={24} />
-      <ellipse cx={ring.x} cy={ring.y - 5} rx={ring.rx - 6} ry={ring.ry - 4} fill="none" stroke={NB.yellow.light} strokeWidth={6} />
+      <ellipse cx={ring.x} cy={ring.y} rx={ring.rx} ry={ring.ry} fill="none" stroke={pal.ring[0]} strokeWidth={34} />
+      <ellipse cx={ring.x} cy={ring.y - 3} rx={ring.rx} ry={ring.ry} fill="none" stroke={pal.ring[1]} strokeWidth={24} />
+      <ellipse cx={ring.x} cy={ring.y - 5} rx={ring.rx - 6} ry={ring.ry - 4} fill="none" stroke={pal.ring[2]} strokeWidth={6} />
     </g>
   );
   // moon on the front of the ring
@@ -357,21 +374,21 @@ export const DropWorld: React.FC<{ id?: string }> = ({ id = "dw" }) => {
           <rect x={-400} y={ring.y} width={1600} height={800} transform={`rotate(${tilt} ${ring.x} ${ring.y})`} />
         </clipPath>
         <radialGradient id={`${id}-halo`} cx="400" cy="440" r="380" gradientUnits="userSpaceOnUse">
-          <stop offset="0.35" stopColor={alpha(NB.cyan.base, 0.45)} />
-          <stop offset="1" stopColor={alpha(NB.cyan.base, 0)} />
+          <stop offset="0.35" stopColor={alpha(pal.halo, 0.45)} />
+          <stop offset="1" stopColor={alpha(pal.halo, 0)} />
         </radialGradient>
       </defs>
       <circle cx={400} cy={440} r={380} fill={`url(#${id}-halo)`} />
       {half(false)}
       {/* the drop-planet: hue-shifted shadow base, lit body, planet bands, rim light, highlight */}
-      <path d={DROP} fill={NB.blue.base} />
+      <path d={DROP} fill={pal.drop.shadow} />
       <g clipPath={`url(#${id}-drop)`}>
-        <circle cx={150} cy={250} r={458} fill={NB.cyan.base} />
+        <circle cx={150} cy={250} r={458} fill={pal.drop.lit} />
         <g transform={`rotate(${tilt} 400 470)`} opacity={0.9}>
-          <rect x={0} y={318} width={800} height={30} fill={alpha(NB.cyan.light, 0.7)} />
-          <rect x={0} y={372} width={800} height={14} fill={alpha(NB.blue.deep, 0.35)} />
-          <rect x={0} y={556} width={800} height={40} fill={alpha(NB.cyan.light, 0.45)} />
-          <rect x={0} y={616} width={800} height={16} fill={alpha(NB.blue.deep, 0.35)} />
+          <rect x={0} y={318} width={800} height={30} fill={alpha(pal.drop.band, 0.7)} />
+          <rect x={0} y={372} width={800} height={14} fill={alpha(pal.drop.bandDark, 0.35)} />
+          <rect x={0} y={556} width={800} height={40} fill={alpha(pal.drop.band, 0.45)} />
+          <rect x={0} y={616} width={800} height={16} fill={alpha(pal.drop.bandDark, 0.35)} />
         </g>
         {/* shadow cast by the front ring onto the drop */}
         <g transform={`rotate(${tilt} ${ring.x} ${ring.y}) translate(0 26)`} clipPath={`url(#${id}-front)`}>
@@ -382,26 +399,26 @@ export const DropWorld: React.FC<{ id?: string }> = ({ id = "dw" }) => {
       <circle cx={252} cy={top + 352} r={12} fill={NB.cream.light} />
       {half(true)}
       {/* little moon riding the ring */}
-      <circle cx={moon.x} cy={moon.y} r={46} fill={alpha(NB.yellow.light, 0.35)} />
-      <circle cx={moon.x} cy={moon.y} r={27} fill={NB.pink.deep} />
-      <circle cx={moon.x + 4} cy={moon.y - 4} r={23} fill={NB.magenta.light} />
+      <circle cx={moon.x} cy={moon.y} r={46} fill={alpha(pal.moonGlow, 0.35)} />
+      <circle cx={moon.x} cy={moon.y} r={27} fill={pal.moon[0]} />
+      <circle cx={moon.x + 4} cy={moon.y - 4} r={23} fill={pal.moon[1]} />
       <circle cx={moon.x - 4} cy={moon.y - 9} r={7} fill={alpha(NB.cream.light, 0.9)} />
     </svg>
   );
 };
 
 export const AV = 800;
-export const ChannelAvatar: React.FC<{ guides?: boolean }> = ({ guides }) => {
+export const ChannelAvatar: React.FC<{ guides?: boolean; pal?: LogoPal; id?: string }> = ({ guides, pal = LOGO_PALS.A, id = "dw" }) => {
   const cx = AV / 2;
   const stars = new Array(46).fill(0).map((_, i) => ({ x: rnd(`ax${i}`) * AV, y: rnd(`ay${i}`) * AV, r: 1.5 + rnd(`ar${i}`) ** 3 * 4, o: 0.4 + rnd(`ao${i}`) * 0.5 }));
   return (
-    <AbsoluteFill style={{ background: `radial-gradient(circle at 50% 46%, ${NB.violet.base} 0%, ${mix(NB.violet.base, NB.violet.deep, 0.55)} 50%, ${mix(NB.blue.deep, NB.dusk, 0.5)} 100%)`, overflow: "hidden" }}>
+    <AbsoluteFill style={{ background: `radial-gradient(circle at 50% 46%, ${pal.bg[0]} 0%, ${pal.bg[1]} 50%, ${pal.bg[2]} 100%)`, overflow: "hidden" }}>
       <svg width={AV} height={AV} style={{ position: "absolute", left: 0, top: 0 }}>
         {stars.map((s, i) => (
           <circle key={i} cx={s.x} cy={s.y} r={s.r} fill={alpha(i % 6 === 0 ? NB.yellow.light : NB.cream.light, s.o)} />
         ))}
       </svg>
-      <DropWorld />
+      <DropWorld pal={pal} id={id} />
       <Grain opacity={0.05} />
       {guides && (
         <svg width={AV} height={AV} style={{ position: "absolute", left: 0, top: 0 }}>
@@ -412,3 +429,19 @@ export const ChannelAvatar: React.FC<{ guides?: boolean }> = ({ guides }) => {
   );
 };
 export const ChannelAvatarGuides: React.FC = () => <ChannelAvatar guides />;
+
+/** Side-by-side colour options, each cropped to a circle like YouTube shows it. */
+export const LogoOptions: React.FC = () => (
+  <AbsoluteFill style={{ background: NB.cream.base, display: "flex", flexDirection: "row", flexWrap: "wrap", alignContent: "center", justifyContent: "center", gap: "70px 90px", padding: 40 }}>
+    {Object.entries(LOGO_PALS).map(([k, pal]) => (
+      <div key={k} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 18 }}>
+        <div style={{ width: 440, height: 440, borderRadius: "50%", overflow: "hidden", position: "relative" }}>
+          <div style={{ width: 800, height: 800, position: "absolute", left: 0, top: 0, transform: "scale(0.55)", transformOrigin: "0 0" }}>
+            <ChannelAvatar pal={pal} id={`dw${k}`} />
+          </div>
+        </div>
+        <div style={{ fontFamily: FONT.display, fontWeight: 700, fontSize: 56, color: NB.plum.deep }}>{k}</div>
+      </div>
+    ))}
+  </AbsoluteFill>
+);
