@@ -26,6 +26,7 @@ const Sky: React.FC = () => {
     o: 0.35 + rnd(`so${i}`) * 0.6,
   }));
   const sparkles = new Array(6).fill(0).map((_, i) => ({ x: 120 + rnd(`kx${i}`) * (BW - 240), y: 80 + rnd(`ky${i}`) * (BH - 160), s: 10 + rnd(`ks${i}`) * 14 }));
+  const clear = (x: number, y: number) => !(x > 800 && x < 1760 && y > 540 && y < 880); // nothing behind the name
   return (
     <svg width={BW} height={BH} style={{ position: "absolute", left: 0, top: 0 }}>
       <defs>
@@ -47,10 +48,10 @@ const Sky: React.FC = () => {
         </radialGradient>
       </defs>
       <rect width={BW} height={BH} fill={BG} />
-      {stars.map((s, i) => (
+      {stars.filter((s) => clear(s.x, s.y)).map((s, i) => (
         <circle key={i} cx={s.x} cy={s.y} r={s.r} fill={alpha(i % 9 === 0 ? NB.yellow.light : i % 7 === 0 ? NB.cyan.light : NB.cream.light, s.o)} />
       ))}
-      {sparkles.map((k, i) => (
+      {sparkles.filter((k) => clear(k.x, k.y)).map((k, i) => (
         <path key={`k${i}`} d={`M${k.x},${k.y - k.s} Q${k.x},${k.y} ${k.x + k.s},${k.y} Q${k.x},${k.y} ${k.x},${k.y + k.s} Q${k.x},${k.y} ${k.x - k.s},${k.y} Q${k.x},${k.y} ${k.x},${k.y - k.s}Z`} fill={alpha(NB.cream.light, 0.85)} />
       ))}
     </svg>
@@ -288,7 +289,7 @@ const IDot: React.FC = () => (
 );
 
 const Wordmark: React.FC = () => (
-  <div style={{ position: "absolute", left: 1010, top: CY - 118, fontFamily: FONT.display, fontWeight: 700 }}>
+  <div style={{ position: "absolute", left: 0, width: BW, top: CY - 118, display: "flex", justifyContent: "center", fontFamily: FONT.display, fontWeight: 700 }}>
     <div style={{ fontSize: 215, lineHeight: 1, letterSpacing: 2, color: NB.cream.light, textShadow: `0 12px 0 ${NB.violet.deep}, 0 0 70px ${alpha(NB.lilac.light, 0.55)}` }}>
       D<IDot />st<IDot />lled
     </div>
@@ -300,9 +301,6 @@ const Dot: React.FC = () => <span style={{ width: 12, height: 12, borderRadius: 
 export const ChannelBanner: React.FC<{ guides?: boolean }> = ({ guides }) => (
   <AbsoluteFill style={{ background: NB.night }}>
     <Sky />
-    <SpaceSide />
-    <BodySide />
-    <Flask />
     <Wordmark />
     <Grain opacity={0.07} />
     {guides && (
