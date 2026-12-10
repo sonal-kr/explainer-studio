@@ -323,3 +323,30 @@ export const ChannelBanner: React.FC<{ guides?: boolean }> = ({ guides }) => (
   </AbsoluteFill>
 );
 export const ChannelBannerGuides: React.FC = () => <ChannelBanner guides />;
+
+/* ───────────── profile picture (800×800, shown as a circle) ───────────── */
+export const AV = 800;
+export const ChannelAvatar: React.FC<{ guides?: boolean }> = ({ guides }) => {
+  const k = 1.76; // flask scale
+  const cx = AV / 2;
+  const stars = new Array(40).fill(0).map((_, i) => ({ x: rnd(`ax${i}`) * AV, y: rnd(`ay${i}`) * AV, r: 1.5 + rnd(`ar${i}`) ** 3 * 4, o: 0.4 + rnd(`ao${i}`) * 0.5 }));
+  return (
+    <AbsoluteFill style={{ background: `radial-gradient(circle at 50% 46%, ${NB.violet.base} 0%, ${mix(NB.violet.base, NB.violet.deep, 0.5)} 45%, ${mix(NB.blue.deep, NB.dusk, 0.45)} 100%)`, overflow: "hidden" }}>
+      <svg width={AV} height={AV} style={{ position: "absolute", left: 0, top: 0 }}>
+        {stars.map((s, i) => (
+          <circle key={i} cx={s.x} cy={s.y} r={s.r} fill={alpha(i % 6 === 0 ? NB.yellow.light : NB.cream.light, s.o)} />
+        ))}
+      </svg>
+      <div style={{ position: "absolute", left: 0, top: 0, transformOrigin: "0 0", transform: `translate(${cx - FX * k}px, ${cx + 4 - (CY - 21) * k}px) scale(${k})` }}>
+        <Flask />
+      </div>
+      <Grain opacity={0.06} />
+      {guides && (
+        <svg width={AV} height={AV} style={{ position: "absolute", left: 0, top: 0 }}>
+          <circle cx={cx} cy={cx} r={cx} fill="none" stroke={NB.red.base} strokeWidth={4} />
+        </svg>
+      )}
+    </AbsoluteFill>
+  );
+};
+export const ChannelAvatarGuides: React.FC = () => <ChannelAvatar guides />;

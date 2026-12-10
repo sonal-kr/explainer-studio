@@ -10,7 +10,7 @@ import { MotionDemo } from "./showcase/MotionDemo";
 import { RefChair, RefCity, RefRain, RefVillage } from "./showcase/RefMatch";
 import { Showreel, SHOWREEL_FRAMES } from "./showcase/Showreel";
 import { ThumbBlind40, ThumbBlind40B } from "./showcase/Thumbnails";
-import { BH, BW, ChannelBanner, ChannelBannerGuides } from "./showcase/Banner";
+import { AV, BH, BW, ChannelAvatar, ChannelAvatarGuides, ChannelBanner, ChannelBannerGuides } from "./showcase/Banner";
 
 /**
  * Composition ids:
@@ -37,6 +37,8 @@ export const RemotionRoot: React.FC = () => (
     </Folder>
     <Folder name="Channel">
       <Composition id="Channel-Banner" component={ChannelBanner} durationInFrames={30} fps={FPS} width={BW} height={BH} />
+      <Composition id="Channel-Avatar" component={ChannelAvatar} durationInFrames={30} fps={FPS} width={AV} height={AV} />
+      <Composition id="Channel-Avatar-Guides" component={ChannelAvatarGuides} durationInFrames={30} fps={FPS} width={AV} height={AV} />
       <Composition id="Channel-Banner-Guides" component={ChannelBannerGuides} durationInFrames={30} fps={FPS} width={BW} height={BH} />
     </Folder>
     <Folder name="Thumbnails">
