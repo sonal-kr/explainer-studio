@@ -206,7 +206,7 @@ const BodySide: React.FC = () => {
 };
 
 /* ───────────── centre: the flask logo + wordmark ───────────── */
-const FX = 795;
+const FX = 830;
 const Flask: React.FC = () => {
   const bulb = { x: FX, y: CY + 70, r: 128 };
   const neck = { x: FX - 38, y: CY - 175, w: 76, h: 160 };
@@ -228,7 +228,7 @@ const Flask: React.FC = () => {
   ];
   return (
     <svg width={BW} height={BH} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
-      <g transform={`translate(${FX} ${CY + 6}) scale(0.8) translate(${-FX} ${-CY})`}>
+      <g transform={`translate(${FX} ${CY + 6}) scale(0.7) translate(${-FX} ${-CY})`}>
       <defs>
         <radialGradient id="fglow" cx={FX} cy={CY} r="330" gradientUnits="userSpaceOnUse">
           <stop offset="0" stopColor={alpha(NB.cyan.light, 0.55)} />
@@ -297,16 +297,9 @@ const IDot: React.FC = () => (
 );
 
 const Wordmark: React.FC = () => (
-  <div style={{ position: "absolute", left: 975, top: CY - 168, fontFamily: FONT.display, fontWeight: 700 }}>
-    <div style={{ fontSize: 250, lineHeight: 1, letterSpacing: 2, color: NB.cream.light, textShadow: `0 12px 0 ${NB.violet.deep}, 0 0 70px ${alpha(NB.lilac.light, 0.55)}` }}>
+  <div style={{ position: "absolute", left: 1010, top: CY - 118, fontFamily: FONT.display, fontWeight: 700 }}>
+    <div style={{ fontSize: 215, lineHeight: 1, letterSpacing: 2, color: NB.cream.light, textShadow: `0 12px 0 ${NB.violet.deep}, 0 0 70px ${alpha(NB.lilac.light, 0.55)}` }}>
       D<IDot />st<IDot />lled
-    </div>
-    <div style={{ marginTop: 18, marginLeft: 10, fontFamily: FONT.body, fontWeight: 800, fontSize: 40, letterSpacing: 13, color: NB.yellow.light, display: "flex", gap: 26, alignItems: "center" }}>
-      <W>SPACE</W>
-      <Dot />
-      <W>TECHNOLOGY</W>
-      <Dot />
-      <W>MEDICINE</W>
     </div>
   </div>
 );
