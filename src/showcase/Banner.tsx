@@ -18,13 +18,13 @@ const CY = BH / 2;
 
 /* ───────────── background: deep blue (space) → violet → magenta (body), light at the centre ───────────── */
 const Sky: React.FC = () => {
-  const stars = new Array(170).fill(0).map((_, i) => ({
+  const stars = new Array(70).fill(0).map((_, i) => ({
     x: rnd(`sx${i}`) * BW,
     y: rnd(`sy${i}`) * BH,
     r: 1.5 + rnd(`sr${i}`) ** 3 * 4.5,
     o: 0.35 + rnd(`so${i}`) * 0.6,
   }));
-  const sparkles = new Array(14).fill(0).map((_, i) => ({ x: 120 + rnd(`kx${i}`) * (BW - 240), y: 80 + rnd(`ky${i}`) * (BH - 160), s: 10 + rnd(`ks${i}`) * 14 }));
+  const sparkles = new Array(6).fill(0).map((_, i) => ({ x: 120 + rnd(`kx${i}`) * (BW - 240), y: 80 + rnd(`ky${i}`) * (BH - 160), s: 10 + rnd(`ks${i}`) * 14 }));
   return (
     <svg width={BW} height={BH} style={{ position: "absolute", left: 0, top: 0 }}>
       <defs>
@@ -45,9 +45,7 @@ const Sky: React.FC = () => {
           <stop offset="1" stopColor={alpha(NB.lilac.base, 0)} />
         </radialGradient>
       </defs>
-      <rect width={BW} height={BH} fill="url(#bgH)" />
-      <rect width={BW} height={BH} fill="url(#core)" />
-      <rect width={BW} height={BH} fill="url(#bgV)" />
+      <rect width={BW} height={BH} fill={mix(NB.blue.deep, NB.violet.base, 0.5)} />
       {stars.map((s, i) => (
         <circle key={i} cx={s.x} cy={s.y} r={s.r} fill={alpha(i % 9 === 0 ? NB.yellow.light : i % 7 === 0 ? NB.cyan.light : NB.cream.light, s.o)} />
       ))}
@@ -86,7 +84,6 @@ const SpaceSide: React.FC = () => {
           <stop offset="1" stopColor={alpha(NB.orange.light, 0)} />
         </radialGradient>
       </defs>
-      <circle cx={p.x} cy={p.y} r={p.r * 1.8} fill="url(#pglow)" />
       {ring("back")}
       {/* planet: shadow base, lit plane toward the centre light, bands, highlight */}
       <circle cx={p.x} cy={p.y} r={p.r} fill={shadeOf(t, 0.2)} />
@@ -104,38 +101,6 @@ const SpaceSide: React.FC = () => {
       </g>
       <path d={`M${p.x + p.r * 0.2},${p.y - p.r * 0.85} Q${p.x + p.r * 0.7},${p.y - p.r * 0.65} ${p.x + p.r * 0.85},${p.y - p.r * 0.2}`} stroke={alpha(NB.cream.light, 0.7)} strokeWidth={14} strokeLinecap="round" fill="none" />
       {ring("front")}
-      {/* moons */}
-      {[
-        { x: 70, y: CY - 170, r: 20, t: NB.lilac },
-      ].map((m, i) => (
-        <g key={i}>
-          <circle cx={m.x} cy={m.y} r={m.r} fill={shadeOf(m.t, 0.2)} />
-          <circle cx={m.x + m.r * 0.2} cy={m.y - m.r * 0.15} r={m.r * 0.86} fill={m.t.base} />
-          <circle cx={m.x - m.r * 0.2} cy={m.y + m.r * 0.25} r={m.r * 0.22} fill={alpha(m.t.deep, 0.6)} />
-          <circle cx={m.x + m.r * 0.35} cy={m.y - m.r * 0.05} r={m.r * 0.14} fill={alpha(m.t.deep, 0.6)} />
-          <path d={`M${m.x - m.r * 0.1},${m.y - m.r * 0.65} Q${m.x + m.r * 0.4},${m.y - m.r * 0.6} ${m.x + m.r * 0.6},${m.y - m.r * 0.2}`} stroke={alpha(NB.cream.light, 0.7)} strokeWidth={Math.max(3, m.r * 0.16)} strokeLinecap="round" fill="none" />
-        </g>
-      ))}
-      {/* satellite (technology) */}
-      <g transform={`translate(392 ${CY - 176}) rotate(-18) scale(0.78)`}>
-        <rect x={-6} y={-46} width={12} height={92} rx={4} fill={NB.lilac.deep} />
-        {[-1, 1].map((sd) => (
-          <g key={sd} transform={`translate(${sd * 58} 0)`}>
-            <rect x={-40} y={-22} width={80} height={44} rx={6} fill={NB.blue.deep} />
-            <rect x={-40} y={-22} width={80} height={20} rx={6} fill={NB.blue.base} />
-            {[-20, 0, 20].map((gx) => <rect key={gx} x={gx - 1.5} y={-22} width={3} height={44} fill={alpha(NB.cyan.light, 0.55)} />)}
-            <rect x={-40} y={-1.5} width={80} height={3} fill={alpha(NB.cyan.light, 0.55)} />
-          </g>
-        ))}
-        <rect x={-24} y={-28} width={48} height={56} rx={10} fill={NB.yellow.deep} />
-        <rect x={-24} y={-28} width={30} height={56} rx={10} fill={NB.yellow.base} />
-        <path d="M-12,-18 L-12,8" stroke={alpha(NB.cream.light, 0.8)} strokeWidth={6} strokeLinecap="round" />
-        <rect x={-3} y={-58} width={6} height={30} fill={NB.lilac.base} />
-        <circle cx={0} cy={-60} r={9} fill={NB.red.base} />
-      </g>
-      {/* a comet streak */}
-      <path d={`M150,${CY + 300} L420,${CY + 205}`} stroke={alpha(NB.cyan.light, 0.35)} strokeWidth={10} strokeLinecap="round" />
-      <circle cx={424} cy={CY + 204} r={9} fill={NB.cream.light} />
     </svg>
   );
 };
@@ -193,14 +158,10 @@ const BodySide: React.FC = () => {
           <stop offset="1" stopColor={alpha(NB.pink.base, 0)} />
         </radialGradient>
       </defs>
-      <circle cx={2330} cy={CY} r={420} fill="url(#dglow)" />
-      {rbc(2475, CY + 205, 62, -24, "r1")}
-      {rbc(2115, CY - 230, 40, 18, "r2")}
       {strand(false)}
       {rungs}
       {strand(true)}
       {shine}
-      {rbc(2210, CY + 150, 46, 30, "r3")}
     </svg>
   );
 };
