@@ -10,6 +10,7 @@ import { MotionDemo } from "./showcase/MotionDemo";
 import { RefChair, RefCity, RefRain, RefVillage } from "./showcase/RefMatch";
 import { Showreel, SHOWREEL_FRAMES } from "./showcase/Showreel";
 import { ThumbBlind40, ThumbBlind40B } from "./showcase/Thumbnails";
+import { BH, BW, ChannelBanner, ChannelBannerGuides } from "./showcase/Banner";
 
 /**
  * Composition ids:
@@ -33,6 +34,10 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="Kit-Ref5" component={RefChair} durationInFrames={120} fps={FPS} width={W} height={H} />
       <Composition id="Kit-Showreel" component={Showreel} durationInFrames={SHOWREEL_FRAMES} fps={FPS} width={W} height={H} />
       <Composition id="Kit-Characters" component={CharacterSheet} durationInFrames={600} fps={FPS} width={W} height={H} />
+    </Folder>
+    <Folder name="Channel">
+      <Composition id="Channel-Banner" component={ChannelBanner} durationInFrames={30} fps={FPS} width={BW} height={BH} />
+      <Composition id="Channel-Banner-Guides" component={ChannelBannerGuides} durationInFrames={30} fps={FPS} width={BW} height={BH} />
     </Folder>
     <Folder name="Thumbnails">
       <Composition id="blind-40-minutes-THUMB" component={ThumbBlind40} durationInFrames={60} fps={FPS} width={W} height={H} />
