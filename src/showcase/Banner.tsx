@@ -15,6 +15,7 @@ export const BW = 2560;
 export const BH = 1440;
 const SAFE = { x: 507, y: 508, w: 1546, h: 423 };
 const CY = BH / 2;
+const BG = mix(NB.blue.deep, NB.violet.base, 0.5);
 
 /* ───────────── background: deep blue (space) → violet → magenta (body), light at the centre ───────────── */
 const Sky: React.FC = () => {
@@ -45,7 +46,7 @@ const Sky: React.FC = () => {
           <stop offset="1" stopColor={alpha(NB.lilac.base, 0)} />
         </radialGradient>
       </defs>
-      <rect width={BW} height={BH} fill={mix(NB.blue.deep, NB.violet.base, 0.5)} />
+      <rect width={BW} height={BH} fill={BG} />
       {stars.map((s, i) => (
         <circle key={i} cx={s.x} cy={s.y} r={s.r} fill={alpha(i % 9 === 0 ? NB.yellow.light : i % 7 === 0 ? NB.cyan.light : NB.cream.light, s.o)} />
       ))}
@@ -58,7 +59,7 @@ const Sky: React.FC = () => {
 
 /* ───────────── left: space (ringed planet + moons) ───────────── */
 const SpaceSide: React.FC = () => {
-  const p = { x: 215, y: CY + 10, r: 190 };
+  const p = { x: 150, y: CY + 20, r: 205 };
   const t = NB.orange;
   const ring = (half: "back" | "front") => (
     <g clipPath={`url(#ring-${half})`} transform={`rotate(-16 ${p.x} ${p.y})`}>
@@ -70,6 +71,11 @@ const SpaceSide: React.FC = () => {
   return (
     <svg width={BW} height={BH} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
       <defs>
+        <radialGradient id="nightSide" cx={p.x - p.r * 0.75} cy={p.y + p.r * 0.45} r={p.r * 1.25} gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor={alpha(BG, 0.7)} />
+          <stop offset="0.45" stopColor={alpha(BG, 0.4)} />
+          <stop offset="1" stopColor={alpha(BG, 0)} />
+        </radialGradient>
         <clipPath id="planet">
           <circle cx={p.x} cy={p.y} r={p.r} />
         </clipPath>
@@ -80,11 +86,12 @@ const SpaceSide: React.FC = () => {
           <rect x={p.x - 600} y={p.y} width={1200} height={600} transform={`rotate(-16 ${p.x} ${p.y})`} />
         </clipPath>
         <radialGradient id="pglow" cx={p.x} cy={p.y} r={p.r * 1.8} gradientUnits="userSpaceOnUse">
-          <stop offset="0.5" stopColor={alpha(NB.orange.light, 0.35)} />
-          <stop offset="1" stopColor={alpha(NB.orange.light, 0)} />
+          <stop offset="0.52" stopColor={alpha(NB.lilac.base, 0.28)} />
+          <stop offset="1" stopColor={alpha(NB.lilac.base, 0)} />
         </radialGradient>
       </defs>
-      {ring("back")}
+      <circle cx={p.x} cy={p.y} r={p.r * 1.75} fill="url(#pglow)" />
+      <g opacity={0.75}>{ring("back")}</g>
       {/* planet: shadow base, lit plane toward the centre light, bands, highlight */}
       <circle cx={p.x} cy={p.y} r={p.r} fill={shadeOf(t, 0.2)} />
       <g clipPath="url(#planet)">
@@ -98,6 +105,11 @@ const SpaceSide: React.FC = () => {
           <ellipse cx={p.x + 70} cy={p.y + 72} rx={38} ry={18} fill={NB.red.base} />
           <ellipse cx={p.x + 76} cy={p.y + 68} rx={18} ry={8} fill={alpha(NB.red.light, 0.8)} />
         </g>
+      </g>
+      {/* atmosphere: the night side melts into the background, a thin lilac rim on the lit side */}
+      <g clipPath="url(#planet)">
+        <circle cx={p.x} cy={p.y} r={p.r} fill="url(#nightSide)" />
+        <circle cx={p.x} cy={p.y} r={p.r} fill="none" stroke={alpha(NB.lilac.light, 0.35)} strokeWidth={10} />
       </g>
       <path d={`M${p.x + p.r * 0.2},${p.y - p.r * 0.85} Q${p.x + p.r * 0.7},${p.y - p.r * 0.65} ${p.x + p.r * 0.85},${p.y - p.r * 0.2}`} stroke={alpha(NB.cream.light, 0.7)} strokeWidth={14} strokeLinecap="round" fill="none" />
       {ring("front")}
@@ -126,8 +138,8 @@ const BodySide: React.FC = () => {
     pts.flatMap((p, i) => {
       const out: React.ReactNode[] = [];
       const zA = p.z, zB = -p.z;
-      if (zA >= 0 === front) out.push(<circle key={`a${i}`} cx={p.A[0]} cy={p.A[1]} r={front ? 19 : 15} fill={front ? NB.magenta.base : shadeOf(NB.magenta, 0.3)} />);
-      if (zB >= 0 === front) out.push(<circle key={`b${i}`} cx={p.B[0]} cy={p.B[1]} r={front ? 19 : 15} fill={front ? NB.cyan.base : shadeOf(NB.cyan, 0.35)} />);
+      if (zA >= 0 === front) out.push(<circle key={`a${i}`} cx={p.A[0]} cy={p.A[1]} r={front ? 19 : 15} fill={front ? NB.magenta.base : mix(shadeOf(NB.magenta, 0.3), BG, 0.35)} />);
+      if (zB >= 0 === front) out.push(<circle key={`b${i}`} cx={p.B[0]} cy={p.B[1]} r={front ? 19 : 15} fill={front ? NB.cyan.base : mix(shadeOf(NB.cyan, 0.35), BG, 0.35)} />);
       return out;
     });
   const shine = pts.flatMap((p, i) => {
@@ -153,6 +165,23 @@ const BodySide: React.FC = () => {
   return (
     <svg width={BW} height={BH} style={{ position: "absolute", left: 0, top: 0 }}>
       <defs>
+        <linearGradient id="dnaFadeG" x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#000" />
+          <stop offset="0.24" stopColor="#fff" />
+          <stop offset="0.76" stopColor="#fff" />
+          <stop offset="1" stopColor="#000" />
+        </linearGradient>
+        <mask id="dnaFade" maskUnits="userSpaceOnUse" x={0} y={0} width={BW} height={BH}>
+          <rect width={BW} height={BH} fill="url(#dnaFadeG)" />
+        </mask>
+        <radialGradient id="dnaHalo" cx="2330" cy={CY} r="430" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor={alpha(NB.lilac.base, 0.26)} />
+          <stop offset="1" stopColor={alpha(NB.lilac.base, 0)} />
+        </radialGradient>
+      </defs>
+      <circle cx={2330} cy={CY} r={430} fill="url(#dnaHalo)" />
+      <g mask="url(#dnaFade)">
+      <defs>
         <radialGradient id="dglow" cx="2330" cy={CY} r="420" gradientUnits="userSpaceOnUse">
           <stop offset="0" stopColor={alpha(NB.pink.base, 0.35)} />
           <stop offset="1" stopColor={alpha(NB.pink.base, 0)} />
@@ -162,6 +191,7 @@ const BodySide: React.FC = () => {
       {rungs}
       {strand(true)}
       {shine}
+      </g>
     </svg>
   );
 };
@@ -192,7 +222,7 @@ const Flask: React.FC = () => {
       <g transform={`translate(${FX} ${CY + 6}) scale(0.7) translate(${-FX} ${-CY})`}>
       <defs>
         <radialGradient id="fglow" cx={FX} cy={CY} r="330" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor={alpha(NB.cyan.light, 0.55)} />
+          <stop offset="0" stopColor={alpha(NB.cyan.light, 0.32)} />
           <stop offset="1" stopColor={alpha(NB.cyan.light, 0)} />
         </radialGradient>
         <linearGradient id="liquid" x1="0" y1={CY + 40} x2="0" y2={CY + 200} gradientUnits="userSpaceOnUse">
