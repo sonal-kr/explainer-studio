@@ -324,23 +324,85 @@ export const ChannelBanner: React.FC<{ guides?: boolean }> = ({ guides }) => (
 );
 export const ChannelBannerGuides: React.FC = () => <ChannelBanner guides />;
 
-/* ───────────── profile picture (800×800, shown as a circle) ───────────── */
+/* ───────────── channel logo: the drop-world (a drop-shaped planet with a gold ring) ───────────── */
+/** The mark, drawn in a 800×800 box centred on (400, 400). Reuse anywhere with a transform. */
+export const DropWorld: React.FC<{ id?: string }> = ({ id = "dw" }) => {
+  const c = { x: 400, y: 470, r: 205 }; // round bottom of the drop
+  const top = 118;
+  const DROP = `M400,${top} C458,${top + 105} ${c.x + c.r},${c.y - 150} ${c.x + c.r},${c.y} A${c.r},${c.r} 0 0 1 ${c.x - c.r},${c.y} C${c.x - c.r},${c.y - 150} 342,${top + 105} 400,${top}Z`;
+  const tilt = -17;
+  const ring = { x: 400, y: 492, rx: 338, ry: 96 };
+  const half = (front: boolean) => (
+    <g clipPath={`url(#${id}-${front ? "front" : "back"})`} transform={`rotate(${tilt} ${ring.x} ${ring.y})`}>
+      <ellipse cx={ring.x} cy={ring.y} rx={ring.rx} ry={ring.ry} fill="none" stroke={NB.orange.base} strokeWidth={34} />
+      <ellipse cx={ring.x} cy={ring.y - 3} rx={ring.rx} ry={ring.ry} fill="none" stroke={NB.yellow.base} strokeWidth={24} />
+      <ellipse cx={ring.x} cy={ring.y - 5} rx={ring.rx - 6} ry={ring.ry - 4} fill="none" stroke={NB.yellow.light} strokeWidth={6} />
+    </g>
+  );
+  // moon on the front of the ring
+  const ma = (218 * Math.PI) / 180;
+  const mlx = ring.rx * Math.cos(ma), mly = -ring.ry * Math.sin(ma);
+  const tr = (tilt * Math.PI) / 180;
+  const moon = { x: ring.x + mlx * Math.cos(tr) - mly * Math.sin(tr), y: ring.y + mlx * Math.sin(tr) + mly * Math.cos(tr) };
+  return (
+    <svg width={800} height={800} viewBox="0 0 800 800" style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
+      <defs>
+        <clipPath id={`${id}-drop`}>
+          <path d={DROP} />
+        </clipPath>
+        <clipPath id={`${id}-back`}>
+          <rect x={-400} y={-400} width={1600} height={400 + ring.y} transform={`rotate(${tilt} ${ring.x} ${ring.y})`} />
+        </clipPath>
+        <clipPath id={`${id}-front`}>
+          <rect x={-400} y={ring.y} width={1600} height={800} transform={`rotate(${tilt} ${ring.x} ${ring.y})`} />
+        </clipPath>
+        <radialGradient id={`${id}-halo`} cx="400" cy="440" r="380" gradientUnits="userSpaceOnUse">
+          <stop offset="0.35" stopColor={alpha(NB.cyan.base, 0.45)} />
+          <stop offset="1" stopColor={alpha(NB.cyan.base, 0)} />
+        </radialGradient>
+      </defs>
+      <circle cx={400} cy={440} r={380} fill={`url(#${id}-halo)`} />
+      {half(false)}
+      {/* the drop-planet: hue-shifted shadow base, lit body, planet bands, rim light, highlight */}
+      <path d={DROP} fill={NB.blue.base} />
+      <g clipPath={`url(#${id}-drop)`}>
+        <circle cx={150} cy={250} r={458} fill={NB.cyan.base} />
+        <g transform={`rotate(${tilt} 400 470)`} opacity={0.9}>
+          <rect x={0} y={318} width={800} height={30} fill={alpha(NB.cyan.light, 0.7)} />
+          <rect x={0} y={372} width={800} height={14} fill={alpha(NB.blue.deep, 0.35)} />
+          <rect x={0} y={556} width={800} height={40} fill={alpha(NB.cyan.light, 0.45)} />
+          <rect x={0} y={616} width={800} height={16} fill={alpha(NB.blue.deep, 0.35)} />
+        </g>
+        {/* shadow cast by the front ring onto the drop */}
+        <g transform={`rotate(${tilt} ${ring.x} ${ring.y}) translate(0 26)`} clipPath={`url(#${id}-front)`}>
+          <ellipse cx={ring.x} cy={ring.y} rx={ring.rx} ry={ring.ry} fill="none" stroke={alpha(NB.violet.deep, 0.35)} strokeWidth={26} />
+        </g>
+      </g>
+      <path d={`M352,${top + 140} Q300,${top + 215} 268,${top + 300}`} stroke={NB.cream.light} strokeWidth={22} strokeLinecap="round" fill="none" />
+      <circle cx={252} cy={top + 352} r={12} fill={NB.cream.light} />
+      {half(true)}
+      {/* little moon riding the ring */}
+      <circle cx={moon.x} cy={moon.y} r={46} fill={alpha(NB.yellow.light, 0.35)} />
+      <circle cx={moon.x} cy={moon.y} r={27} fill={NB.pink.deep} />
+      <circle cx={moon.x + 4} cy={moon.y - 4} r={23} fill={NB.magenta.light} />
+      <circle cx={moon.x - 4} cy={moon.y - 9} r={7} fill={alpha(NB.cream.light, 0.9)} />
+    </svg>
+  );
+};
+
 export const AV = 800;
 export const ChannelAvatar: React.FC<{ guides?: boolean }> = ({ guides }) => {
-  const k = 1.76; // flask scale
   const cx = AV / 2;
-  const stars = new Array(40).fill(0).map((_, i) => ({ x: rnd(`ax${i}`) * AV, y: rnd(`ay${i}`) * AV, r: 1.5 + rnd(`ar${i}`) ** 3 * 4, o: 0.4 + rnd(`ao${i}`) * 0.5 }));
+  const stars = new Array(46).fill(0).map((_, i) => ({ x: rnd(`ax${i}`) * AV, y: rnd(`ay${i}`) * AV, r: 1.5 + rnd(`ar${i}`) ** 3 * 4, o: 0.4 + rnd(`ao${i}`) * 0.5 }));
   return (
-    <AbsoluteFill style={{ background: `radial-gradient(circle at 50% 46%, ${NB.violet.base} 0%, ${mix(NB.violet.base, NB.violet.deep, 0.5)} 45%, ${mix(NB.blue.deep, NB.dusk, 0.45)} 100%)`, overflow: "hidden" }}>
+    <AbsoluteFill style={{ background: `radial-gradient(circle at 50% 46%, ${NB.violet.base} 0%, ${mix(NB.violet.base, NB.violet.deep, 0.55)} 50%, ${mix(NB.blue.deep, NB.dusk, 0.5)} 100%)`, overflow: "hidden" }}>
       <svg width={AV} height={AV} style={{ position: "absolute", left: 0, top: 0 }}>
         {stars.map((s, i) => (
           <circle key={i} cx={s.x} cy={s.y} r={s.r} fill={alpha(i % 6 === 0 ? NB.yellow.light : NB.cream.light, s.o)} />
         ))}
       </svg>
-      <div style={{ position: "absolute", left: 0, top: 0, transformOrigin: "0 0", transform: `translate(${cx - FX * k}px, ${cx + 4 - (CY - 21) * k}px) scale(${k})` }}>
-        <Flask />
-      </div>
-      <Grain opacity={0.06} />
+      <DropWorld />
+      <Grain opacity={0.05} />
       {guides && (
         <svg width={AV} height={AV} style={{ position: "absolute", left: 0, top: 0 }}>
           <circle cx={cx} cy={cx} r={cx} fill="none" stroke={NB.red.base} strokeWidth={4} />
